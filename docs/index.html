@@ -46,6 +46,8 @@
             
   <div class="section" id="hairoworldplugin">
 <h1>HAIROWorldPluginマニュアル<a class="headerlink" href="#hairoworldplugin" title="Permalink to this headline">¶</a></h1>
+<p>　このサイトでは、日本原子力研究開発機構が開発したChoreonoidの拡張機能「HAIROWorldPlugin」の使い方を説明します。
+詳しく知りたい方は <a class="reference external" href="https://jopss.jaea.go.jp/search/servlet/search?5070343">こちら</a> をクリックしてください。</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldPlugin</a><ul>
@@ -56,22 +58,40 @@
 <li class="toctree-l2"><a class="reference internal" href="install/install.html">ソースコードからのビルドとインストール</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="simulation/index.html">シミュレーション機能</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="simulation/fluiddynamics.html">ROV／UAVのシミュレーション</a></li>
-<li class="toctree-l2"><a class="reference internal" href="simulation/imageeffect.html">カメラ画像のシミュレーション</a></li>
-<li class="toctree-l2"><a class="reference internal" href="simulation/tc.html">通信障害効果の設定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="simulation/motioncapture.html">ロボットの移動経路の記録・表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/index.html">拡張機能</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="function/fluid.html">ROV／UAVのシミュレーション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/traffic.html">通信障害効果の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/image.html">カメラ画像のシミュレーション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/motion.html">ロボットの移動経路の記録・表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/collision.html">干渉の可視化・記録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/status.html">ジョイスティック状態の表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/logger.html">ジョイスティック状態の記録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/joystick.html">シミュレーションの操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/explorer.html">ボディアイテムのファイル表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/bookmark2.html">プロジェクトのお気に入り登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/history.html">プロジェクトの履歴表示・読み込み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/pipe.html">パイプモデルの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/grating.html">グレーチングモデルの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/slope.html">スロープモデルの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/terrain.html">ボックステレインモデルの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/crawler.html">クローラロボットモデルの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="function/inertia.html">慣性モーメントの計算</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="utility/index.html">ユーティリティ機能</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="utility/bodyedit.html">ボディアイテムのファイル表示</a></li>
-<li class="toctree-l2"><a class="reference internal" href="utility/joystickstart.html">シミュレーションの操作</a></li>
-<li class="toctree-l2"><a class="reference internal" href="utility/crawlerrobotbuilder.html">クローラロボットの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="utility/boxterrainbuilder.html">ボックステレインの生成</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="paper/index.html">関連論文</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history/index.html">更新履歴</a></li>
 </ul>
 </div>
+<p>以下の画像をクリックすると紹介動画が再生されます。</p>
+<a class="reference external image-reference" href="https://naraha.jaea.go.jp/information/files/2020/1211/movie/hairoworld2.mp4"><img alt="_images/title.png" src="_images/title.png" /></a>
+</div>
+<div class="section" id="id2">
+<h1>対応プラットフォーム<a class="headerlink" href="#id2" title="Permalink to this headline">¶</a></h1>
+<p>　HAIROWorldPluginは、Choreonoid開発版上で動作することを確認しており、今後もChoreonoidの最新のバージョンに対応していく予定です。対応OSはUbuntu18.04 LTSとUbuntu20.04 LTSです。他のOS、ディストリビューション、バージョン、アーキテクチャについては、公式にはサポートしておりません。Ubuntuベースの他のディストリビューションでは、ビルドをうまく通せば動作する可能性もありますが、保証はできません。また、VMWare・VirtualBox等の仮想マシンでの使用についても動作を保証できませんので、予めご了承ください。</p>
+</div>
+<div class="section" id="id3">
+<h1>免責事項<a class="headerlink" href="#id3" title="Permalink to this headline">¶</a></h1>
+<p>　HAIROWorldPluginの使用に伴うトラブルやその他の損失・損害について当機構では一切の責任を負いません。予めご了承ください。</p>
 </div>
 
 
@@ -84,8 +104,9 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldPlugin</a></li>
 <li class="toctree-l1"><a class="reference internal" href="install/index.html">インストール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulation/index.html">シミュレーション機能</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utility/index.html">ユーティリティ機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function/index.html">拡張機能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="paper/index.html">関連論文</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history/index.html">更新履歴</a></li>
 </ul>
 
 
