@@ -5,8 +5,8 @@
 .. toctree::
    :maxdepth: 2
 
-   fluid
-   traffic
+   cfd
+   netem
    image
    motion
    collision
@@ -14,7 +14,7 @@
    logger
    joystick
    explorer
-   bookmark2
+   bookmark
    history
    pipe
    grating
@@ -22,4 +22,7 @@
    terrain
    crawler
    inertia
+   kiosk
+   ikplanner
+   phits
 

@@ -54,7 +54,10 @@ CMake によるビルド設定
 
  ccmake ..
 
-と実行し、**BUILD_HAIRO_WORLD_PLUGIN** を "ON" にします。
+と実行し、 **BUILD_HAIRO_WORLD_PLUGIN** を "ON" にします。
+
+.. note::
+  | 2022年12月21日のアップデートで、このビルドオプションを廃止しました。これに伴い、Choreonoidのビルドと同時に、HAIROWorldPluginが必ずビルドされるようになりました。
 
 Choreonoidのビルドとインストール
 --------------------------------
