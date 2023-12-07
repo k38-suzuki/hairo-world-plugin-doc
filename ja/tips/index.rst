@@ -6,3 +6,5 @@
    :maxdepth: 2
 
    qtcapp
+   ur
+..   rqt_hairo_world
