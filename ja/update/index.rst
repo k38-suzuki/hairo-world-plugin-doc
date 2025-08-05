@@ -2,6 +2,39 @@
 更新履歴
 ========
 
+* 2025/07/29
+
+ * :doc:`../wrsutil/wrs2025mat` を更新
+
+* 2025/05/01
+
+ * :doc:`../wrsutil/index` を更新
+
+
+* 2025/04/27
+
+ * :doc:`../wrsutil/index` を更新
+
+* 2025/04/06
+
+ * :doc:`../internship/step0` を追加
+
+* 2025/04/05
+
+ * :doc:`../internship/index` を追加
+
+* 2025/03/15
+
+ * :doc:`../ros/index` を更新
+
+* 2025/03/14
+
+ * :doc:`../wrsutil/index` を更新
+
+* 2025/02/25
+
+ * :doc:`../wrsutil/index` を更新
+
 * 2024/10/06
 
  * :doc:`../wrsutil/index` を更新
