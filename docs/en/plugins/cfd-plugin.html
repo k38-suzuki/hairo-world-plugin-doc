@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CFD Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Netem Plugin" href="netem-plugin.html" />
+    <link rel="prev" title="WRSUtil Plugin" href="wrs-util-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="netem-plugin.html" title="Netem Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="wrs-util-plugin.html" title="WRSUtil Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">CFD Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="cfd-plugin">
+<span id="index-0"></span><h1>CFD Plugin<a class="headerlink" href="#cfd-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id4">Overview</a></p></li>
+<li><p><a class="reference internal" href="#setting-fluid-forces-in-water-and-air" id="id5">Setting fluid forces in water and air</a></p></li>
+<li><p><a class="reference internal" href="#item-hierarchy" id="id6">Item hierarchy</a></p></li>
+<li><p><a class="reference internal" href="#vehicle-settings" id="id7">Vehicle settings</a></p></li>
+<li><p><a class="reference internal" href="#using-the-supplied-controller" id="id8">Using the supplied controller</a></p></li>
+<li><p><a class="reference internal" href="#reading-remaining-charge" id="id9">Reading remaining charge</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id10">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>CFD computes forces on links from the fluid in each region. Use it to examine buoyancy, drag and propulsion.</p>
+<p>Required plugins include Body, SimpleCollider.</p>
+</section>
+<section id="setting-fluid-forces-in-water-and-air">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Setting fluid forces in water and air</a><a class="headerlink" href="#setting-fluid-forces-in-water-and-air" title="Link to this heading">¶</a></h2>
+<p>BoxROV includes the parameters needed for buoyancy and drag. Open the following project.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/CFD/sample/BoxROV.cnoid
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Locate the CFD simulator under AISTSimulator and the CFD MultiCollider under World. Add either item if needed.</p></li>
+<li><p>Right-click the region and choose CFD. Note the density and viscosity. Set all three steady flow components to zero.</p></li>
+<li><p>Run with the vehicle inside the region and stop. Increase only the first component and run from the same initial pose.</p></li>
+<li><p>Compare directions of travel. Enable the flow display and rotate the region to see how the direction changes.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="Fluid properties for a single region" src="../_images/CFD.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Fluid properties for a single region</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 24 </span><span class="caption-text">Fluid settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Density [kg/m^3]</p></td>
+<td><p>Range 0–9999. Below 500, rotors provide thrust. At 500 or above, thrusters provide thrust. Try 1.2 for air or 1000 for water.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Viscosity [Pa*s]</p></td>
+<td><p>Sets viscous resistance. Range 0–9999.</p></td>
+</tr>
+<tr class="row-even"><td><p>Steady flow [N, N, N]</p></td>
+<td><p>Force along the local X, Y and Z axes. Enter newtons here, not velocity in m/s.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Show flow</p></td>
+<td><p>Toggles the flow display in the properties.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reset</p></td>
+<td><p>Restores the dialog values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OK</p></td>
+<td><p>Applies changes and closes the dialog.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="item-hierarchy">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Item hierarchy</a><a class="headerlink" href="#item-hierarchy" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>World
+├─ BoxROV
+│  └─ Controller
+├─ Water (MultiCollider)
+└─ AISTSimulator
+   └─ CFDSimulator
+</pre></div>
+</div>
+</section>
+<section id="vehicle-settings">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Vehicle settings</a><a class="headerlink" href="#vehicle-settings" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 25 </span><span class="caption-text">Body file entries</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>density</p></td>
+<td><p>Positive mean link density. Mass divided by density gives the volume used for buoyancy.</p></td>
+</tr>
+<tr class="row-odd"><td><p>center_of_buoyancy</p></td>
+<td><p>Point where buoyancy acts, expressed in link coordinates. An offset from the center of mass can rotate the link.</p></td>
+</tr>
+<tr class="row-even"><td><p>drag_coefficient</p></td>
+<td><p>Scales resistance due to speed and projected area in the direction of travel.</p></td>
+</tr>
+<tr class="row-odd"><td><p>viscous_drag_coefficient</p></td>
+<td><p>Viscous resistance to translation.</p></td>
+</tr>
+<tr class="row-even"><td><p>viscous_torque_coefficient</p></td>
+<td><p>Viscous resistance to rotation.</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the link’s <code class="docutils literal notranslate"><span class="pre">elements</span></code> list, use <a class="reference internal" href="../devices/index.html#device-thruster"><span class="std std-ref">Thruster</span></a> or <a class="reference internal" href="../devices/index.html#device-rotor"><span class="std std-ref">Rotor</span></a> for propulsion and <a class="reference internal" href="../devices/index.html#device-batterydevice"><span class="std std-ref">BatteryDevice</span></a> for the battery.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Compare the density of the surrounding fluid with the density of the link when checking buoyancy.</p>
+</div>
+</section>
+<section id="using-the-supplied-controller">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Using the supplied controller</a><a class="headerlink" href="#using-the-supplied-controller" title="Link to this heading">¶</a></h2>
+<p>Move the left stick vertically for equal thrust or horizontally for differential steering. Axis values below 0.2 in absolute value are neutral. Check that both LeftThruster and RightThruster exist.</p>
+</section>
+<section id="reading-remaining-charge">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Reading remaining charge</a><a class="headerlink" href="#reading-remaining-charge" title="Link to this heading">¶</a></h2>
+<p>A current of 2000 mA for 180 seconds consumes 2000 × 180 / 3600 = 100 mAh. Charge stays between zero and the maximum capacity. Identify the battery and propulsion devices by their model names.</p>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>The link origin must lie inside the region even when the visible surface touches water. In an overlap, the first match in reverse search order applies. Check density, device power and the controller if there is no thrust.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="simple-collider-plugin.html"><span class="doc">SimpleCollider Plugin</span></a>, <a class="reference internal" href="aero-effects-plugin.html"><span class="doc">AeroEffects Plugin</span></a>, <a class="reference internal" href="unsteady-flow-plugin.html"><span class="doc">UnsteadyFlow Plugin</span></a>, <a class="reference internal" href="lift-sample-plugin.html"><span class="doc">LiftSample Plugin</span></a></p>
+</div>
+<p>For an aircraft example, see <a class="reference internal" href="../simulation/drone-tutorial/index.html"><span class="doc">Drone tutorial</span></a>.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/cfd-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="netem-plugin.html" title="Netem Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="wrs-util-plugin.html" title="WRSUtil Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">CFD Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PHITS Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Ally Plugin" href="ally-plugin.html" />
+    <link rel="prev" title="FrechetDistance Plugin" href="frechet-distance-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Ally Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="frechet-distance-plugin.html" title="FrechetDistance Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PHITS Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="phits-plugin">
+<span id="index-0"></span><h1>PHITS Plugin<a class="headerlink" href="#phits-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id8">Overview</a></p></li>
+<li><p><a class="reference internal" href="#viewing-cross-sections-of-a-dose-distribution" id="id9">Viewing cross sections of a dose distribution</a></p></li>
+<li><p><a class="reference internal" href="#dose-meters-and-gamma-cameras" id="id10">Dose meters and gamma cameras</a></p>
+<ul>
+<li><p><a class="reference internal" href="#dosemeter-node" id="id11">DoseMeter node</a></p></li>
+<li><p><a class="reference internal" href="#fields-common-to-gamma-cameras" id="id12">Fields common to gamma cameras</a></p></li>
+<li><p><a class="reference internal" href="#pinholecamera-node" id="id13">PinholeCamera node</a></p></li>
+<li><p><a class="reference internal" href="#comptoncamera-node" id="id14">ComptonCamera node</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#operating-notes" id="id15">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Use a color map to examine results on a plane. You can open a saved distribution or run an external calculation.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_PLUGIN=ON</span></code> when building Choreonoid. Required plugins include Body, GLVisionSimulator.</p>
+</section>
+<section id="viewing-cross-sections-of-a-dose-distribution">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Viewing cross sections of a dose distribution</a><a class="headerlink" href="#viewing-cross-sections-of-a-dose-distribution" title="Link to this heading">¶</a></h2>
+<p>This example uses a Tank equipped with radiation instruments. On a UNIX-like system, enable GLVisionSimulator and <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> for the supplied model and controller. The QAD examples also require <code class="docutils literal notranslate"><span class="pre">ENABLE_QAD=ON</span></code> and <code class="docutils literal notranslate"><span class="pre">BUILD_QAD_SAMPLES=ON</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Phits/sample/phits/sample/Tank-phits.cnoid
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Create a dose distribution item under World or load a previously calculated .gbin file using the dose distribution loader. Check the item to display it.</p></li>
+<li><p>Right-click it and open PHITS settings. Select XY and change the position to compare sections.</p></li>
+<li><p>Switch from linear to logarithmic colors while keeping the same section.</p></li>
+<li><p>For a new calculation, use a project with source and material definitions. Set the ranges below, right-click the item and choose PHITS - Start. Wait for completion or select Stop to interrupt.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="Opening or calculating a distribution and selecting a section" src="../_images/PHITS-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Opening or calculating a distribution and selecting a section</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 59 </span><span class="caption-text">Calculation and display settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Code</p></td>
+<td><p>Select PHITS or, when available, QAD. Install the external runtime separately.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Histories (maxcas)</p></td>
+<td><p>Histories per batch, at least 1. Initial value 1000.</p></td>
+</tr>
+<tr class="row-even"><td><p>Batches (maxbch)</p></td>
+<td><p>Number of batches, 1–1000000. Initial value 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p>X, Y and Z divisions</p></td>
+<td><p>Number of subdivisions along each axis, 2–100. Each defaults to 3.</p></td>
+</tr>
+<tr class="row-even"><td><p>Axis minimum</p></td>
+<td><p>Lower coordinate on each axis, −100 to 100 m. Default −1 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Axis maximum</p></td>
+<td><p>Upper coordinate on each axis, −100 to 100 m. Default 1 m.</p></td>
+</tr>
+<tr class="row-even"><td><p>Energy divisions</p></td>
+<td><p>Number of energy intervals, 1–100. Default 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minimum energy</p></td>
+<td><p>Lower bound, 0–100 MeV. Default 0 MeV.</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum energy</p></td>
+<td><p>Upper bound, 0–100 MeV. Default 10 MeV.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Plane</p></td>
+<td><p>Select XY, YZ or ZX.</p></td>
+</tr>
+<tr class="row-even"><td><p>Position</p></td>
+<td><p>Set Z for XY, X for YZ or Y for ZX.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Message output</p></td>
+<td><p>Displays external calculation progress in the Message View.</p></td>
+</tr>
+<tr class="row-even"><td><p>Color scale</p></td>
+<td><p>Linear shows differences in value. Logarithmic helps compare orders of magnitude.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default nuclide table</p></td>
+<td><p>File defining radioactive nuclides.</p></td>
+</tr>
+<tr class="row-even"><td><p>Element table</p></td>
+<td><p>File defining the elements in the materials.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dose-meters-and-gamma-cameras">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Dose meters and gamma cameras</a><a class="headerlink" href="#dose-meters-and-gamma-cameras" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Add a DoseSimulator item under the simulator. Check the color scale and default shielding table.</p></li>
+<li><p>Move a vehicle with a DoseMeter through the distribution and observe the display.</p></li>
+<li><p>Add a GammaImager item under the body with a gamma camera. Select its gamma image visualization child and check histories, batches and message output.</p></li>
+<li><p>Right-click the visualization item and choose PHITS - Start. Select this item specifically to compute the camera image instead of the entire distribution.</p></li>
+</ol>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 60 </span><span class="caption-text">Definition files</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default nuclide table</p></td>
+<td><p>Nuclide definitions for the gamma imager.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Element table</p></td>
+<td><p>Element definition file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Energy filter</p></td>
+<td><p>File defining the energy range of interest.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This revision does not register a command to create GammaVisionSimulatorItem or a context menu editor for energy filters. Tank-phits uses GLVisionSimulatorItem.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The example illustrates simulation controls. Do not use its colors or numerical results to assess safety at a real work site.</p>
+</div>
+<section id="dosemeter-node">
+<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id11" role="doc-backlink">DoseMeter node</a><a class="headerlink" href="#dosemeter-node" title="Link to this heading">¶</a></h3>
+<p>Places a dosimeter on the robot within a simulated dose distribution.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 61 </span><span class="caption-text">DoseMeter fields</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DoseMeter</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Shows or hides the dosimeter. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>RGB display colour. Defaults to white, <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>Name of the shielding material. Empty by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<td><p>Shield thickness. Defaults to 0. To enable shielding, specify a material and a positive thickness.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
+<td><p>Initial accumulated dose. Defaults to 0.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fields-common-to-gamma-cameras">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Fields common to gamma cameras</a><a class="headerlink" href="#fields-common-to-gamma-cameras" title="Link to this heading">¶</a></h3>
+<p>For PinholeCamera and ComptonCamera, set the size of the optical image separately from the grid used for the radiation distribution.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 62 </span><span class="caption-text">Gamma camera fields</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolution</span></code></p></td>
+<td><p>Number of horizontal and vertical divisions of the radiation grid. Defaults to <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">8,</span> <span class="pre">8</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>Material name for the calculation. Empty by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">true</span></code> to enable the camera.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">COLOR</span></code> to capture colour images.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p>Image width. Defaults to 640 pixels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p>Image height. Defaults to 480 pixels.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_of_view</span></code></p></td>
+<td><p>Field of view. Defaults to approximately 45 degrees.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_rate</span></code></p></td>
+<td><p>Frames per second. Defaults to 30.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">near_clip_distance</span></code></p></td>
+<td><p>Near clipping distance. Defaults to 0.04 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far_clip_distance</span></code></p></td>
+<td><p>Far clipping distance. Defaults to 200 m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lens_type</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code> for a standard lens, <code class="docutils literal notranslate"><span class="pre">FISHEYE</span></code> for a fisheye lens or <code class="docutils literal notranslate"><span class="pre">DUAL_FISHEYE</span></code> for two fisheye lenses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optical_frame</span></code></p></td>
+<td><p>Optical frame convention. Choose <code class="docutils literal notranslate"><span class="pre">gl</span></code> (default), <code class="docutils literal notranslate"><span class="pre">cv</span></code> or <code class="docutils literal notranslate"><span class="pre">robotics</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">optical_frame_rotation</span></code></p></td>
+<td><p>Additional rotation of the optical frame, given as an axis and angle.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The pinhole camera in <code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/phits/model/Tank.body</span></code> uses a 640 × 480 image and a 10 × 10 radiation grid. The following excerpt shows the relevant settings.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COLOR</span>
+<span class="w">    </span><span class="nt">width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">640</span>
+<span class="w">    </span><span class="nt">height</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
+<span class="w">    </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tungsten</span>
+</pre></div>
+</div>
+</section>
+<section id="pinholecamera-node">
+<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">PinholeCamera node</a><a class="headerlink" href="#pinholecamera-node" title="Link to this heading">¶</a></h3>
+<p>Defines a camera that uses radiation passing through a small opening in a shield.</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 63 </span><span class="caption-text">PinholeCamera fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PinholeCamera</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<td><p>Shield thickness. Defaults to 2 cm.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pinhole_opening</span></code></p></td>
+<td><p>Size of the pinhole opening. Defaults to 0.5 cm.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The loader also reads <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">GammaCamera</span></code> as a pinhole camera.</p>
+</section>
+<section id="comptoncamera-node">
+<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id14" role="doc-backlink">ComptonCamera node</a><a class="headerlink" href="#comptoncamera-node" title="Link to this heading">¶</a></h3>
+<p>Defines a Compton camera with a scatterer and an absorber.</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 64 </span><span class="caption-text">ComptonCamera fields</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ComptonCamera</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">element_width</span></code></p></td>
+<td><p>Detector element width. Defaults to 0.5 cm.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scatterer_thickness</span></code></p></td>
+<td><p>Scatterer thickness. Defaults to 0.5 cm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">absorber_thickness</span></code></p></td>
+<td><p>Absorber thickness. Defaults to 0.5 cm.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td><p>Separation between the scatterer and the absorber. Defaults to 5.5 cm.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arm</span></code></p></td>
+<td><p>Angular resolution used in image reconstruction. Defaults to 6 degrees.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>If GammaData is missing, check that the distribution was loaded in the same world. External calculations require phits.sh or QAD-CGGP2R. The QAD option appears when PATH includes QADGP2R.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="vfx-plugin.html"><span class="doc">VFX Plugin</span></a>, <a class="reference internal" href="resource-monitor-plugin.html"><span class="doc">ResourceMonitor Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/phits-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">Sample plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTuner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffects Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSample Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlow Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlanner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistance Plugin</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">PHITS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Ally Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXR Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBar Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreview Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Client Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1 Plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Ally Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="frechet-distance-plugin.html" title="FrechetDistance Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PHITS Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

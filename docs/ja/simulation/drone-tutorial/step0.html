@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ステップ0 ドローンモデルの作成 &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=92efeca0" />
+    <script src="../../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="ステップ1 シミュレーションプロジェクトの作成" href="step1.html" />
+    <link rel="prev" title="ドローンチュートリアル" href="index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="step1.html" title="ステップ1 シミュレーションプロジェクトの作成"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="ドローンチュートリアル"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">ドローンチュートリアル</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ステップ0　ドローンモデルの作成</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>ステップ0　ドローンモデルの作成<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id2">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#drone" id="id40">Droneモデル</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id41">モデルの基本構成</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id42">モデルファイルの準備</a></p></li>
+<li><p><a class="reference internal" href="#yaml" id="id43">YAMLの書き方</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id44">ヘッダの記述</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id45">リンクの記述</a></p></li>
+<li><p><a class="reference internal" href="#link" id="id46">Linkノード</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id47">胴体リンクの記述</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id48">ルートリンクの設定</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id49">剛体パラメータの記述</a></p></li>
+<li><p><a class="reference internal" href="#id10" id="id50">胴体の形状</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id51">作成途中のモデルの確認</a></p></li>
+<li><p><a class="reference internal" href="#id12" id="id52">アンカーの設定</a></p></li>
+<li><p><a class="reference internal" href="#elements" id="id53">elementsの記述</a></p></li>
+<li><p><a class="reference internal" href="#id13" id="id54">エイリアスの利用</a></p></li>
+<li><p><a class="reference internal" href="#id14" id="id55">デバイスの記述</a></p></li>
+<li><p><a class="reference internal" href="#id15" id="id56">カメラの記述</a></p></li>
+<li><p><a class="reference internal" href="#id16" id="id57">カメラの位置と姿勢</a></p></li>
+<li><p><a class="reference internal" href="#id17" id="id58">カメラの形状</a></p></li>
+<li><p><a class="reference internal" href="#imu" id="id59">IMUの記述</a></p></li>
+<li><p><a class="reference internal" href="#id18" id="id60">バッテリの記述</a></p></li>
+<li><p><a class="reference internal" href="#id19" id="id61">ロータリンクの記述</a></p></li>
+<li><p><a class="reference internal" href="#id20" id="id62">リンクの相対位置</a></p></li>
+<li><p><a class="reference internal" href="#id21" id="id63">関節の記述</a></p></li>
+<li><p><a class="reference internal" href="#id22" id="id64">関節動作の確認</a></p></li>
+<li><p><a class="reference internal" href="#rigidbody" id="id65">RigidBodyノード</a></p></li>
+<li><p><a class="reference internal" href="#transform" id="id66">Transformノード</a></p></li>
+<li><p><a class="reference internal" href="#id23" id="id67">変換パラメータ</a></p></li>
+<li><p><a class="reference internal" href="#id24" id="id68">右前のロータ</a></p></li>
+<li><p><a class="reference internal" href="#id25" id="id69">左前のロータ</a></p></li>
+<li><p><a class="reference internal" href="#id26" id="id70">左後のロータ</a></p></li>
+<li><p><a class="reference internal" href="#id27" id="id71">右後のロータ</a></p></li>
+</ul>
+</nav>
+<section id="drone">
+<h2><a class="toc-backref" href="#id40" role="doc-backlink">Droneモデル</a><a class="headerlink" href="#drone" title="Link to this heading">¶</a></h2>
+<p>次の機体を作ってみましょう。4つのロータで機体を支え、胴体にカメラ、慣性計測装置（IMU）、バッテリを搭載します。</p>
+<figure class="align-center" id="id28">
+<a class="reference internal image-reference" href="../../_images/step0-1.png"><img alt="Droneの外観" src="../../_images/step0-1.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 54 </span><span class="caption-text">Droneの外観</span><a class="headerlink" href="#id28" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id41" role="doc-backlink">モデルの基本構成</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>ひとまとまりで動く部分をリンクといいます。胴体CHASSISを根元にして、右前、左前、左後、右後の順にロータのリンクを取り付けます。各ロータには外観を表す形状と、推力を発生させるデバイスを用意します。</p>
+<figure class="align-center" id="id29">
+<a class="reference internal image-reference" href="../../_images/step0-2.png"><img alt="胴体と4つのロータ" src="../../_images/step0-2.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 55 </span><span class="caption-text">胴体と4つのロータ</span><a class="headerlink" href="#id29" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id42" role="doc-backlink">モデルファイルの準備</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>テキストエディタで <code class="docutils literal notranslate"><span class="pre">drone.body</span></code> を作成します。以下の例を順に書き加えてください。全体の字下げは <a class="reference internal" href="drone.html"><span class="doc">ドローンのモデルファイル全文</span></a> で確認できます。</p>
+</section>
+<section id="yaml">
+<h2><a class="toc-backref" href="#id43" role="doc-backlink">YAMLの書き方</a><a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h2>
+<p>項目名と値はコロンと空白で区切ります。同じ階層の項目は行頭の空白をそろえます。列挙する場合は各要素をハイフンで始めます。数値の組は角括弧で囲み、コンマで区切ることもできます。エディタの強調表示をYAMLにすると、記述を確認しやすくなります。</p>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id44" role="doc-backlink">ヘッダの記述</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChoreonoidBody</span>
+<span class="nt">formatVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="nt">angleUnit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">degree</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Drone</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">format</span></code> はファイル形式、<code class="docutils literal notranslate"><span class="pre">formatVersion</span></code> はそのバージョン、<code class="docutils literal notranslate"><span class="pre">angleUnit</span></code> は角度の単位、<code class="docutils literal notranslate"><span class="pre">name</span></code> は読み込み時のモデル名です。教材は1.0形式で角度を度で表します。2.0形式では単位は度に固定され、<code class="docutils literal notranslate"><span class="pre">format_version</span></code> のように単語を下線でつなぎます。</p>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id45" role="doc-backlink">リンクの記述</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">links</span></code> の下に全リンクを同じ深さで列挙します。最初にルートリンクを記述し、子リンクの <code class="docutils literal notranslate"><span class="pre">parent</span></code> で親子関係を表します。</p>
+</section>
+<section id="link">
+<h2><a class="toc-backref" href="#id46" role="doc-backlink">Linkノード</a><a class="headerlink" href="#link" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id30">
+<caption><span class="caption-number">表 71 </span><span class="caption-text">リンクの設定項目</span><a class="headerlink" href="#id30" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>リンク名</p></td>
+</tr>
+<tr class="row-odd"><td><p>parent</p></td>
+<td><p>親リンクの名前</p></td>
+</tr>
+<tr class="row-even"><td><p>translation</p></td>
+<td><p>親から見た原点の位置（m）</p></td>
+</tr>
+<tr class="row-odd"><td><p>rotation</p></td>
+<td><p>回転軸と回転角</p></td>
+</tr>
+<tr class="row-even"><td><p>jointType</p></td>
+<td><p>関節の種類</p></td>
+</tr>
+<tr class="row-odd"><td><p>jointAxis</p></td>
+<td><p>関節の回転軸または移動方向</p></td>
+</tr>
+<tr class="row-even"><td><p>jointRange</p></td>
+<td><p>関節変位の範囲</p></td>
+</tr>
+<tr class="row-odd"><td><p>jointId</p></td>
+<td><p>関節の識別番号</p></td>
+</tr>
+<tr class="row-even"><td><p>centerOfMass</p></td>
+<td><p>リンク座標系での重心位置（m）</p></td>
+</tr>
+<tr class="row-odd"><td><p>mass</p></td>
+<td><p>質量（kg）</p></td>
+</tr>
+<tr class="row-even"><td><p>inertia</p></td>
+<td><p>重心まわりの慣性行列（kg·m²）</p></td>
+</tr>
+<tr class="row-odd"><td><p>elements</p></td>
+<td><p>形状、デバイス等</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id47" role="doc-backlink">胴体リンクの記述</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.03</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">free</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.093</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.43e-05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.76e-05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4.22e-05</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id48" role="doc-backlink">ルートリンクの設定</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>CHASSISには親がありません。<code class="docutils literal notranslate"><span class="pre">translation</span></code> で世界座標の原点から3 cm上に置き、<code class="docutils literal notranslate"><span class="pre">jointType</span></code> を <code class="docutils literal notranslate"><span class="pre">free</span></code> として空間を自由に移動、回転できるようにします。</p>
+</section>
+<section id="id9">
+<h2><a class="toc-backref" href="#id49" role="doc-backlink">剛体パラメータの記述</a><a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<p>重心をリンク原点に置き、質量を0.093 kgとします。慣性行列は3行3列を上の行から順に記述します。この例では対角成分以外は0です。</p>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id50" role="doc-backlink">胴体の形状</a><a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Shape</span></code> の <code class="docutils literal notranslate"><span class="pre">geometry</span></code> に直方体の寸法を、<code class="docutils literal notranslate"><span class="pre">appearance</span></code> に材質を記述します。2本の細い棒を正負42度ずつ回して交差させ、上に半透明の箱を重ねます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.065</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.035</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.025</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">42</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;BodyAppearance</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-42</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nv">*BodyAppearance</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.02</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.17</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.175</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.02</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id31">
+<caption><span class="caption-number">表 72 </span><span class="caption-text">マテリアルの設定</span><a class="headerlink" href="#id31" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ambient</p></td>
+<td><p>環境光の反射</p></td>
+</tr>
+<tr class="row-odd"><td><p>diffuse</p></td>
+<td><p>拡散反射色</p></td>
+</tr>
+<tr class="row-even"><td><p>emissive</p></td>
+<td><p>自己発光色</p></td>
+</tr>
+<tr class="row-odd"><td><p>specular</p></td>
+<td><p>鏡面反射色</p></td>
+</tr>
+<tr class="row-even"><td><p>specular_exponent</p></td>
+<td><p>光沢の集中度</p></td>
+</tr>
+<tr class="row-odd"><td><p>shininess</p></td>
+<td><p>光沢の強さ</p></td>
+</tr>
+<tr class="row-even"><td><p>transparency</p></td>
+<td><p>透明度。0は不透明、1は透明です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id11">
+<h2><a class="toc-backref" href="#id51" role="doc-backlink">作成途中のモデルの確認</a><a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<p>ファイルを保存し、「ファイル」－「読み込み」からボディとして読み込みます。アイテムツリーでDroneにチェックを入れ、胴体が図のようになっているか確認します。読み込めない場合はメッセージビューでエラー箇所を確認します。</p>
+<figure class="align-center" id="id32">
+<a class="reference internal image-reference" href="../../_images/step0-3.png"><img alt="胴体の表示" src="../../_images/step0-3.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 56 </span><span class="caption-text">胴体の表示</span><a class="headerlink" href="#id32" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id12">
+<h2><a class="toc-backref" href="#id52" role="doc-backlink">アンカーの設定</a><a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&amp;BodyAppearance</span></code> を付けると、後続の形状からこの材質を参照できます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;BodyAppearance</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="elements">
+<h2><a class="toc-backref" href="#id53" role="doc-backlink">elementsの記述</a><a class="headerlink" href="#elements" title="Link to this heading">¶</a></h2>
+<p>形状を追加するときは <code class="docutils literal notranslate"><span class="pre">elements</span></code> 内の他の形状とハイフンの位置をそろえます。デバイスもこのリストに追加します。</p>
+</section>
+<section id="id13">
+<h2><a class="toc-backref" href="#id54" role="doc-backlink">エイリアスの利用</a><a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+<p>2本目の棒では <code class="docutils literal notranslate"><span class="pre">*BodyAppearance</span></code> と記述します。これでアンカー側の色を変えると両方の色が変わります。</p>
+</section>
+<section id="id14">
+<h2><a class="toc-backref" href="#id55" role="doc-backlink">デバイスの記述</a><a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+<p>コントローラからデバイスを指定できるよう、種類と名前を設定します。以下の3つはCHASSISに取り付けます。</p>
+</section>
+<section id="id15">
+<h2><a class="toc-backref" href="#id56" role="doc-backlink">カメラの記述</a><a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id33">
+<caption><span class="caption-number">表 73 </span><span class="caption-text">Cameraノード</span><a class="headerlink" href="#id33" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>Camera</p></td>
+</tr>
+<tr class="row-odd"><td><p>format</p></td>
+<td><p>COLOR（カラー）、DEPTH（深度）、COLOR_DEPTH（両方）、POINT_CLOUD（点群）、COLOR_POINT_CLOUD（色付き点群）</p></td>
+</tr>
+<tr class="row-even"><td><p>lens_type</p></td>
+<td><p>カラー用のレンズ。NORMAL、FISHEYE、DUAL_FISHEYEから選びます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>on</p></td>
+<td><p>電源の入切（true、false）</p></td>
+</tr>
+<tr class="row-even"><td><p>width</p></td>
+<td><p>画像の幅（画素）</p></td>
+</tr>
+<tr class="row-odd"><td><p>height</p></td>
+<td><p>画像の高さ（画素）。魚眼では幅から決まります。</p></td>
+</tr>
+<tr class="row-even"><td><p>field_of_view</p></td>
+<td><p>画角。DUAL_FISHEYEでは指定しません。</p></td>
+</tr>
+<tr class="row-odd"><td><p>near_clip_distance</p></td>
+<td><p>手前の描画限界（m）</p></td>
+</tr>
+<tr class="row-even"><td><p>far_clip_distance</p></td>
+<td><p>奥の描画限界（m）</p></td>
+</tr>
+<tr class="row-odd"><td><p>frame_rate</p></td>
+<td><p>1秒あたりの画像枚数</p></td>
+</tr>
+<tr class="row-even"><td><p>optical_frame</p></td>
+<td><p>光学座標系。gl、cv、roboticsから選びます。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Camera</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Camera</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.0325</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COLOR</span>
+<span class="w">        </span><span class="nt">fieldOfView</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">62</span>
+<span class="w">        </span><span class="nt">nearClipDistance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.06</span>
+<span class="w">        </span><span class="nt">width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">640</span>
+<span class="w">        </span><span class="nt">height</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
+<span class="w">        </span><span class="nt">frameRate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+<span class="w">        </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span>
+<span class="w">            </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">            </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.005</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.005</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">            </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h2><a class="toc-backref" href="#id57" role="doc-backlink">カメラの位置と姿勢</a><a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
+<p>標準のgl座標系では手前から奥が−Z、上が＋Yです。roboticsでは前が＋X、上が＋Zです。例ではカメラを前方に32.5 mm移動し、2つの回転を組み合わせてレンズを機首に向けます。</p>
+</section>
+<section id="id17">
+<h2><a class="toc-backref" href="#id58" role="doc-backlink">カメラの形状</a><a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+<p>カメラの <code class="docutils literal notranslate"><span class="pre">elements</span></code> に円柱を追加します。機首に小さなレンズが見えることを確認してください。</p>
+<figure class="align-center" id="id34">
+<a class="reference internal image-reference" href="../../_images/step0-4.png"><img alt="機首のカメラ" src="../../_images/step0-4.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 57 </span><span class="caption-text">機首のカメラ</span><a class="headerlink" href="#id34" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="imu">
+<h2><a class="toc-backref" href="#id59" role="doc-backlink">IMUの記述</a><a class="headerlink" href="#imu" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id35">
+<caption><span class="caption-number">表 74 </span><span class="caption-text">IMUノード</span><a class="headerlink" href="#id35" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>キー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>IMU</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_acceleration</p></td>
+<td><p>各軸の加速度の上限（m/s²）</p></td>
+</tr>
+<tr class="row-even"><td><p>max_angular_velocity</p></td>
+<td><p>角速度の上限（rad/s）</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IMU</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Imu</span>
+<span class="w">        </span><span class="nt">maxAcceleration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1000.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000.0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">maxAngularVelocity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
+</pre></div>
+</div>
+</section>
+<section id="id18">
+<h2><a class="toc-backref" href="#id60" role="doc-backlink">バッテリの記述</a><a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
+<p>機体に <a class="reference internal" href="../../devices/index.html#device-batterydevice"><span class="std std-ref">BatteryDevice</span></a> を追加します。ここでは、満充電時の容量（<code class="docutils literal notranslate"><span class="pre">maxCapacity</span></code>）を 1100 mAh、消費電流（<code class="docutils literal notranslate"><span class="pre">current</span></code>）を 5077 mA とします。デバイスの設定表にある <code class="docutils literal notranslate"><span class="pre">max_capacity</span></code> は、この例の <code class="docutils literal notranslate"><span class="pre">maxCapacity</span></code> と同じ項目です。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BatteryDevice</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FlightBattery</span>
+<span class="w">        </span><span class="nt">maxCapacity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1100</span>
+<span class="w">        </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5077</span>
+</pre></div>
+</div>
+</section>
+<section id="id19">
+<h2><a class="toc-backref" href="#id61" role="doc-backlink">ロータリンクの記述</a><a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<p>ここからは <code class="docutils literal notranslate"><span class="pre">links</span></code> に戻ります。右前のROTOR_FRの親をCHASSISとします。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_FR</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_shape1</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.02</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0375</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id20">
+<h2><a class="toc-backref" href="#id62" role="doc-backlink">リンクの相対位置</a><a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+<p>胴体から前に40 mm、右に45 mm、上に15 mmの位置です。ワイヤフレーム表示に切り替えると、箱の内側のロータも確認できます。</p>
+<figure class="align-center" id="id36">
+<a class="reference internal image-reference" href="../../_images/step0-5.png"><img alt="ワイヤフレームで見たロータ" src="../../_images/step0-5.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 58 </span><span class="caption-text">ワイヤフレームで見たロータ</span><a class="headerlink" href="#id36" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id21">
+<h2><a class="toc-backref" href="#id63" role="doc-backlink">関節の記述</a><a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
+<p>回転関節を試すには、右前の <code class="docutils literal notranslate"><span class="pre">jointType:</span> <span class="pre">fixed</span></code> を一時的に次の設定に置き換えます。直動関節の場合は <code class="docutils literal notranslate"><span class="pre">prismatic</span></code> とし、移動方向を指定します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">revolute</span>
+<span class="nt">jointAxis</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-Z</span>
+<span class="nt">jointRange</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unlimited</span>
+<span class="nt">jointId</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+</pre></div>
+</div>
+</section>
+<section id="id22">
+<h2><a class="toc-backref" href="#id64" role="doc-backlink">関節動作の確認</a><a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+<p>モデルを再読み込みし、関節変位ビューでIDが0のスライダを動かします。可動範囲を制限しないとスライダは−360度から＋360度まで動きます。</p>
+<figure class="align-center" id="id37">
+<a class="reference internal image-reference" href="../../_images/step0-6.png"><img alt="関節変位ビュー" src="../../_images/step0-6.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 59 </span><span class="caption-text">関節変位ビュー</span><a class="headerlink" href="#id37" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>シーンビューの編集モードでドラッグしても回転を確認できます。確認後は配布モデルの固定関節に戻します。</p>
+<figure class="align-center" id="id38">
+<a class="reference internal image-reference" href="../../_images/step0-7.png"><img alt="関節を動かした状態" src="../../_images/step0-7.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 60 </span><span class="caption-text">関節を動かした状態</span><a class="headerlink" href="#id38" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="rigidbody">
+<h2><a class="toc-backref" href="#id65" role="doc-backlink">RigidBodyノード</a><a class="headerlink" href="#rigidbody" title="Link to this heading">¶</a></h2>
+<p>リンクを複数の剛体に分けて記述する場合は、それぞれのRigidBodyに重心、質量、慣性行列を持たせます。リンク全体の値は各剛体の配置から計算されます。</p>
+</section>
+<section id="transform">
+<h2><a class="toc-backref" href="#id66" role="doc-backlink">Transformノード</a><a class="headerlink" href="#transform" title="Link to this heading">¶</a></h2>
+<p>複数の要素をまとめて移動するときは、Transformの <code class="docutils literal notranslate"><span class="pre">elements</span></code> に入れます。次の例ではZ軸まわりに90度回し、前方へ20 cm移動します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</section>
+<section id="id23">
+<h2><a class="toc-backref" href="#id67" role="doc-backlink">変換パラメータ</a><a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
+<p>RigidBody等の位置と姿勢を個別に変える場合は、そのノードに直接 <code class="docutils literal notranslate"><span class="pre">translation</span></code> と <code class="docutils literal notranslate"><span class="pre">rotation</span></code> を記述できます。</p>
+</section>
+<section id="id24">
+<h2><a class="toc-backref" href="#id68" role="doc-backlink">右前のロータ</a><a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
+<p>推力の向きはリンク座標系の＋Zです。円柱と同じ階層にRotorを追加します。</p>
+<p>右前のロータの名前を <code class="docutils literal notranslate"><span class="pre">Rotor_FR</span></code> とし、<code class="docutils literal notranslate"><span class="pre">symbol:</span> <span class="pre">false</span></code> で推力方向の記号を非表示にします。推力の範囲や補正値については <a class="reference internal" href="../../devices/index.html#device-rotor"><span class="std std-ref">Rotorノード</span></a> を参照してください。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_device</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_FR</span><span class="p p-Indicator">,</span><span class="nt"> symbol</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<h2><a class="toc-backref" href="#id69" role="doc-backlink">左前のロータ</a><a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+<p>Y座標の符号を変え、右前の形状とデバイスを参照して名前を変更します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_FL</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_shape1</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_FL</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id26">
+<h2><a class="toc-backref" href="#id70" role="doc-backlink">左後のロータ</a><a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
+<p>X座標を負にし、後方のロータを見分けられるように色を変えます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_RL</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">-0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_shape2</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.02</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0375</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_RL</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id27">
+<h2><a class="toc-backref" href="#id71" role="doc-backlink">右後のロータ</a><a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
+<p>後方の形状を再利用し、X、Y座標をともに負にします。保存して再読み込みし、図と見比べてください。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_RR</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">-0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_shape2</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_RR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<figure class="align-center" id="id39">
+<a class="reference internal image-reference" href="../../_images/step0-8.png"><img alt="完成したDroneモデル" src="../../_images/step0-8.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 61 </span><span class="caption-text">完成したDroneモデル</span><a class="headerlink" href="#id39" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../../en/simulation/drone-tutorial/step0.html" hreflang="en">English</a></h3>
+<h3><a href="../../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">ドローンチュートリアル</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ステップ0　ドローンモデルの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html">ステップ1　シミュレーションプロジェクトの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html">ステップ2　コントローラの実装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html">ステップ3　ゲームパッドによるドローンの操縦</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html">ステップ4　カメラ画像のシミュレーションと取得</a></li>
+<li class="toctree-l2"><a class="reference internal" href="drone.html">ドローンのモデルファイル全文</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="step1.html" title="ステップ1 シミュレーションプロジェクトの作成"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="ドローンチュートリアル"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >ドローンチュートリアル</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ステップ0　ドローンモデルの作成</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

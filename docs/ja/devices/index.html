@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>デバイスノードのリファレンス &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="サンプルプラグイン" href="../samples/index.html" />
+    <link rel="prev" title="FileBrowserプラグイン" href="../plugins/file-browser-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="../samples/index.html" title="サンプルプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../plugins/file-browser-plugin.html" title="FileBrowserプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../plugins/index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">デバイスノードのリファレンス</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>デバイスノードのリファレンス<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>ボディファイルで、ロボットに取り付ける機器の種類や位置、向きを指定します。ここではCFDプラグインとMotionCaptureプラグインが追加するデバイスを説明します。あらかじめ、使用するデバイスに対応するプラグインを読み込んでおきます。</p>
+<nav class="contents local" id="id2">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id3" id="id10">デバイスに共通のフィールド</a></p></li>
+<li><p><a class="reference internal" href="#thruster" id="id11">Thrusterノード</a></p></li>
+<li><p><a class="reference internal" href="#rotor" id="id12">Rotorノード</a></p></li>
+<li><p><a class="reference internal" href="#batterydevice" id="id13">BatteryDeviceノード</a></p></li>
+<li><p><a class="reference internal" href="#passivemarker" id="id14">PassiveMarkerノード</a></p></li>
+<li><p><a class="reference internal" href="#scopedevice" id="id15">ScopeDeviceノード</a></p></li>
+</ul>
+</nav>
+<section id="id3">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">デバイスに共通のフィールド</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>デバイスを取り付けるリンクの <code class="docutils literal notranslate"><span class="pre">elements</span></code> に、デバイスごとに一つのノードを記述します。</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">表 47 </span><span class="caption-text">デバイスの位置と姿勢、識別に用いるフィールド</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>デバイスの種類です。以下の各ノードの名前を大文字と小文字を区別して指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>デバイス名です。コントローラから名前で指定する場合は、コントローラが使う名前に合わせます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>デバイスを識別する整数です。同じ種類の機器を番号で区別するときに使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
+<td><p>親ノードの座標系で表した取付位置を <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span> <span class="pre">]</span></code> の順に m 単位で指定します。省略すると親の原点に置かれます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotation</span></code></p></td>
+<td><p>親ノードに対する姿勢を <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">角度</span> <span class="pre">]</span></code> で指定します。先頭の3要素は回転軸です。形式2.0では角度を度で指定します。省略すると親と同じ向きになります。</p></td>
+</tr>
+</tbody>
+</table>
+<p>例えば、機体のリンクにロータを取り付ける場合は、次のように記述します。以下はリンクの記述の一部です。既に <code class="docutils literal notranslate"><span class="pre">elements</span></code> がある場合は、そのリストに追加します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rotor</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rotor_FR</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">thrust_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<p>この例では、ロータの推力指令を 0 N から 2 N の範囲に制限します。推力を発生させるには、コントローラから指令を与えます。</p>
+</section>
+<section id="thruster">
+<span id="device-thruster"></span><span id="index-0"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Thrusterノード</a><a class="headerlink" href="#thruster" title="Link to this heading">¶</a></h2>
+<p>水中で使用するスラスタを定義します。正の推力はデバイスのX軸の正方向に働きます。リンクの原点が流体領域内にあり、流体の密度が 500 kg/m³ 以上のときに推力が働きます。詳しくは <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFDプラグイン</span></a> を参照してください。</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 48 </span><span class="caption-text">Thrusterノードのフィールド</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Thruster</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>動作を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>シーンビューに記号を表示します。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_range</span></code></p></td>
+<td><p>推力の <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">下限,</span> <span class="pre">上限</span> <span class="pre">]</span></code> を N 単位で指定します。省略時は正負の両方向に推力を指定できます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_offset</span></code></p></td>
+<td><p>指令を範囲内に制限した後に加える推力です。初期値は 0 N です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">torque_offset</span></code></p></td>
+<td><p>推力軸まわりのトルクに加える値です。初期値は 0 N·m です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rotor">
+<span id="device-rotor"></span><span id="index-1"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">Rotorノード</a><a class="headerlink" href="#rotor" title="Link to this heading">¶</a></h2>
+<p>空中で使用するロータを定義します。正の推力はデバイスのZ軸の正方向に働きます。リンクの原点が流体領域内にあり、流体の密度が 500 kg/m³ 未満のときに推力が働きます。詳しくは <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFDプラグイン</span></a> を参照してください。</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 49 </span><span class="caption-text">Rotorノードのフィールド</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Rotor</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>動作を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>シーンビューに記号を表示します。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_range</span></code></p></td>
+<td><p>推力の <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">下限,</span> <span class="pre">上限</span> <span class="pre">]</span></code> を N 単位で指定します。省略時は下限が 0 で、上限は実質的にありません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_offset</span></code></p></td>
+<td><p>指令を範囲内に制限した後に加える推力です。初期値は 0 N です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">torque_offset</span></code></p></td>
+<td><p>推力軸まわりのトルクに加える値です。初期値は 0 N·m です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="batterydevice">
+<span id="device-batterydevice"></span><span id="index-2"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink">BatteryDeviceノード</a><a class="headerlink" href="#batterydevice" title="Link to this heading">¶</a></h2>
+<p>バッテリーの残量を電流と経過時間から求めます。詳しくは <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFDプラグイン</span></a> を参照してください。</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 50 </span><span class="caption-text">BatteryDeviceノードのフィールド</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BatteryDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_capacity</span></code></p></td>
+<td><p>満充電時の容量を mAh 単位で指定します。正の有限値を指定します。省略時は実質的に上限がありません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">current</span></code></p></td>
+<td><p>電流を mA 単位で指定します。正の値で放電し、負の値で充電します。初期値は 0 mA です。</p></td>
+</tr>
+</tbody>
+</table>
+<p>例えば <code class="docutils literal notranslate"><span class="pre">max_capacity</span></code> が 1000、<code class="docutils literal notranslate"><span class="pre">current</span></code> が 2000 の場合、満充電から180秒経過すると残量は 900 mAh になります。</p>
+</section>
+<section id="passivemarker">
+<span id="device-passivemarker"></span><span id="index-3"></span><h2><a class="toc-backref" href="#id14" role="doc-backlink">PassiveMarkerノード</a><a class="headerlink" href="#passivemarker" title="Link to this heading">¶</a></h2>
+<p>動きを記録する位置にマーカを取り付けます。詳しくは <a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCaptureプラグイン</span></a> を参照してください。</p>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 51 </span><span class="caption-text">PassiveMarkerノードのフィールド</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PassiveMarker</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>動作を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p>マーカの半径です。初期値は 0.05 m です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>表示色を RGB で指定します。初期値は赤 <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>透明度です。0 で不透明、1 で透明になります。初期値は 0 です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>シーンビューに記号を表示します。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="scopedevice">
+<span id="device-scopedevice"></span><span id="index-4"></span><h2><a class="toc-backref" href="#id15" role="doc-backlink">ScopeDeviceノード</a><a class="headerlink" href="#scopedevice" title="Link to this heading">¶</a></h2>
+<p>マーカを観測する範囲を定義します。デバイスのX軸の正方向が正面です。詳しくは <a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCaptureプラグイン</span></a> を参照してください。</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 52 </span><span class="caption-text">ScopeDeviceノードのフィールド</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ScopeDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>動作を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_of_view</span></code></p></td>
+<td><p>水平方向の視野角です。0 度より大きく 180 度未満の値を指定します。初期値は 65 度です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far_distance</span></code></p></td>
+<td><p>正面方向の奥行きです。正の値を指定します。初期値は 10 m です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code></p></td>
+<td><p>視野の横と縦の比を正の数で指定します。初期値は <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">16,</span> <span class="pre">9</span> <span class="pre">]</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffuse</span></code></p></td>
+<td><p>視野の表示色を RGB で指定します。初期値は <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ambient_intensity</span></code></p></td>
+<td><p>環境光の反射率です。初期値は 0 です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shininess</span></code></p></td>
+<td><p>光沢の度合いです。初期値は 0 です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>透明度です。0 で不透明、1 で透明になります。初期値は 0 です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/devices/index.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins/index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../plugins/index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="../samples/index.html" title="サンプルプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../plugins/file-browser-plugin.html" title="FileBrowserプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../plugins/index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">デバイスノードのリファレンス</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

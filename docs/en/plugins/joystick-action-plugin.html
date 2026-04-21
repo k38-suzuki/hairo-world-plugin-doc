@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>JoystickAction Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PyTorch Plugin" href="pytorch-plugin.html" />
+    <link rel="prev" title="JoystickAdapter Plugin" href="joystick-adapter-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="pytorch-plugin.html" title="PyTorch Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="joystick-adapter-plugin.html" title="JoystickAdapter Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">JoystickAction Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="joystickaction-plugin">
+<span id="index-0"></span><h1>JoystickAction Plugin<a class="headerlink" href="#joystickaction-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id4">Overview</a></p></li>
+<li><p><a class="reference internal" href="#button-presses-and-delayed-input" id="id5">Button presses and delayed input</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id6">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>A controller can respond immediately to a button press or wait for a sustained press. JoystickAction supplies these behaviors to controllers that use it.</p>
+</section>
+<section id="button-presses-and-delayed-input">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Button presses and delayed input</a><a class="headerlink" href="#button-presses-and-delayed-input" title="Link to this heading">¶</a></h2>
+<p>Consult the robot controls and open Joystick Tester. This plugin has no separate menu.</p>
+<ol class="arabic simple">
+<li><p>Press and hold a button. Check that the tester shows continuous input until release.</p></li>
+<li><p>Repeat with a supported controller and compare short and long presses.</p></li>
+<li><p>For a controller with delayed input, observe what happens after release.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="How the controller interprets an input" src="../_images/JoystickAction-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 23 </span><span class="caption-text">How the controller interprets an input</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 29 </span><span class="caption-text">Input actions</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PushAction</p></td>
+<td><p>Triggers once when the button changes from released to pressed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HoldAction</p></td>
+<td><p>Triggers after the specified hold time. It can suppress further triggers until release.</p></td>
+</tr>
+<tr class="row-even"><td><p>MultiPositionAction</p></td>
+<td><p>Advances one position per press and wraps back to the first.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DelayedJoystick</p></td>
+<td><p>Keeps current and delayed inputs separate. Divide the delay by the simulation step and discard the fractional part. A 0.1 s delay at 0.01 s per step gives 10 frames.</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id3">
+<img alt="From top to bottom, held input, press events and a successful long press" src="../_images/press.svg" /><figcaption>
+<p><span class="caption-number">Fig. 24 </span><span class="caption-text">From top to bottom, held input, press events and a successful long press</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>Check the controller instructions for supported actions. Installing the plugin alone leaves existing button assignments unchanged.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="joystick-adapter-plugin.html"><span class="doc">JoystickAdapter Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/joystick-action-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="pytorch-plugin.html" title="PyTorch Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="joystick-adapter-plugin.html" title="JoystickAdapter Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">JoystickAction Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

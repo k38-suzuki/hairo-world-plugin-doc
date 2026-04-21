@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LiftSample Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="UnsteadyFlow Plugin" href="unsteady-flow-plugin.html" />
+    <link rel="prev" title="AeroEffects Plugin" href="aero-effects-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="unsteady-flow-plugin.html" title="UnsteadyFlow Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffects Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">LiftSample Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="liftsample-plugin">
+<span id="index-0"></span><h1>LiftSample Plugin<a class="headerlink" href="#liftsample-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#testing-a-hydrofoil" id="id4">Testing a hydrofoil</a></p></li>
+<li><p><a class="reference internal" href="#liftsample-plugin-settings" id="id5">LiftSample plugin settings</a></p>
+<ul>
+<li><p><a class="reference internal" href="#wingdevice-node" id="id6">WingDevice node</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#operating-notes" id="id7">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Change wing angle as a vehicle moves forward and observe its vertical motion.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_LIFT_SAMPLES=ON</span></code> when building Choreonoid. Required plugins include Body, CFD.</p>
+</section>
+<section id="testing-a-hydrofoil">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Testing a hydrofoil</a><a class="headerlink" href="#testing-a-hydrofoil" title="Link to this heading">¶</a></h2>
+<p>Open the following project with a wing-equipped underwater vehicle.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Lift/LiftSample.cnoid
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Confirm that WingController is under SimpleROV and that both CFD and Lift are under the simulator.</p></li>
+<li><p>Start inside the fluid region. Check that joystick axis 1 moves both wings.</p></li>
+<li><p>Move the wings while traveling forward and compare with the stationary case.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="How wing motion affects lift" src="../_images/LiftSample-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">How wing motion affects lift</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="liftsample-plugin-settings">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">LiftSample plugin settings</a><a class="headerlink" href="#liftsample-plugin-settings" title="Link to this heading">¶</a></h2>
+<p>LiftSimulatorItem reads the fluid density and the motion of the links carrying the wings.</p>
+<section id="wingdevice-node">
+<span id="device-wingdevice"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id6" role="doc-backlink">WingDevice node</a><a class="headerlink" href="#wingdevice-node" title="Link to this heading">¶</a></h3>
+<p>Attach this device to the link carrying the hydrofoil.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 55 </span><span class="caption-text">WingDevice fields</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WingDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wingspan</span></code></p></td>
+<td><p>Distance between wing tips. Defaults to 1 m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chord_length</span></code></p></td>
+<td><p>Distance from the leading edge to the trailing edge. Defaults to 1 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cl</span></code></p></td>
+<td><p>Lift coefficient. Defaults to 0.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The supplied LiftSimulatorItem calculates wing area by multiplying the X and Y dimensions of the bounding box of the link’s visual shape. It uses a lift coefficient of 0.1 times the angle of attack in degrees.</p>
+</section>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>The vehicle needs forward velocity for this test. Check the CFD region, wing orientation and link names if lift is absent.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="cfd-plugin.html"><span class="doc">CFD Plugin</span></a>, <a class="reference internal" href="joystick-adapter-plugin.html"><span class="doc">JoystickAdapter Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/lift-sample-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">Sample plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTuner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffects Plugin</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LiftSample Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlow Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlanner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistance Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phits-plugin.html">PHITS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Ally Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXR Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBar Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreview Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Client Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1 Plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="unsteady-flow-plugin.html" title="UnsteadyFlow Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffects Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">LiftSample Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

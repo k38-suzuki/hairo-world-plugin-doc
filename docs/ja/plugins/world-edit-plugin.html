@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>WorldEditプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="SimpleColliderプラグイン" href="simple-collider-plugin.html" />
+    <link rel="prev" title="BodyGeneratorプラグイン" href="body-generator-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WorldEditプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="worldedit">
+<span id="index-0"></span><h1>WorldEditプラグイン<a class="headerlink" href="#worldedit" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id10">WorldEditプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id11">ボディを一定量ずつ移動する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id12">WorldEditプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id13">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">WorldEditプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>例えばロボットを床の上で 10 cm ずつ動かし、最後に向きを 90 度変えます。ボディはロボットや床などのモデルを指します。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">ボディを一定量ずつ移動する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankを前方に10 cm移動させた後、左に90度向きを変えてみましょう。Tankの初期位置は（−2, −0.5, 0.106）[m]で、前方はワールド座標系のX軸の正方向となっています。</p>
+<p>「表示」-「ビューの表示」から「ボディ配置」を開きます。</p>
+<ol class="arabic simple">
+<li><p>シミュレーションを停止し、アイテムツリーでTankのみを選択します。</p></li>
+<li><p>座標系を「ワールド座標」、移動量を 0.1 にして「X+」を１回押します。X座標が−2 mから−1.9 mに変わります。</p></li>
+<li><p>回転量を 90 にし「Y+」のうち回転量の行にあるボタンを押します。</p></li>
+<li><p>「ボディ座標」に変え、移動量の「X+」で移動させます。今度はワールド座標系のY座標が−0.5 mから−0.4 mに変わります。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="上の行が位置、下の行が回転の操作です。" src="../_images/BodyLocationView.png" />
+<figcaption>
+<p><span class="caption-number">図 9 </span><span class="caption-text">上の行が位置、下の行が回転の操作です。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">WorldEditプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 15 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ワールド座標</p></td>
+<td><p>地面に固定した軸を使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ボディ座標</p></td>
+<td><p>各ボディの向きに従います。向きの異なる複数のボディでは移動方向も異なります。</p></td>
+</tr>
+<tr class="row-even"><td><p>移動量 [m]</p></td>
+<td><p>X、Y、Z の正負方向に１回で進む距離です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>回転量 [deg]</p></td>
+<td><p>R は X 軸回り、P は Y 軸回り、Y は Z 軸回りの回転です。</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 16 </span><span class="caption-text">ボディ配置ビューの操作ボタン</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ボタン</p></th>
+<th class="head"><p>動作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>X+／X−</p></td>
+<td><p>選択した座標系のX軸に沿って移動します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y+／Y−（移動量の行）</p></td>
+<td><p>Y軸に沿って移動します。</p></td>
+</tr>
+<tr class="row-even"><td><p>Z+／Z−</p></td>
+<td><p>Z軸に沿って移動します。ワールド座標系では上昇、下降に対応します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>R+／R−</p></td>
+<td><p>X軸まわりに回転します。これをロールと呼びます。</p></td>
+</tr>
+<tr class="row-even"><td><p>P+／P−</p></td>
+<td><p>Y軸まわりに回転します。これをピッチと呼びます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y+／Y−（回転量の行）</p></td>
+<td><p>Z軸まわりに回転します。これをヨーと呼びます。</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id9">
+<img alt="正面がワールドの Y 正方向を向く機体。橙色の矢印が移動方向です。" src="../_images/axes.svg" /><figcaption>
+<p><span class="caption-number">図 10 </span><span class="caption-text">正面がワールドの Y 正方向を向く機体。橙色の矢印が移動方向です。</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>移動量は初期値 1 m、回転量は 10 度で、入力範囲はどちらも 0～9999 です。位置がロックされたボディは移動しません。移動に成功すると初期状態も更新されます。</p>
+</div>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>移動と回転の両方に Y があります。横に動かしたい場合は移動量の行を使います。意図せず複数台が動いたら、選択数を１に戻します。</p>
+<p>関連項目　<a class="reference internal" href="body-generator-plugin.html"><span class="doc">BodyGeneratorプラグイン</span></a> ・ <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCameraプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/world-edit-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WorldEditプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

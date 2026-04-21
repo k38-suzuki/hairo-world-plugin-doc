@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>MotionCaptureプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="MotionReplayプラグイン" href="motion-replay-plugin.html" />
+    <link rel="prev" title="PyTorchプラグイン" href="pytorch-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="motion-replay-plugin.html" title="MotionReplayプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="pytorch-plugin.html" title="PyTorchプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">MotionCaptureプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="motioncapture">
+<span id="index-0"></span><h1>MotionCaptureプラグイン<a class="headerlink" href="#motioncapture" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id13">MotionCaptureプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id14">動き、軌跡、接触を記録する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id15">MotionCaptureプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id16">記録ファイルの選び方</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id17">マーカを使うモデル</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id18">マーカが記録に出ないとき</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id19">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">MotionCaptureプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>ロボットの姿勢の変化を後で再生したり、走った経路だけを点の列として比較したりできます。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">動き、軌跡、接触を記録する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankを走行させ、その動きと車体の中心が描く軌跡を記録してみましょう。記録の対象となるボディアイテムはTankです。</p>
+<p>シミュレータの下に「モーションキャプチャアイテム」を置きます。</p>
+<ol class="arabic simple">
+<li><p>Simulatorsの下のAISTSimulatorを展開し、追加したモーションキャプチャアイテムを選択します。</p></li>
+<li><p>対象ボディにTankを指定し、「全期間」と「モーションの記録」を選びます。軌跡も必要なら「軌跡の記録」を有効にします。</p></li>
+<li><p>自動保存を使う場合は出力先を指定します。数秒間走らせてから停止します。</p></li>
+<li><p>ツリーに追加された結果を展開し、Trajectories の Root と動作記録を見比べます。</p></li>
+</ol>
+<figure class="align-center" id="id9">
+<img alt="記録モード、保存先、記録内容を指定するプロパティ" src="../_images/MotionCaptureItem.png" />
+<figcaption>
+<p><span class="caption-number">図 26 </span><span class="caption-text">記録モード、保存先、記録内容を指定するプロパティ</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">MotionCaptureプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 31 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>対象ボディ</p></td>
+<td><p>名前をコンマで区切ります。空欄の場合は PassiveMarker を持つボディが対象です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>マーカ検出</p></td>
+<td><p>仮想の観測器から見えるマーカを調べます。</p></td>
+</tr>
+<tr class="row-even"><td><p>記録モード</p></td>
+<td><p>全期間は開始から終了まで、直近のみは直前の一定時間、記録なしは系列を残さない設定です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>記録保持時間</p></td>
+<td><p>直近のみで保持する秒数です。初期値 300 秒、最小 0.000001 秒。</p></td>
+</tr>
+<tr class="row-even"><td><p>自動保存</p></td>
+<td><p>シミュレーションの終了時に日時ごとのフォルダを作成し、記録を保存します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>保存先ディレクトリ</p></td>
+<td><p>空欄の場合はMotionCaptureとなります。相対パスの基準はプロジェクトの保存先です。未保存の場合はホームディレクトリとなります。</p></td>
+</tr>
+<tr class="row-even"><td><p>検出されたマーカのみ記録</p></td>
+<td><p>検出を使う場合、観測できたマーカだけに絞ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>モーションの記録</p></td>
+<td><p>ボディの動きを保存します。</p></td>
+</tr>
+<tr class="row-even"><td><p>軌跡の記録</p></td>
+<td><p>ルートやマーカの通過位置を点群として残します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>接触状態の記録</p></td>
+<td><p>接触の有無を時系列で残します。</p></td>
+</tr>
+<tr class="row-even"><td><p>ジョイスティック入力の記録</p></td>
+<td><p>スティックやボタンの操作を記録します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>デバイス</p></td>
+<td><p>記録の対象となる入力装置を指定します。初期値は /dev/input/js0 です。</p></td>
+</tr>
+<tr class="row-even"><td><p>ボーンカラー</p></td>
+<td><p>マーカをつなぐ線の色です。赤、緑、青、黄、白、灰から選びます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>トポロジタイプ</p></td>
+<td><p>チェーンは一続き、ツリーは枝分かれのある表現に使います。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">記録ファイルの選び方</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 32 </span><span class="caption-text">記録を有効にした場合の出力</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MotionSeq.yaml</p></td>
+<td><p>姿勢を再現する動作系列です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Root.pcd</p></td>
+<td><p>ルートリンクの原点の軌跡です。</p></td>
+</tr>
+<tr class="row-even"><td><p>マーカ名.pcd</p></td>
+<td><p>個々のマーカが描いた軌跡です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>DetectionSeq.yaml</p></td>
+<td><p>各時刻におけるマーカの検出結果です。</p></td>
+</tr>
+<tr class="row-even"><td><p>ContactSeq.yaml</p></td>
+<td><p>各時刻における接触状態です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>JoystickSeq.yaml</p></td>
+<td><p>入力記録を有効にした場合の操作履歴です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">マーカを使うモデル</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>目印を置くリンクに <a class="reference internal" href="../devices/index.html#device-passivemarker"><span class="std std-ref">PassiveMarker</span></a> を追加します。観測する側に <a class="reference internal" href="../devices/index.html#device-scopedevice"><span class="std std-ref">ScopeDevice</span></a> を取り付け、マーカが視野に入るように向きと距離を調整します。</p>
+<figure class="align-center" id="id12">
+<img alt="全期間では最初から、直近のみでは最後の指定時間だけを残します。" src="../_images/tail.svg" /><figcaption>
+<p><span class="caption-number">図 27 </span><span class="caption-text">全期間では最初から、直近のみでは最後の指定時間だけを残します。</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">マーカが記録に出ないとき</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>最初はマーカ検出とモーション・軌跡・接触状態の記録が有効です。自動保存と入力記録はオフです。ScopeDevice の正面はローカルの X 正方向です。観測器と PassiveMarker の両方がオンであることを確認し、マーカを視野内の近くに置きます。障害物を外して検出できたら、少しずつ元の位置に戻すと、距離・画角・遮蔽のどれが原因かを確認できます。</p>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>「対象ボディが見つかりません」と出たらツリーのボディ名をそのまま入力します。長い記録でメモリが増える場合は直近のみに変え、不要な記録を外します。</p>
+<p>関連項目　<a class="reference internal" href="motion-replay-plugin.html"><span class="doc">MotionReplayプラグイン</span></a> ・ <a class="reference internal" href="body-contact-plugin.html"><span class="doc">BodyContactプラグイン</span></a> ・ <a class="reference internal" href="frechet-distance-plugin.html"><span class="doc">FrechetDistanceプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/motion-capture-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="motion-replay-plugin.html" title="MotionReplayプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="pytorch-plugin.html" title="PyTorchプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">MotionCaptureプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

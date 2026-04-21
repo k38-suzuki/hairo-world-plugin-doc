@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>JoystickAdapterプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="JoystickActionプラグイン" href="joystick-action-plugin.html" />
+    <link rel="prev" title="Netemプラグイン" href="netem-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="joystick-action-plugin.html" title="JoystickActionプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="netem-plugin.html" title="Netemプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">JoystickAdapterプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="joystickadapter">
+<span id="index-0"></span><h1>JoystickAdapterプラグイン<a class="headerlink" href="#joystickadapter" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id11">JoystickAdapterプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id12">ゲームパッドで開始・停止する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id13">JoystickAdapterプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id14">仮想ジョイスティックの追加キー</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id15">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">JoystickAdapterプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>パソコンが受け取った入力をテストしてから、シミュレーションの開始方法を選びます。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">ゲームパッドで開始・停止する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankの走行には左スティックを、砲塔の操作には右スティックを用います。これらの操作を行う前に、シミュレーションの開始や停止もゲームパッドから行えるようにしてみましょう。</p>
+<p>「ツール」-「ジョイスティックテスタ」を選択します。動作の切り替えは「オプション」-「Joystick」です。</p>
+<ol class="arabic simple">
+<li><p>装置を接続してテスタでデバイスを選択します。軸を一つずつ動かし、ボタンを押して放します。</p></li>
+<li><p>「シミュレーション」ビューの左のボタンは SELECT、右のボタンは START に対応します。ビューを開き、最初は「オフ」で標準のツールバーから動作を確認します。</p></li>
+<li><p>「フルコントロール」にして停止中に START、実行中に START、再度 START の順に押して状態を見ます。</p></li>
+<li><p>SELECT で停止し、画面に出る次の操作を確かめます。</p></li>
+</ol>
+<figure class="align-center" id="id7">
+<img alt="装置を選ぶ前のテスタ。選択後に軸とボタンを調べます。" src="../_images/tester.png" />
+<figcaption>
+<p><span class="caption-number">図 21 </span><span class="caption-text">装置を選ぶ前のテスタ。選択後に軸とボタンを調べます。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id8">
+<img alt="オフのときのシミュレーションビュー" src="../_images/SimulationStateView.png" />
+<figcaption>
+<p><span class="caption-number">図 22 </span><span class="caption-text">オフのときのシミュレーションビュー</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">JoystickAdapterプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 27 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>オフ</p></td>
+<td><p>このプラグインからシミュレーションの開始・停止を操作しません。</p></td>
+</tr>
+<tr class="row-odd"><td><p>フルコントロールで停止中</p></td>
+<td><p>START で初期位置から、SELECT で現在位置から開始します。</p></td>
+</tr>
+<tr class="row-even"><td><p>フルコントロールで実行中</p></td>
+<td><p>START で一時停止・再開、SELECT で停止します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>スタート／ストップのみ</p></td>
+<td><p>START で開始と停止を切り替えます。SELECT でメインウィンドウを閉じるため、先に作業を保存してください。</p></td>
+</tr>
+<tr class="row-even"><td><p>対応／未対応</p></td>
+<td><p>機種ごとの割り当ての有無を確認する目印です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">仮想ジョイスティックの追加キー</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 28 </span><span class="caption-text">画面上のキーと対応する入力</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Q／P</p></td>
+<td><p>左／右トリガー</p></td>
+</tr>
+<tr class="row-odd"><td><p>W／O</p></td>
+<td><p>左／右肩ボタン</p></td>
+</tr>
+<tr class="row-even"><td><p>V／N</p></td>
+<td><p>左右のスティック押し込み</p></td>
+</tr>
+<tr class="row-odd"><td><p>R／U</p></td>
+<td><p>SELECT／START</p></td>
+</tr>
+<tr class="row-even"><td><p>スペース</p></td>
+<td><p>ロゴボタン</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>装置が見えない場合は接続と入力装置のアクセス権（開始操作の既定は /dev/input/js0）を確認します。テスタでは動いても機体が動かない場合は、プロジェクト側の操縦用コントローラと入力先を確認します。</p>
+<p>関連項目　<a class="reference internal" href="ally-plugin.html"><span class="doc">Allyプラグイン</span></a> ・ <a class="reference internal" href="joystick-action-plugin.html"><span class="doc">JoystickActionプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/joystick-adapter-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="joystick-action-plugin.html" title="JoystickActionプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="netem-plugin.html" title="Netemプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">JoystickAdapterプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

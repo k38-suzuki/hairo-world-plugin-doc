@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Device node reference &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sample plugins" href="../samples/index.html" />
+    <link rel="prev" title="FileBrowser Plugin" href="../plugins/file-browser-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../samples/index.html" title="Sample plugins"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../plugins/file-browser-plugin.html" title="FileBrowser Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../plugins/index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Device node reference</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="device-node-reference">
+<h1>Device node reference<a class="headerlink" href="#device-node-reference" title="Link to this heading">¶</a></h1>
+<p>In a body file, you can specify which devices a robot carries and where and how they are mounted. This page covers the devices provided by the CFD and MotionCapture plugins. Load the plugin that provides each device before opening the model.</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#fields-common-to-devices" id="id7">Fields common to devices</a></p></li>
+<li><p><a class="reference internal" href="#thruster-node" id="id8">Thruster node</a></p></li>
+<li><p><a class="reference internal" href="#rotor-node" id="id9">Rotor node</a></p></li>
+<li><p><a class="reference internal" href="#batterydevice-node" id="id10">BatteryDevice node</a></p></li>
+<li><p><a class="reference internal" href="#passivemarker-node" id="id11">PassiveMarker node</a></p></li>
+<li><p><a class="reference internal" href="#scopedevice-node" id="id12">ScopeDevice node</a></p></li>
+</ul>
+</nav>
+<section id="fields-common-to-devices">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Fields common to devices</a><a class="headerlink" href="#fields-common-to-devices" title="Link to this heading">¶</a></h2>
+<p>Add one node per device to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> list of the link that carries it.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 47 </span><span class="caption-text">Device identification and placement</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Device type. Use the exact capitalization shown below.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Device name. If the controller looks up a device by name, use the name it expects.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>Integer identifying a device among devices of the same type.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">translation</span></code></p></td>
+<td><p>Mounting position in metres, given as <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z</span> <span class="pre">]</span></code> in the parent frame. Defaults to the parent origin.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotation</span></code></p></td>
+<td><p>Orientation relative to the parent, given as <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">angle</span> <span class="pre">]</span></code>. The first three values specify the rotation axis. Format 2.0 uses degrees. By default the device faces the same way as its parent.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The following excerpt mounts a rotor on a chassis link. If the link already has an <code class="docutils literal notranslate"><span class="pre">elements</span></code> list, append the rotor to that list.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rotor</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rotor_FR</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">thrust_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<p>Here the rotor accepts thrust commands from 0 to 2 N. Use a controller to supply the command.</p>
+</section>
+<section id="thruster-node">
+<span id="device-thruster"></span><span id="index-0"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">Thruster node</a><a class="headerlink" href="#thruster-node" title="Link to this heading">¶</a></h2>
+<p>Defines an underwater thruster. Positive thrust acts along the local positive X axis. Thrust applies when the link origin is inside a fluid region with a density of at least 500 kg/m³. See <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFD Plugin</span></a>.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 48 </span><span class="caption-text">Thruster fields</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Thruster</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_range</span></code></p></td>
+<td><p>Thrust limits in newtons, given as <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">minimum,</span> <span class="pre">maximum</span> <span class="pre">]</span></code>. By default thrust can act in either direction.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_offset</span></code></p></td>
+<td><p>Thrust added after limiting the command to the specified range. Defaults to 0 N.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">torque_offset</span></code></p></td>
+<td><p>Offset added to the torque about the thrust axis. Defaults to 0 N·m.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rotor-node">
+<span id="device-rotor"></span><span id="index-1"></span><h2><a class="toc-backref" href="#id9" role="doc-backlink">Rotor node</a><a class="headerlink" href="#rotor-node" title="Link to this heading">¶</a></h2>
+<p>Defines a rotor for flight. Positive thrust acts along the local positive Z axis. Thrust applies when the link origin is inside a fluid region with a density of below 500 kg/m³. See <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFD Plugin</span></a>.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 49 </span><span class="caption-text">Rotor fields</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Rotor</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_range</span></code></p></td>
+<td><p>Thrust limits in newtons, given as <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">minimum,</span> <span class="pre">maximum</span> <span class="pre">]</span></code>. The default minimum is 0 with no practical upper limit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thrust_offset</span></code></p></td>
+<td><p>Thrust added after limiting the command to the specified range. Defaults to 0 N.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">torque_offset</span></code></p></td>
+<td><p>Offset added to the torque about the thrust axis. Defaults to 0 N·m.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="batterydevice-node">
+<span id="device-batterydevice"></span><span id="index-2"></span><h2><a class="toc-backref" href="#id10" role="doc-backlink">BatteryDevice node</a><a class="headerlink" href="#batterydevice-node" title="Link to this heading">¶</a></h2>
+<p>Tracks remaining charge from current and elapsed time. See <a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFD Plugin</span></a>.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 50 </span><span class="caption-text">BatteryDevice fields</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BatteryDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_capacity</span></code></p></td>
+<td><p>Full charge in mAh. Use a positive finite value. The default imposes no practical limit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">current</span></code></p></td>
+<td><p>Current in milliamperes. Positive values discharge the battery and negative values charge it. Defaults to 0 mA.</p></td>
+</tr>
+</tbody>
+</table>
+<p>With <code class="docutils literal notranslate"><span class="pre">max_capacity</span></code> set to 1000 and <code class="docutils literal notranslate"><span class="pre">current</span></code> to 2000, a fully charged battery has 900 mAh remaining after 180 seconds.</p>
+</section>
+<section id="passivemarker-node">
+<span id="device-passivemarker"></span><span id="index-3"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">PassiveMarker node</a><a class="headerlink" href="#passivemarker-node" title="Link to this heading">¶</a></h2>
+<p>Places a marker at the point to track. See <a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCapture Plugin</span></a>.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 51 </span><span class="caption-text">PassiveMarker fields</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PassiveMarker</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p>Marker radius. Defaults to 0.05 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>RGB colour. Defaults to red, <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>Transparency from 0 (opaque, the default) to 1 (transparent).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="scopedevice-node">
+<span id="device-scopedevice"></span><span id="index-4"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">ScopeDevice node</a><a class="headerlink" href="#scopedevice-node" title="Link to this heading">¶</a></h2>
+<p>Defines the viewing volume for marker detection. The device looks along its positive X axis. See <a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCapture Plugin</span></a>.</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 52 </span><span class="caption-text">ScopeDevice fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ScopeDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_of_view</span></code></p></td>
+<td><p>Horizontal field of view in degrees, greater than 0 and less than 180. Defaults to 65.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far_distance</span></code></p></td>
+<td><p>Depth along the viewing axis. Use a positive distance. Defaults to 10 m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code></p></td>
+<td><p>Width and height of the viewing area as a ratio of two positive numbers. Defaults to <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">16,</span> <span class="pre">9</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffuse</span></code></p></td>
+<td><p>RGB diffuse colour of the viewing volume. Defaults to <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ambient_intensity</span></code></p></td>
+<td><p>Ambient reflectance. Defaults to 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shininess</span></code></p></td>
+<td><p>Surface shininess. Defaults to 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>Transparency from 0 (opaque, the default) to 1 (transparent).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/devices/index.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins/index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/index.html#file-management">File management</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../plugins/index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../samples/index.html" title="Sample plugins"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../plugins/file-browser-plugin.html" title="FileBrowser Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../plugins/index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Device node reference</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

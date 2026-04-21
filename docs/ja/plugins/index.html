@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>プラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="BodyGeneratorプラグイン" href="body-generator-plugin.html" />
+    <link rel="prev" title="インストール" href="../install/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../install/index.html" title="インストール"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">プラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>プラグイン<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>HAIROWorldでは、作業現場をモデル化する機能や、ロボットを遠隔操作してその動きを調べる機能を、Choreonoidのプラグインとして提供しています。本章では、プラグインを用途ごとに紹介します。サンプルとして提供しているものは <a class="reference internal" href="../samples/index.html"><span class="doc">サンプルプラグイン</span></a> にまとめています。</p>
+<nav class="contents local" id="id2">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id3" id="id14">プラグインの基礎</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id15">モデルと作業環境の作成</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id16">シミュレーション用プラグイン</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id17">操作・制御用プラグイン</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id18">動作の記録・再生と評価</a></p></li>
+<li><p><a class="reference internal" href="#id10" id="id19">カメラ・映像・音響用プラグイン</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id20">画面の設定と動作状況の確認</a></p></li>
+<li><p><a class="reference internal" href="#id12" id="id21">ファイルの管理</a></p></li>
+<li><p><a class="reference internal" href="#id13" id="id22">デバイスの設定</a></p></li>
+</ul>
+</nav>
+<section id="id3">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">プラグインの基礎</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>プラグインの有効化<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>HAIROWorldのプラグインを利用するには、Choreonoidのビルド時にCMakeの設定で <code class="docutils literal notranslate"><span class="pre">BUILD_HAIRO_WORLD_PLUGIN</span></code> を <strong>ON</strong> にします。初期設定では有効になっています。</p>
+<p>個別に有効にする必要があるプラグインもあります。例えば、音を再生するOpenALプラグインを利用するには、OpenALの開発用ライブラリを用意し、<code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_PLUGIN</span></code> を <strong>ON</strong> にしてビルドします。各プラグインの設定項目と必要なライブラリについては、 <a class="reference internal" href="../install/index.html"><span class="doc">インストール</span></a> の「プラグイン別の設定」と各プラグインの解説を参照してください。</p>
+</section>
+<section id="id5">
+<h3>プラグインファイルの配置と読み込み<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>Choreonoidは起動時にプラグイン用のディレクトリから各プラグインを読み込みます。例えば、UbuntuでビルドしたCFDプラグインは、ビルド先の <code class="docutils literal notranslate"><span class="pre">lib/choreonoid-x.y</span></code> に <code class="docutils literal notranslate"><span class="pre">libCnoidCFDPlugin.so</span></code> という名前で格納されます。ここで、<code class="docutils literal notranslate"><span class="pre">x.y</span></code> はChoreonoidのバージョン番号です。</p>
+<p>読み込みの結果はメッセージビューで確認できます。目的のプラグインが見つからない場合は、起動したChoreonoidのプラグイン用ディレクトリにファイルがあるか、必要なライブラリや他のプラグインの読み込みに失敗していないかを確認してください。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>一度インストールしたファイルは、ビルド設定を <strong>OFF</strong> にして再インストールしても残ることがあります。無効にしたはずのプラグインが読み込まれる場合は、インストール先も確認してください。</p>
+</div>
+</section>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">モデルと作業環境の作成</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>階段や配管等のモデルを作成し、ロボットが走行する環境に配置します。競技コースを作る場合は、通過点や得点を設定したり、ミッションに応じて環境とロボットをまとめて読み込んだりすることもできます。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="body-generator-plugin.html">BodyGeneratorプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-edit-plugin.html">WorldEditプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simple-collider-plugin.html">SimpleColliderプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="task-edit-plugin.html">TaskEditプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wrs-util-plugin.html">WRSUtilプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">シミュレーション用プラグイン</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>空気や水から機体に働く力を計算したり、通信に遅れのある環境で遠隔操作を試したりします。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cfd-plugin.html">CFDプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="netem-plugin.html">Netemプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">操作・制御用プラグイン</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>ゲームパッドのボタンに操作を割り当てたり、学習済みのモデルを用いてロボットを制御したりします。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="joystick-adapter-plugin.html">JoystickAdapterプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="joystick-action-plugin.html">JoystickActionプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pytorch-plugin.html">PyTorchプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id9">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">動作の記録・再生と評価</a><a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<p>ロボットの動きを記録し、別の走行と重ねて再生します。障害物との接触回数を調べることもできます。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="motion-capture-plugin.html">MotionCaptureプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motion-replay-plugin.html">MotionReplayプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="body-contact-plugin.html">BodyContactプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">カメラ・映像・音響用プラグイン</a><a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p>カメラ画像にノイズや歪みを加えたり、視点をロボットに追従させたりします。接触音を再生する機能もあります。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="vfx-plugin.html">VFXプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tpv-camera-plugin.html">TPVCameraプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openal-plugin.html">OpenALプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id11">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">画面の設定と動作状況の確認</a><a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<p>ビューの配置を保存したり、シミュレーション中の計算負荷やメモリの使用量を確認したりします。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="system-ui-plugin.html">SystemUIプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource-monitor-plugin.html">ResourceMonitorプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id12">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">ファイルの管理</a><a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<p>ファイルブラウザからプロジェクトを探して開きます。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="file-browser-plugin.html">FileBrowserプラグイン</a></li>
+</ul>
+</div>
+</section>
+<section id="id13">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">デバイスの設定</a><a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+<p>ボディファイルに、ロータやスラスタなどの取り付け位置や向きを記述します。推力の範囲やバッテリーの容量など、機器ごとの設定もここで説明します。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../devices/index.html">デバイスノードのリファレンス</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/index.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">プラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../install/index.html" title="インストール"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">プラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

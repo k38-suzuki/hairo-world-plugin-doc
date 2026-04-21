@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>サンプルプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="DeviceTunerプラグイン" href="../plugins/device-tuner-plugin.html" />
+    <link rel="prev" title="デバイスノードのリファレンス" href="../devices/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="../plugins/device-tuner-plugin.html" title="DeviceTunerプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">サンプルプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>サンプルプラグイン<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>ここでは、<code class="docutils literal notranslate"><span class="pre">sample</span></code> ディレクトリに収められているプラグインを紹介します。利用するプラグインに応じて、 <a class="reference internal" href="../install/index.html"><span class="doc">インストール</span></a> の「プラグイン別の設定」を参照し、対応するCMakeの項目を有効にしてビルドしてください。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTunerプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#id2">DeviceTunerプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#id3">カメラとライトを調整する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#id4">DeviceTunerプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/aero-effects-plugin.html">AeroEffectsプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#id2">AeroEffectsプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#id3">ロータと床・壁・天井の距離を比較する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#id4">AeroEffectsプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#id5">同梱機体の係数例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#id6">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/lift-sample-plugin.html">LiftSampleプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#id2">LiftSampleプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#id3">水中翼の働きを調べる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#id4">LiftSampleプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html">UnsteadyFlowプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#id2">UnsteadyFlowプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#id3">流れを周期的に変える</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#id4">UnsteadyFlowプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/joint-planner-plugin.html">JointPlannerプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#id2">JointPlannerプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#id3">ロボットアームの経路を計画する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#id4">JointPlannerプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/frechet-distance-plugin.html">FrechetDistanceプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id2">FrechetDistanceプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id3">２本の軌跡のずれを測る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id4">FrechetDistanceプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id5">値の読み方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id6">試験用の点群を用意する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#id7">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/phits-plugin.html">PHITSプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#id2">PHITSプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#id3">線量分布を断面で見る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#id4">PHITSプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#id5">線量計とガンマカメラ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#id7">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/ally-plugin.html">Allyプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#id2">Allyプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#pc">携帯型PCの内蔵パッドを使う</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#id3">Allyプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#id4">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/openxr-plugin.html">OpenXRプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#id2">OpenXRプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#id3">仮想・実機ヘッドセットでシーンを見る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#id4">OpenXRプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/zbar-plugin.html">ZBarプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#id2">ZBarプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#qr">表示中の画像からQRコードを読む</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#id3">ZBarプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#id4">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/icon-preview-plugin.html">IconPreviewプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#id2">IconPreviewプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#id3">テーマのアイコンを調べる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#id4">IconPreviewプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/s3-client-plugin.html">S3Clientプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#id2">S3Clientプラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#id3">ファイル転送の準備をする</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#id4">S3Clientプラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/s3-sample1-plugin.html">S3Sample1プラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#id2">S3Sample1プラグインの概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#id3">ローカルの保存先とファイルをやり取りする</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#id4">S3Sample1プラグインの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#id5">動作上の注意</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/samples/index.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">サンプルプラグイン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTunerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html">AeroEffectsプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html">LiftSampleプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html">UnsteadyFlowプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html">JointPlannerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html">FrechetDistanceプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html">PHITSプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html">Allyプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html">OpenXRプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html">ZBarプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html">IconPreviewプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html">S3Clientプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html">S3Sample1プラグイン</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="../plugins/device-tuner-plugin.html" title="DeviceTunerプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">サンプルプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

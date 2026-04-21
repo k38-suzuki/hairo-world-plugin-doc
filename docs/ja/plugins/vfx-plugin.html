@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>VFXプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="TPVCameraプラグイン" href="tpv-camera-plugin.html" />
+    <link rel="prev" title="BodyContactプラグイン" href="body-contact-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="tpv-camera-plugin.html" title="TPVCameraプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="body-contact-plugin.html" title="BodyContactプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VFXプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="vfx">
+<span id="index-0"></span><h1>VFXプラグイン<a class="headerlink" href="#vfx" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id17">VFXプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id18">カメラ画像にノイズや歪みを加える</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id19">VFXプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id20">時間で切り替える</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id21">サンプルで見比べる</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id22">カメラが入る場所を確かめる</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id23">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id24">ビジョンシミュレータの共通設定</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">VFXプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>同じ経路を通るときに、特定の場所や時間だけカメラ画像を見えにくくします。変化を観察するのはカメラの画像ビューです。</p>
+<p>本プラグインはBody、GLVisionSimulator、SimpleColliderプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">カメラ画像にノイズや歪みを加える</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankに搭載されているKinectの画像にノイズを加えてみましょう。ここで変化するのは画像ビューに表示されるカメラ画像です。シーンビューには従来どおりのシーンが表示されます。</p>
+<p>AISTシミュレータの子に「VFXビジョンシミュレータ」を置きます。ワールドにタイプ「画像」のマルチコライダを作ります。</p>
+<ol class="arabic simple">
+<li><p>VFXビジョンシミュレータの対象ボディをTank、対象センサをKinectとします。同じカメラを計算するGLビジョンシミュレータがある場合は、そちらを無効にしておきます。</p></li>
+<li><p>領域を VFXCollider1 と名付け、位置に <code class="docutils literal notranslate"><span class="pre">-1</span> <span class="pre">-0.5</span> <span class="pre">0.5</span></code> 、サイズに <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">1</span> <span class="pre">1</span></code> を指定します。</p></li>
+<li><p>領域を右クリックして「画像」を選び、標準偏差だけを 0.1 にして「了解」を押します。</p></li>
+<li><p>AISTSimulatorを選択してシミュレーションを開始し、画像ビューバーでTankのKinectを選択します。Tankを直進させ、領域に入る前と入った後の画像を比較してください。時間でも切り替えるときは領域の値をいったん戻し、イベントファイルを指定して開始し直します。</p></li>
+</ol>
+<figure class="align-center" id="id10">
+<img alt="画像の設定。最初は１項目だけを変えると違いを確認できます。" src="../_images/VFX.png" />
+<figcaption>
+<p><span class="caption-number">図 30 </span><span class="caption-text">画像の設定。最初は１項目だけを変えると違いを確認できます。</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">VFXプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 35 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>色相</p></td>
+<td><p>色合いを0～1の範囲で調整します。hsvの第1成分です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>彩度</p></td>
+<td><p>色の鮮やかさを0～1の範囲で調整します。hsvの第2成分です。</p></td>
+</tr>
+<tr class="row-even"><td><p>明度</p></td>
+<td><p>明るさを0～1の範囲で調整します。hsvの第3成分です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>赤／緑／青（rgb）</p></td>
+<td><p>各 0～1。色ごとに変化を与えます。</p></td>
+</tr>
+<tr class="row-even"><td><p>歪み係数（coef_b）</p></td>
+<td><p>−1～0。まず 0 と小さな負の値で格子状の被写体を見比べます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>拡大率（coef_d）</p></td>
+<td><p>1～32。設定画面では 1 が基準です。</p></td>
+</tr>
+<tr class="row-even"><td><p>標準偏差（std_dev）</p></td>
+<td><p>0～1。画像全体のばらつきの強さです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>白色ノイズの量</p></td>
+<td><p>画像に加える白い点の量（salt_amount）を0～1で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>白色ノイズの確率</p></td>
+<td><p>白色ノイズを加える確率（salt_chance）を0～1で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>黒色ノイズの量</p></td>
+<td><p>画像に加える黒い点の量（pepper_amount）を0～1で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>黒色ノイズの確率</p></td>
+<td><p>黒色ノイズを加える確率（pepper_chance）を0～1で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>モザイクの確率</p></td>
+<td><p>モザイク処理を行う確率（mosaic_chance）を0～1で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>モザイクのサイズ</p></td>
+<td><p>一つの区画の大きさ（kernel）を8～64で指定します。値が大きいほど画像が粗くなります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>イベントファイル</p></td>
+<td><p>VFXビジョンシミュレータ側に YAML のパスを指定します。開始時に読み込まれます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">時間で切り替える</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">events</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Noise</span>
+<span class="w">    </span><span class="nt">std_dev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">    </span><span class="nt">coef_d</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">begin_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">end_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
+<span class="w">    </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">cycle</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">target_collider</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">VFXCollider1</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 36 </span><span class="caption-text">時間と適用先</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>events</p></td>
+<td><p>一連のイベントをリストとして記述します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>個々のイベントの名前です。読み込むとVFXEventItemが作成されます。</p></td>
+</tr>
+<tr class="row-even"><td><p>target_collider</p></td>
+<td><p>効果を加える領域名の配列です。ボディ名とは異なります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>begin_time</p></td>
+<td><p>効果を加え始める時刻を秒単位で指定します。この時刻を含みます。</p></td>
+</tr>
+<tr class="row-even"><td><p>end_time</p></td>
+<td><p>終了時刻を秒単位で指定します。終了時刻に達すると効果はなくなります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>duration</p></td>
+<td><p>開始時刻からの継続時間を秒単位で指定します。begin_timeにこの値を加えた時刻とend_timeのうち、遅い方が実際の終了時刻となります。</p></td>
+</tr>
+<tr class="row-even"><td><p>cycle</p></td>
+<td><p>両方が正なら初回終了後に繰り返します。[ 2, 3 ] は終了後３秒休み、２秒有効にします。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">サンプルで見比べる</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>上の例にVFXCollider2を追加し、下表のように配置します。プラグイン集に付属の vfx_events.yaml は、最初の５秒に VFXCollider1 で標準偏差 0.3、次の５秒に VFXCollider2 でモザイクの確率 0.3 を設定します。両方の時刻に同じ位置で待つだけでは、別の領域の効果は確認できません。</p>
+<figure class="align-center" id="id13">
+<img alt="vfx_events.yaml の対象領域と時間。境目は５秒です。" src="../_images/eventtime.svg" /><figcaption>
+<p><span class="caption-number">図 31 </span><span class="caption-text">vfx_events.yaml の対象領域と時間。境目は５秒です。</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">カメラが入る場所を確かめる</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 37 </span><span class="caption-text">サンプルの２つの領域</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>中心位置 [m]</p></th>
+<th class="head"><p>大きさ [m]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VFXCollider1</p></td>
+<td><p>−1、−0.5、0.5</p></td>
+<td><p>1 × 1 × 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>VFXCollider2</p></td>
+<td><p>0、−0.5、0.5</p></td>
+<td><p>1 × 1 × 1</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>領域名の大文字と小文字、カメラの対象指定、開始時刻を確認します。カメラのレンズ位置ではなく、取り付け先リンクの原点で範囲を判定します。複数の領域やイベントが重なると効果が合成されます。</p>
+</section>
+<section id="id9">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">ビジョンシミュレータの共通設定</a><a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id15">
+<img alt="GLビジョンから引き継ぐ対象と描画条件、追加されたイベントファイル" src="../_images/VFXVisionSimulatorItem.png" />
+<figcaption>
+<p><span class="caption-number">図 32 </span><span class="caption-text">GLビジョンから引き継ぐ対象と描画条件、追加されたイベントファイル</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 38 </span><span class="caption-text">VFXビジョンで使う共通プロパティ</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>対象ボディ</p></td>
+<td><p>計算対象のボディ名を指定します。ここではTankとします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>対象センサ</p></td>
+<td><p>ボディに搭載されているセンサの名前を指定します。ここではKinectとします。</p></td>
+</tr>
+<tr class="row-even"><td><p>最大フレームレート</p></td>
+<td><p>1秒間に生成する画像の枚数の上限です。初期値は1000です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>最大レイテンシ [秒]</p></td>
+<td><p>画像が利用できるようになるまでの遅れの上限です。初期値は1秒です。</p></td>
+</tr>
+<tr class="row-even"><td><p>ビジョンデータの記録</p></td>
+<td><p>画像などを記録に含めるかを選びます。記録時は使用メモリにも注意します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>スレッドモード</p></td>
+<td><p>描画処理をまとめるか、センサ単位またはスクリーン単位にするかを選びます。</p></td>
+</tr>
+<tr class="row-even"><td><p>ベストエフォート</p></td>
+<td><p>処理が追いつかない場合に画像の更新を待つかに関係します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>全てのシーンオブジェクト</p></td>
+<td><p>描画対象にほかのシーン項目を含めるかを設定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>レンジセンサ精度係数</p></td>
+<td><p>距離を求めるための描画の精度を指定します。1以上の値を設定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>深度エラー</p></td>
+<td><p>奥行き方向の距離に加える誤差です。</p></td>
+</tr>
+<tr class="row-even"><td><p>背景色</p></td>
+<td><p>物体の映っていない部分の色をRGBで指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヘッドライト</p></td>
+<td><p>視点から前方を照らす光源を有効にします。</p></td>
+</tr>
+<tr class="row-even"><td><p>ワールドライト</p></td>
+<td><p>ワールドの照明を有効にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>追加のライト</p></td>
+<td><p>モデルなどに取り付けた光源を有効にします。</p></td>
+</tr>
+<tr class="row-even"><td><p>アンチエイリアシング</p></td>
+<td><p>物体の輪郭に沿って生じるぎざぎざを目立たなくします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>MSAAレベル</p></td>
+<td><p>輪郭を滑らかにするためのサンプリングの段階を選択します。</p></td>
+</tr>
+<tr class="row-even"><td><p>無限遠クリップ</p></td>
+<td><p>遠方の描画範囲に関する設定です。</p></td>
+</tr>
+</tbody>
+</table>
+<p>関連項目　<a class="reference internal" href="simple-collider-plugin.html"><span class="doc">SimpleColliderプラグイン</span></a> ・ <a class="reference internal" href="device-tuner-plugin.html"><span class="doc">DeviceTunerプラグイン</span></a> ・ <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCameraプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/vfx-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="tpv-camera-plugin.html" title="TPVCameraプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="body-contact-plugin.html" title="BodyContactプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VFXプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

@@ -1,31 +1,25 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="./">
+<html lang="ja" data-content_root="./">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="0; url=ja/index.html" http-equiv="refresh" />
 
-    <title>HAIROWorldPluginマニュアル &#8212; hairo-world-plugin-doc 0.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <title>HAIROWorldプラグインマニュアル &#8212; HAIROWorld Plugin Manual  ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css?v=601dbdee" />
-    <script src="_static/documentation_options.js?v=7026087e"></script>
+    <script src="_static/documentation_options.js?v=c033477b"></script>
     <script src="_static/doctools.js?v=888ff710"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="HAIROWorldPlugin" href="about/index.html" /> 
+    <script src="_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="search" title="検索" href="search.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
+      <h3>ナビゲーション</h3>
       <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="about/index.html" title="HAIROWorldPlugin"
-             accesskey="N">next</a> |</li>
-        <li class="nav-item nav-item-0"><a href="#">hairo-world-plugin-doc 0.0.0 documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">HAIROWorldPluginマニュアル</a></li> 
+        <li class="nav-item nav-item-0"><a href="#">HAIROWorld Plugin Manual  ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">HAIROWorldプラグインマニュアル</a></li> 
       </ul>
     </div>  
 
@@ -34,130 +28,12 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="hairoworldplugin">
-<h1>HAIROWorldPluginマニュアル<a class="headerlink" href="#hairoworldplugin" title="Link to this heading">¶</a></h1>
-<p>　このサイトでは、日本原子力研究開発機構が開発したChoreonoidの拡張機能「HAIROWorldPlugin」の使い方を説明します。HAIROWorldPluginは、Choreonoid開発版上で動作することを確認しており、今後もChoreonoidの最新のバージョンに対応していく予定です。 <strong>（2026/03時点では、choreonoid-2.4に対応しています。）</strong> 対応OSはUbuntu22.04 LTSとUbuntu24.04 LTSです。他のOS、ディストリビューション、バージョン、アーキテクチャについては、公式にはサポートしておりません。Ubuntuベースの他のディストリビューションでは、ビルドをうまく通せば動作する可能性もありますが、保証はできません。また、VMWare・VirtualBox等の仮想マシンでの使用についても動作を保証できませんので、予めご了承ください。</p>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldPlugin</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/about.html">HAIROWorldPluginについて</a></li>
+  <section id="hairoworld">
+<h1>HAIROWorldプラグインマニュアル<a class="headerlink" href="#hairoworld" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p><a class="reference external" href="ja/index.html">日本語版</a></p></li>
+<li><p><a class="reference external" href="en/index.html">English</a></p></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="install/index.html">インストール</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install/install.html">ソースコードからのビルドとインストール</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="cfd/index.html">CFDプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cfd/cfd.html">ROV／UAVのシミュレーション</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="netem/index.html">NetEmプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="netem/netem.html">通信障害効果の設定</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="vfx/index.html">VFXプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="vfx/image.html">カメラ画像のシミュレーション</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="motion/index.html">MotionCaptureプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="motion/motion.html">マーカ軌道の記録と表示</a></li>
-<li class="toctree-l2"><a class="reference internal" href="motion/collision.html">干渉の記録・表示</a></li>
-<li class="toctree-l2"><a class="reference internal" href="motion/logger.html">ジョイスティック状態の記録</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="phits/index.html">PHITSプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="phits/phits.html">放射線挙動のシミュレーション</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="body/index.html">BodyCreatorプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="body/pipe.html">パイプモデルの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/grating.html">グレーチングモデルの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/slope.html">スロープモデルの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/terrain.html">ボックステレインモデルの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/crawler.html">クローラロボットモデルの生成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/inertia.html">慣性モーメントの計算</a></li>
-<li class="toctree-l2"><a class="reference internal" href="body/convert.html">ボディモデルの変換</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="bookmark/index.html">Bookmarkプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="bookmark/bookmark.html">プロジェクトのブックマーク登録</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bookmark/history.html">プロジェクトの履歴表示・読み込み</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="joystick/index.html">VirtualJoystickプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="joystick/status.html">ジョイスティック状態の表示</a></li>
-<li class="toctree-l2"><a class="reference internal" href="joystick/joystick.html">シミュレーションの操作</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ompl/index.html">IKPlannerプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ompl/ikplanner.html">経路の生成</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="lift/index.html">LiftSampleプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="lift/lift.html">揚力のシミュレーション</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="ros/index.html">ROSとの連携</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ros2/index.html">ROS2との連携</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ros2/intro.html">HAIROWorldプラグインとROS2の連携</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ros2/build.html">HAIROWorldプラグイン関連パッケージのビルド</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ros2/example.html">サンプルの実行</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ros2/teleop.html">PC2台を用いたドローンの操作</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="paper/index.html">関連論文</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="paper/index.html#hairoworldplugin">HAIROWorldPlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="paper/index.html#qtcapp">Qtcapp</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tips/index.html">補足事項</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tips/qtcapp.html">ネットワークエミュレータ(Qtcapp)の使用方法について</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tips/ur.html">URサンプルについて</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tips/remap.html">ROS2版choreonoid_joyの使い方</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="update/index.html">更新履歴</a></li>
-<li class="toctree-l1"><a class="reference internal" href="note/index.html">パッチノート</a></li>
-<li class="toctree-l1"><a class="reference internal" href="en/index.html">HAIROWorldPlugin Operation Manual (in English)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="en/install/index.html">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="en/extension/index.html">Extensions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="en/update/index.html">Updates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="en/note/index.html">Patch note</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="wrs/index.html">講習会特設ページ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="wrs/step1.html">ステップ１：シミュレーションプロジェクトの作成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wrs/step2.html">ステップ２：ドローンのシミュレーション</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wrs/step3.html">ステップ３：カメラ画像のシミュレーション</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="internship/index.html">Crawlerチュートリアル</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="internship/step0.html">ステップ0: Crawlerモデルの作成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step1.html">ステップ1: シミュレーションプロジェクトの作成</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step2.html">ステップ2: コントローラの作成と導入</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step3.html">ステップ3: ゲームパッドによるカメラ台座の制御</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step4.html">ステップ4: ゲームパッドによるヒンジの制御</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step5.html">ステップ5: クローラの制御</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step6.html">ステップ6: サブクローラの制御</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step7.html">ステップ7: ライトの制御</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/step8.html">ステップ8: カメラ画像のシミュレーションと取得</a></li>
-<li class="toctree-l2"><a class="reference internal" href="internship/crawler.html">Crawlerモデルファイル全記述内容</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="wrsutil/index.html">WRSUtilプラグイン</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="wrsutil/wrs2025.html">競技環境の構築（本大会）***編集中（2025/05/01更新）***</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wrsutil/wrs2025mat.html">マテリアルの設定（本大会）***New（2025/07/29追加）***</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wrsutil/wrs2024pre.html">競技環境の構築（プレ大会）</a></li>
-</ul>
-</li>
-</ul>
-</div>
-<p>以下の画像をクリックすると紹介動画が再生されます。</p>
-<a class="reference external image-reference" href="https://naraha.jaea.go.jp/information/files/2020/1211/movie/hairoworld2.mp4"><img alt="_images/title.png" src="_images/title.png" /></a>
-</section>
-<section id="id1">
-<h1>免責事項<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p>　HAIROWorldPluginの使用に伴うトラブルやその他の損失・損害について当機構では一切の責任を負いません。予めご了承ください。</p>
 </section>
 
 
@@ -167,61 +43,12 @@
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
-<h3><a href="#">Table Of Contents</a></h3>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldPlugin</a></li>
-<li class="toctree-l1"><a class="reference internal" href="install/index.html">インストール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cfd/index.html">CFDプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="netem/index.html">NetEmプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vfx/index.html">VFXプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="motion/index.html">MotionCaptureプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="phits/index.html">PHITSプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="body/index.html">BodyCreatorプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bookmark/index.html">Bookmarkプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="joystick/index.html">VirtualJoystickプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ompl/index.html">IKPlannerプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="lift/index.html">LiftSampleプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ros/index.html">ROSとの連携</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ros2/index.html">ROS2との連携</a></li>
-<li class="toctree-l1"><a class="reference internal" href="paper/index.html">関連論文</a></li>
-<li class="toctree-l1"><a class="reference internal" href="tips/index.html">補足事項</a></li>
-<li class="toctree-l1"><a class="reference internal" href="update/index.html">更新履歴</a></li>
-<li class="toctree-l1"><a class="reference internal" href="note/index.html">パッチノート</a></li>
-<li class="toctree-l1"><a class="reference internal" href="en/index.html">HAIROWorldPlugin Operation Manual (in English)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wrs/index.html">講習会特設ページ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="internship/index.html">Crawlerチュートリアル</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wrsutil/index.html">WRSUtilプラグイン</a></li>
-</ul>
-
-
 <div id="searchbox" style="display: none" role="search">
-  <h3>search</h3>
-    <form action="http://www.google.com/search" method=get>
-      <input type="hidden" name="hl" value="en">
-      <input type="hidden" name="sitesearch" value="http://choreonoid.org/en/manuals/latest">
-      <input type="text" name="q" style="WIDTH: 150px; HEIGHT: 20px"/>
-      <input type="submit" name="btnG" value="Go" style="WIDTH: 50px; HEIGHT: 20px"/>
-    </form>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-
-<div id="searchbox" style="display: none" role="search">
-  <h3>search</h3>
-    <form action="http://www.google.com/search" method=get>
-      <input type="hidden" name="hl" value="ja">
-      <input type="hidden" name="sitesearch" value="http://choreonoid.org/ja/manuals/latest">
-      <input type="text" name="q" style="WIDTH: 150px; HEIGHT: 20px"/>
-      <input type="submit" name="btnG" value="Go" style="WIDTH: 50px; HEIGHT: 20px"/>
-    </form>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-
-<div id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
+  <h3 id="searchlabel">クイック検索</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
       <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
+      <input type="submit" value="検索" />
     </form>
     </div>
 </div>
@@ -231,20 +58,14 @@
       <div class="clearer"></div>
     </div>
     <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
+      <h3>ナビゲーション</h3>
       <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="about/index.html" title="HAIROWorldPlugin"
-             >next</a> |</li>
-        <li class="nav-item nav-item-0"><a href="#">hairo-world-plugin-doc 0.0.0 documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">HAIROWorldPluginマニュアル</a></li> 
+        <li class="nav-item nav-item-0"><a href="#">HAIROWorld Plugin Manual  ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">HAIROWorldプラグインマニュアル</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2020, suzuki.kenta38.
+    &#169; 著作権 .
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

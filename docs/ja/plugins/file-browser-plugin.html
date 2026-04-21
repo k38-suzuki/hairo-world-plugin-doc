@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>FileBrowserプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="デバイスノードのリファレンス" href="../devices/index.html" />
+    <link rel="prev" title="ResourceMonitorプラグイン" href="resource-monitor-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="resource-monitor-plugin.html" title="ResourceMonitorプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">FileBrowserプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="filebrowser">
+<span id="index-0"></span><h1>FileBrowserプラグイン<a class="headerlink" href="#filebrowser" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id10">FileBrowserプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id11">プロジェクトとファイルを開く</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id12">FileBrowserプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id13">ファイルをドロップする</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id14">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">FileBrowserプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>作業中のプロジェクトと同じ場所にあるモデルを探します。よく使うフォルダーと、繰り返し開くプロジェクトは別々に登録できます。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">プロジェクトとファイルを開く</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。現在開いているTank.cnoidと同じディレクトリに、どのようなプロジェクトファイルがあるかを調べてみましょう。</p>
+<p>「表示」-「ビューの表示」から「ファイル探索」を開きます。</p>
+<ol class="arabic simple">
+<li><p>「プロジェクト」を押します。パス欄にプロジェクトのあるフォルダーが表示されます。</p></li>
+<li><p>一覧のフォルダーをダブルクリックして移動し、絞り込み欄に例えば <code class="docutils literal notranslate"><span class="pre">Tank</span></code> と入力します。</p></li>
+<li><p>目的のファイルをダブルクリックします。読み込み後、アイテムツリーで名前と親を確認します。</p></li>
+<li><p>よく使うフォルダーで星のボタンを押し、現在のフォルダーを追加します。</p></li>
+</ol>
+<figure class="align-center" id="id7">
+<img alt="ファイル探索ビュー。上段で移動し、パス欄の下で絞り込みます。" src="../_images/FileBrowserView.png" />
+<figcaption>
+<p><span class="caption-number">図 37 </span><span class="caption-text">ファイル探索ビュー。上段で移動し、パス欄の下で絞り込みます。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">FileBrowserプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 45 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>上へ</p></td>
+<td><p>現在のフォルダの一つ上に移動します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ホーム</p></td>
+<td><p>ユーザのホームディレクトリに移動します。</p></td>
+</tr>
+<tr class="row-even"><td><p>プロジェクト</p></td>
+<td><p>現在開いているプロジェクトファイルのあるフォルダに移動します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>プロジェクトに追従</p></td>
+<td><p>別のプロジェクトを読み込むと表示先も切り替えます。参照先を固定したいときは外します。</p></td>
+</tr>
+<tr class="row-even"><td><p>フォルダーのパス</p></td>
+<td><p>場所を直接入力して Enter で移動します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>フォルダーのお気に入り</p></td>
+<td><p>登録した場所に移動します。削除してもディスクのファイルは残ります。</p></td>
+</tr>
+<tr class="row-even"><td><p>ファイルを絞り込む</p></td>
+<td><p>表示だけを絞ります。別のファイルを探すときは欄を空にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>最近使ったプロジェクト</p></td>
+<td><p>「ファイル」メニューから再度開けます。最大10件です。「履歴を消去」で一覧を空にします。</p></td>
+</tr>
+<tr class="row-even"><td><p>お気に入り</p></td>
+<td><p>「ファイル」から現在のプロジェクトを追加します。個別に読み込みと登録解除ができます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">ファイルをドロップする</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>「オプション」-「Main Window」-「ドロップしたファイルを読み込む」をオンにします。初期設定はオフです。ファイル管理ソフトからウィンドウへファイルをドラッグして読み込むこともできます。対応する点群、シーン、ボディの順で読み込み方法を探します。別のプロジェクトを開く前に、現在の変更を保存します。</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 46 </span><span class="caption-text">読み込み先の違い</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>探索ビューから項目を開く</p></td>
+<td><p>通常の項目はツリーの最上位に入り、チェック付きになります。対応しないファイルは OS の関連付けで開きます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ウィンドウへドロップ</p></td>
+<td><p>選択中のワールド、最初のワールド、最上位の順で追加先を探します。点群は点サイズ 8 で表示します。</p></td>
+</tr>
+<tr class="row-even"><td><p>プロジェクトを開く</p></td>
+<td><p>探索ビューで .cnoid を開くと現在のプロジェクトを閉じる手順に入ります。ドロップ時は現在の構成に読み込みます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>空の一覧では絞り込みとパスの両方を確認します。移動済みのプロジェクトは新しい場所から開いて登録し直します。未保存のプロジェクトには移動先がありません。</p>
+<p>関連項目　<a class="reference internal" href="system-ui-plugin.html"><span class="doc">SystemUIプラグイン</span></a> ・ <a class="reference internal" href="body-generator-plugin.html"><span class="doc">BodyGeneratorプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/file-browser-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="resource-monitor-plugin.html" title="ResourceMonitorプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">FileBrowserプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

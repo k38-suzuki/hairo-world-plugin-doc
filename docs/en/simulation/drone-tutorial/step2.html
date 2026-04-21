@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Step 2 — Writing a controller &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=92efeca0" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Step 3 — Flying with a gamepad" href="step3.html" />
+    <link rel="prev" title="Step 1 — Preparing a simulation project" href="step1.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="step3.html" title="Step 3 — Flying with a gamepad"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="step1.html" title="Step 1 — Preparing a simulation project"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Drone tutorial</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Step 2 — Writing a controller</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="step-2-writing-a-controller">
+<h1>Step 2 — Writing a controller<a class="headerlink" href="#step-2-writing-a-controller" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#choosing-an-interface" id="id3">Choosing an interface</a></p></li>
+<li><p><a class="reference internal" href="#the-first-controller" id="id4">The first controller</a></p></li>
+<li><p><a class="reference internal" href="#creating-a-working-directory" id="id5">Creating a working directory</a></p></li>
+<li><p><a class="reference internal" href="#building-with-choreonoid" id="id6">Building with Choreonoid</a></p>
+<ul>
+<li><p><a class="reference internal" href="#build-settings" id="id7">Build settings</a></p></li>
+<li><p><a class="reference internal" href="#compiling-the-module" id="id8">Compiling the module</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#adding-the-controller-item" id="id9">Adding the controller item</a></p></li>
+<li><p><a class="reference internal" href="#selecting-the-module" id="id10">Selecting the module</a></p></li>
+<li><p><a class="reference internal" href="#testing-the-controller" id="id11">Testing the controller</a></p></li>
+<li><p><a class="reference internal" href="#how-the-program-works" id="id12">How the program works</a></p>
+<ul>
+<li><p><a class="reference internal" href="#controller-class" id="id13">Controller class</a></p></li>
+<li><p><a class="reference internal" href="#headers" id="id14">Headers</a></p></li>
+<li><p><a class="reference internal" href="#stored-data" id="id15">Stored data</a></p></li>
+<li><p><a class="reference internal" href="#initialisation" id="id16">Initialisation</a></p></li>
+<li><p><a class="reference internal" href="#control-loop" id="id17">Control loop</a></p></li>
+<li><p><a class="reference internal" href="#factory-entry-point" id="id18">Factory entry point</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="choosing-an-interface">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Choosing an interface</a><a class="headerlink" href="#choosing-an-interface" title="Link to this heading">¶</a></h2>
+<p>Make the rotors counteract gravity. Use the C++ SimpleController interface to build a shared library that Choreonoid calls at each simulation step.</p>
+</section>
+<section id="the-first-controller">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">The first controller</a><a class="headerlink" href="#the-first-controller" title="Link to this heading">¶</a></h2>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cnoid/Rotor&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cnoid/SimpleController&gt;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">cnoid</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DroneController1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">SimpleController</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Body</span><span class="o">*</span><span class="w"> </span><span class="n">ioBody</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Rotor</span><span class="o">*</span><span class="w"> </span><span class="n">rotor</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">initialize</span><span class="p">(</span><span class="n">SimpleControllerIO</span><span class="o">*</span><span class="w"> </span><span class="n">io</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ioBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">body</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">rotor</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">body</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">findDevice</span><span class="o">&lt;</span><span class="n">Rotor</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Rotor_FR&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">rotor</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">body</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">findDevice</span><span class="o">&lt;</span><span class="n">Rotor</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Rotor_FL&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">rotor</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">body</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">findDevice</span><span class="o">&lt;</span><span class="n">Rotor</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Rotor_RL&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">rotor</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">body</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">findDevice</span><span class="o">&lt;</span><span class="n">Rotor</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Rotor_RR&quot;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">enableInput</span><span class="p">(</span><span class="n">rotor</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">control</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.80665</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ioBody</span><span class="o">-&gt;</span><span class="n">mass</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">gravity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">G</span><span class="p">;</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ATD</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">thr</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">thr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gravity</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">thr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gravity</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">thr</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gravity</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">thr</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gravity</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">rotor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">thrust</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thr</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">            </span><span class="n">rotor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">torque</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ATD</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thr</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">            </span><span class="n">rotor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">notifyStateChange</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">CNOID_IMPLEMENT_SIMPLE_CONTROLLER_FACTORY</span><span class="p">(</span><span class="n">DroneController1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="creating-a-working-directory">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Creating a working directory</a><a class="headerlink" href="#creating-a-working-directory" title="Link to this heading">¶</a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">ext/drone</span></code> in the Choreonoid source tree and save the listing as <code class="docutils literal notranslate"><span class="pre">DroneController1.cpp</span></code> there. To keep the directory elsewhere, supply its path in CMake’s <code class="docutils literal notranslate"><span class="pre">ADDITIONAL_EXT_DIRECTORIES</span></code>.</p>
+</section>
+<section id="building-with-choreonoid">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Building with Choreonoid</a><a class="headerlink" href="#building-with-choreonoid" title="Link to this heading">¶</a></h2>
+<p>Include the new directory in the Choreonoid build as follows.</p>
+<section id="build-settings">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Build settings</a><a class="headerlink" href="#build-settings" title="Link to this heading">¶</a></h3>
+<p>Create <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> beside the source. The first line names the module and file. The second links the CFD plugin that supplies Rotor.</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_cnoid_simple_controller</span><span class="p">(</span><span class="s">DroneTutorial_DroneController1</span><span class="w"> </span><span class="s">DroneController1.cpp</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">DroneTutorial_DroneController1</span><span class="w"> </span><span class="s">CnoidCFDPlugin</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="compiling-the-module">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Compiling the module</a><a class="headerlink" href="#compiling-the-module" title="Link to this heading">¶</a></h3>
+<p>From the Choreonoid source directory, run the following for a separate <code class="docutils literal notranslate"><span class="pre">build</span></code> directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>..
+make
+</pre></div>
+</div>
+<p>For an in-source build, run <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">.</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span></code> there. Check for <code class="docutils literal notranslate"><span class="pre">DroneTutorial_DroneController1.so</span></code> in <code class="docutils literal notranslate"><span class="pre">lib/choreonoid-x.x/simplecontroller</span></code> for your version.</p>
+</section>
+</section>
+<section id="adding-the-controller-item">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Adding the controller item</a><a class="headerlink" href="#adding-the-controller-item" title="Link to this heading">¶</a></h2>
+<p>In the first project, select Drone and create a Simple Controller from File → New. Its parent body is the target.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/step2-1.png"><img alt="Controller attached to Drone" src="../../_images/step2-1.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 75 </span><span class="caption-text">Controller attached to Drone</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="selecting-the-module">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Selecting the module</a><a class="headerlink" href="#selecting-the-module" title="Link to this heading">¶</a></h2>
+<p>Open the file chooser for Controller module, select the shared library and save the project as <code class="docutils literal notranslate"><span class="pre">step2.cnoid</span></code>.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_images/step2-2.png"><img alt="Module selection field" src="../../_images/step2-2.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 76 </span><span class="caption-text">Module selection field</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="testing-the-controller">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Testing the controller</a><a class="headerlink" href="#testing-the-controller" title="Link to this heading">¶</a></h2>
+<p>Start from the initial state and compare with Step 1. When level, the four rotors together balance the weight and maintain the starting height.</p>
+</section>
+<section id="how-the-program-works">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">How the program works</a><a class="headerlink" href="#how-the-program-works" title="Link to this heading">¶</a></h2>
+<section id="controller-class">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Controller class</a><a class="headerlink" href="#controller-class" title="Link to this heading">¶</a></h3>
+<p>Derive from SimpleController. Implement <code class="docutils literal notranslate"><span class="pre">initialize</span></code> for startup and <code class="docutils literal notranslate"><span class="pre">control</span></code> for each cycle.</p>
+</section>
+<section id="headers">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Headers</a><a class="headerlink" href="#headers" title="Link to this heading">¶</a></h3>
+<p>Include <code class="docutils literal notranslate"><span class="pre">cnoid/Rotor</span></code> for the devices and <code class="docutils literal notranslate"><span class="pre">cnoid/SimpleController</span></code> for the controller interface.</p>
+</section>
+<section id="stored-data">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Stored data</a><a class="headerlink" href="#stored-data" title="Link to this heading">¶</a></h3>
+<p>Keep the body in <code class="docutils literal notranslate"><span class="pre">ioBody</span></code> and the four device pointers in <code class="docutils literal notranslate"><span class="pre">rotor</span></code>.</p>
+</section>
+<section id="initialisation">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Initialisation</a><a class="headerlink" href="#initialisation" title="Link to this heading">¶</a></h3>
+<p>Look up each device by its model name with <code class="docutils literal notranslate"><span class="pre">findDevice</span></code>, starting at the front right. Call <code class="docutils literal notranslate"><span class="pre">enableInput</span></code> for each one.</p>
+</section>
+<section id="control-loop">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Control loop</a><a class="headerlink" href="#control-loop" title="Link to this heading">¶</a></h3>
+<p>Multiply the total mass by 9.80665 and divide by four for the thrust per rotor. Alternate the torque signs and signal each update with <code class="docutils literal notranslate"><span class="pre">notifyStateChange()</span></code>.</p>
+</section>
+<section id="factory-entry-point">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Factory entry point</a><a class="headerlink" href="#factory-entry-point" title="Link to this heading">¶</a></h3>
+<p>The class named in <code class="docutils literal notranslate"><span class="pre">CNOID_IMPLEMENT_SIMPLE_CONTROLLER_FACTORY</span></code> determines which controller the loader creates.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../../ja/simulation/drone-tutorial/step2.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Drone tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="step0.html">Step 0 — Building the Drone model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html">Step 1 — Preparing a simulation project</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Step 2 — Writing a controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html">Step 3 — Flying with a gamepad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html">Step 4 — Simulating and capturing camera images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="drone.html">Complete Drone model file</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="step3.html" title="Step 3 — Flying with a gamepad"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="step1.html" title="Step 1 — Preparing a simulation project"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Drone tutorial</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Step 2 — Writing a controller</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

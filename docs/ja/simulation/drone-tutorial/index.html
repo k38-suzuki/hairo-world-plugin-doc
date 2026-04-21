@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ドローンチュートリアル &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=92efeca0" />
+    <script src="../../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="ステップ0 ドローンモデルの作成" href="step0.html" />
+    <link rel="prev" title="S3Sample1プラグイン" href="../../plugins/s3-sample1-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="step0.html" title="ステップ0 ドローンモデルの作成"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../../plugins/s3-sample1-plugin.html" title="S3Sample1プラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ドローンチュートリアル</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>ドローンチュートリアル<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>ここでは、遠隔操作ロボット「Drone」をゲームパッドで操縦してみましょう。ステップ0で機体を作成し、ステップ1でシミュレーションを行う環境を用意します。続いて、機体を空中に静止させ、ゲームパッドで動かし、最後に機載カメラの画像を取り出します。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>Choreonoidの <a class="reference external" href="https://choreonoid.org/ja/manuals/latest/simulation/tank-tutorial/index.html">Tankチュートリアル</a> の手順を、Droneを使って進めます。</p>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="step0.html">ステップ0　ドローンモデルの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#drone">Droneモデル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id3">モデルの基本構成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id4">モデルファイルの準備</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#yaml">YAMLの書き方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id5">ヘッダの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id6">リンクの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#link">Linkノード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id7">胴体リンクの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id8">ルートリンクの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id9">剛体パラメータの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id10">胴体の形状</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id11">作成途中のモデルの確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id12">アンカーの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#elements">elementsの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id13">エイリアスの利用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id14">デバイスの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id15">カメラの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id16">カメラの位置と姿勢</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id17">カメラの形状</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#imu">IMUの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id18">バッテリの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id19">ロータリンクの記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id20">リンクの相対位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id21">関節の記述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id22">関節動作の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#rigidbody">RigidBodyノード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#transform">Transformノード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id23">変換パラメータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id24">右前のロータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id25">左前のロータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id26">左後のロータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#id27">右後のロータ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step1.html">ステップ1　シミュレーションプロジェクトの作成</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#choreonoid">Choreonoidの起動</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#drone">Droneモデルの読み込み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id3">床モデルの読み込み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id4">シミュレータアイテムの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id5">プロパティの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id6">マルチコライダアイテムの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id7">マルチコライダのプロパティ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id8">サブシミュレータの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id9">プロジェクトの保存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id10">シミュレーションの開始</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#id11">シミュレーションの停止</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step2.html">ステップ2　コントローラの実装</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id3">コントローラの形式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#dronecontroller1">DroneController1の実装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id4">プロジェクトディレクトリの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id5">コントローラのビルド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#cmakelists-txt">CMakeLists.txtの記述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#id6">コンパイル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id7">コントローラアイテムの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id8">コントローラ本体の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id9">シミュレーションの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#id10">プログラムの解説</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#simplecontroller">SimpleControllerクラス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#id11">ヘッダの読み込み</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#id12">メンバ変数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#initialize">initialize関数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#control">control関数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#id13">ファクトリ関数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step3.html">ステップ3　ゲームパッドによるドローンの操縦</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id3">ゲームパッドの準備</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id4">仮想ジョイスティックビューの準備</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id5">コントローラのソースコード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id6">コントローラのコンパイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id7">コントローラの入れ替え</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id8">ドローンの操縦</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#id9">プログラムの解説</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#id10">ヘッダの読み込み</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#id11">定数と名前空間</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#id12">メンバ変数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#initialize">initialize関数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#control">control関数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#id13">ファクトリ関数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step4.html">ステップ4　カメラ画像のシミュレーションと取得</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id3">カメラデバイス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id4">シーンビューのカメラの切り替え</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id5">カメラ画像のシミュレーション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id6">コントローラのソースコード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id7">コントローラの組み込み</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id8">画像の取得と表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#id9">プログラムの解説</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="drone.html">ドローンのモデルファイル全文</a></li>
+</ul>
+</div>
+<p>以下の説明ではUbuntu Linuxを使用します。他のOSでもソースコードは共通ですが、Choreonoid本体と同様にコンパイル方法が異なります。</p>
+<p>各ステップのプロジェクトとソースコードは <a class="reference download internal" download="" href="../../_downloads/75de1c4f072e48d81857ab5452e83423/drone.zip"><code class="xref download docutils literal notranslate"><span class="pre">drone.zip</span></code></a> からダウンロードできます。</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../../en/simulation/drone-tutorial/index.html" hreflang="en">English</a></h3>
+<h3><a href="../../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ドローンチュートリアル</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step0.html">ステップ0　ドローンモデルの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html">ステップ1　シミュレーションプロジェクトの作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html">ステップ2　コントローラの実装</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html">ステップ3　ゲームパッドによるドローンの操縦</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html">ステップ4　カメラ画像のシミュレーションと取得</a></li>
+<li class="toctree-l2"><a class="reference internal" href="drone.html">ドローンのモデルファイル全文</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="step0.html" title="ステップ0 ドローンモデルの作成"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../../plugins/s3-sample1-plugin.html" title="S3Sample1プラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ドローンチュートリアル</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

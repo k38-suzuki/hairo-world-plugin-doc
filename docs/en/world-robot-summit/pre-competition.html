@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>World Robot Summit 2025 Pre-Competition &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="World Robot Summit 2025" href="wrs-2025.html" />
+    <link rel="prev" title="Complete Drone model file" href="../simulation/drone-tutorial/drone.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="wrs-2025.html" title="World Robot Summit 2025"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../simulation/drone-tutorial/drone.html" title="Complete Drone model file"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">World Robot Summit 2025 Pre-Competition</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="world-robot-summit-2025-pre-competition">
+<h1>World Robot Summit 2025 Pre-Competition<a class="headerlink" href="#world-robot-summit-2025-pre-competition" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#opening-a-competition-course" id="id3">Opening a competition course</a></p></li>
+<li><p><a class="reference internal" href="#using-your-own-robot-on-the-course" id="id4">Using your own robot on the course</a></p>
+<ul>
+<li><p><a class="reference internal" href="#copying-the-model-files" id="id5">Copying the model files</a></p></li>
+<li><p><a class="reference internal" href="#preparing-a-robot-project" id="id6">Preparing a robot project</a></p></li>
+<li><p><a class="reference internal" href="#editing-the-yaml-configuration" id="id7">Editing the YAML configuration</a></p></li>
+<li><p><a class="reference internal" href="#starting-choreonoid" id="id8">Starting Choreonoid</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#opening-the-qualifier-and-final-courses" id="id9">Opening the qualifier and final courses</a></p></li>
+</ul>
+</nav>
+<p>The <a class="reference external" href="https://github.com/wrs-frei-simulation/WRS-Pre-2024">WRS-Pre-2024</a> package is required for the 2024 event. The procedure below loads the course and positions the robots automatically.</p>
+<section id="opening-a-competition-course">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Opening a competition course</a><a class="headerlink" href="#opening-a-competition-course" title="Link to this heading">¶</a></h2>
+<p>Choose the command for your installation to start Choreonoid.</p>
+<p><strong>With ROS 2</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2024PRE/registration/registration.yaml --wrs-util &lt;mission_name&gt;
+</pre></div>
+</div>
+<p><strong>Standalone</strong> (run from <code class="docutils literal notranslate"><span class="pre">choreonoid/build</span></code>)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./bin/choreonoid ../ext/WRS2024PRE/registration/registration.yaml --wrs-util &lt;mission_name&gt;
+</pre></div>
+</div>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 76 </span><span class="caption-text">Values for <code class="docutils literal notranslate"><span class="pre">&lt;mission_name&gt;</span></code></span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Course and robots</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>M1-1</p></td>
+<td><p>M1, area 1 only. The AGX version of AizuSpider subscribes to <code class="docutils literal notranslate"><span class="pre">/joy</span></code> in ROS 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p>M1-2</p></td>
+<td><p>M1, area 2 only. The AGX version of AizuSpider subscribes to <code class="docutils literal notranslate"><span class="pre">/joy</span></code> in ROS 2.</p></td>
+</tr>
+<tr class="row-even"><td><p>M2</p></td>
+<td><p>All four M2 areas, without robots.</p></td>
+</tr>
+<tr class="row-odd"><td><p>M2-A1 through M2-A4</p></td>
+<td><p>Only the indicated M2 area, without robots.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="using-your-own-robot-on-the-course">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Using your own robot on the course</a><a class="headerlink" href="#using-your-own-robot-on-the-course" title="Link to this heading">¶</a></h2>
+<p>To include a robot of your own, proceed in four steps.</p>
+<ol class="arabic simple">
+<li><p>Copy the model files.</p></li>
+<li><p>Prepare a project for the robot.</p></li>
+<li><p>Prepare the YAML configuration.</p></li>
+<li><p>Start Choreonoid.</p></li>
+</ol>
+<section id="copying-the-model-files">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Copying the model files</a><a class="headerlink" href="#copying-the-model-files" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Make a subdirectory such as <code class="docutils literal notranslate"><span class="pre">model_&lt;team_name&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">choreonoid/ext/WRS2024PRE/model</span></code> and copy all the model files there.</p></li>
+<li><p>Build Choreonoid again. If the ROS 2 build overlooks the new files, repeat it with <code class="docutils literal notranslate"><span class="pre">--cmake-clean-cache</span></code>.</p></li>
+<li><p>Locate <code class="docutils literal notranslate"><span class="pre">WRS2024PRE/model</span></code> under <code class="docutils literal notranslate"><span class="pre">install</span></code> for ROS 2 or <code class="docutils literal notranslate"><span class="pre">build/share</span></code> for a standalone build. Check that it contains the new directory.</p></li>
+</ol>
+</section>
+<section id="preparing-a-robot-project">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Preparing a robot project</a><a class="headerlink" href="#preparing-a-robot-project" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Start Choreonoid. Load the copy of the model in the resulting <code class="docutils literal notranslate"><span class="pre">share</span></code> directory. Avoid opening the source copy.</p></li>
+<li><p>Set up the Simple Controllers and any other items the robot needs.</p></li>
+<li><p>To publish camera images, range measurements or other sensor data over ROS 2, give the robot a <strong>BodyROS2</strong> child item.</p></li>
+<li><p>Create a directory such as <code class="docutils literal notranslate"><span class="pre">project_&lt;team_name&gt;</span></code> under <code class="docutils literal notranslate"><span class="pre">ext/WRS2024PRE/project</span></code> and save the project (<code class="docutils literal notranslate"><span class="pre">.cnoid</span></code>) there.</p></li>
+<li><p>Rebuild Choreonoid to put the project under <code class="docutils literal notranslate"><span class="pre">install</span></code> or <code class="docutils literal notranslate"><span class="pre">build/share</span></code>.</p></li>
+</ol>
+</section>
+<section id="editing-the-yaml-configuration">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Editing the YAML configuration</a><a class="headerlink" href="#editing-the-yaml-configuration" title="Link to this heading">¶</a></h3>
+<p>Duplicate <code class="docutils literal notranslate"><span class="pre">registration_test.yaml</span></code> under a name such as <code class="docutils literal notranslate"><span class="pre">registration_&lt;team_name&gt;.yaml</span></code>. On line 2, enter the directory and project names. Omit the file extension.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>robot_list: &amp;RobotList [ &lt;Directory_Name&gt;/&lt;Project_Name_Without_Extension&gt; ]
+</pre></div>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">project_team1/my_robot.cnoid</span></code>, the entry is</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">robot_list</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;RobotList</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">project_team1/my_robot</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 77 </span><span class="caption-text">Main YAML entries</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Use this identifier in place of <code class="docutils literal notranslate"><span class="pre">&lt;mission_name&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">robot_project</span></code></p></td>
+<td><p>Projects load in list order. Robot one starts on the left and robot two on the right.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_position</span></code></p></td>
+<td><p>Starting coordinates <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code> in metres.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_ros</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">true</span></code> to add Joy subscribers automatically. Robot one receives <code class="docutils literal notranslate"><span class="pre">/joy</span></code> and robot two receives <code class="docutils literal notranslate"><span class="pre">/joy2</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="starting-choreonoid">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Starting Choreonoid</a><a class="headerlink" href="#starting-choreonoid" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ros2 run choreonoid_ros choreonoid &lt;path/to/yaml&gt; --wrs-util &lt;mission_name&gt;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Keep the arguments in the order shown. Correct any offset in the robot position with <code class="docutils literal notranslate"><span class="pre">start_position</span></code> in the YAML file.</p>
+</div>
+</section>
+</section>
+<section id="opening-the-qualifier-and-final-courses">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Opening the qualifier and final courses</a><a class="headerlink" href="#opening-the-qualifier-and-final-courses" title="Link to this heading">¶</a></h2>
+<p><strong>Qualifying round (4 October 2024)</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2024PRE/registration/registration_20241004.yaml
+</pre></div>
+</div>
+<p><strong>Final round (5 October 2024)</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2024PRE/registration/registration_20241005.yaml
+</pre></div>
+</div>
+<p>Once Choreonoid starts, pick the area in the WRSUtil bar and click <strong>Open Project</strong>.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/world-robot-summit/pre-competition.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">World Robot Summit 2025 Pre-Competition</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#opening-a-competition-course">Opening a competition course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-your-own-robot-on-the-course">Using your own robot on the course</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opening-the-qualifier-and-final-courses">Opening the qualifier and final courses</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="wrs-2025.html" title="World Robot Summit 2025"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../simulation/drone-tutorial/drone.html" title="Complete Drone model file"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">World Robot Summit 2025 Pre-Competition</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

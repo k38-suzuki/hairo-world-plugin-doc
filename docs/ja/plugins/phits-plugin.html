@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PHITSプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="Allyプラグイン" href="ally-plugin.html" />
+    <link rel="prev" title="FrechetDistanceプラグイン" href="frechet-distance-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Allyプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="frechet-distance-plugin.html" title="FrechetDistanceプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PHITSプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="phits">
+<span id="index-0"></span><h1>PHITSプラグイン<a class="headerlink" href="#phits" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id15">PHITSプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id16">線量分布を断面で見る</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id17">PHITSプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id18">線量計とガンマカメラ</a></p>
+<ul>
+<li><p><a class="reference internal" href="#dosemeter" id="id19">DoseMeterノード</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id20">ガンマカメラに共通のフィールド</a></p></li>
+<li><p><a class="reference internal" href="#pinholecamera" id="id21">PinholeCameraノード</a></p></li>
+<li><p><a class="reference internal" href="#comptoncamera" id="id22">ComptonCameraノード</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id7" id="id23">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">PHITSプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>空間の計算結果を色分けして調べます。保存済みの分布を表示する作業と、外部プログラムで分布を計算する作業を分けて説明します。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_PLUGIN=ON</span></code> を指定しておきます。本プラグインはBody、GLVisionSimulatorプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">線量分布を断面で見る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>この例では放射線計測用の機器を搭載したTankを使用します。プラグイン集に含まれる以下のプロジェクトを読み込んでください。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Phits/sample/phits/sample/Tank-phits.cnoid
+</pre></div>
+</div>
+<p>ワールドに「線量分布アイテム」を作成するか、ファイルの読み込みで「線量分布」を選びます。UNIX 系環境と GLVisionSimulator が必要です。付属モデルとコントローラには <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> も指定します。QAD の例には <code class="docutils literal notranslate"><span class="pre">ENABLE_QAD=ON</span></code> と <code class="docutils literal notranslate"><span class="pre">BUILD_QAD_SAMPLES=ON</span></code> を追加します。</p>
+<ol class="arabic simple">
+<li><p>手元に計算済みの .gbin がある場合は「線量分布」で開きます。表示にチェックを入れます。</p></li>
+<li><p>線量分布アイテムを右クリックし「PHITSの設定」を開きます。平面を XY にし、位置を変えて断面を見比べます。</p></li>
+<li><p>カラースケールを線形にしてから対数へ切り替え、同じ断面の見え方を確認します。</p></li>
+<li><p>新たに計算する場合は、線源や材料の定義が揃ったプロジェクトを開き、下記の範囲を設定します。右クリックの「PHITS」-「開始」で実行し、終了の表示を待ちます。中断する場合は「停止」を選びます。</p></li>
+</ol>
+<figure class="align-center" id="id8">
+<img alt="線量分布を断面で見る際の手順" src="../_images/PHITS-flow.svg" /><figcaption>
+<p><span class="caption-number">図 47 </span><span class="caption-text">線量分布を断面で見る際の手順</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">PHITSプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 59 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>コード</p></td>
+<td><p>PHITS または対応環境での QAD。外部実行環境は別途必要です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヒストリ（maxcas）</p></td>
+<td><p>１バッチに含める履歴数です。1 以上で、設定画面の作成時は 1000 です。</p></td>
+</tr>
+<tr class="row-even"><td><p>バッチ（maxbch）</p></td>
+<td><p>反復する組の数です。1～1000000、作成時は 2。</p></td>
+</tr>
+<tr class="row-odd"><td><p>X、Y、Zの分割数</p></td>
+<td><p>各軸の計算範囲をいくつに分割するかを2～100で指定します。初期値は各軸とも3です。</p></td>
+</tr>
+<tr class="row-even"><td><p>X、Y、Zの最小値</p></td>
+<td><p>計算範囲の下限です。設定範囲は−100～100 m、初期値は−1 mです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>X、Y、Zの最大値</p></td>
+<td><p>計算範囲の上限です。設定範囲は−100～100 m、初期値は1 mです。</p></td>
+</tr>
+<tr class="row-even"><td><p>エネルギーの分割数</p></td>
+<td><p>エネルギーの範囲をいくつに分割するかを1～100で指定します。初期値は1です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>エネルギーの最小値</p></td>
+<td><p>下限を0～100 MeVで指定します。初期値は0 MeVです。</p></td>
+</tr>
+<tr class="row-even"><td><p>エネルギーの最大値</p></td>
+<td><p>上限を0～100 MeVで指定します。初期値は10 MeVです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>平面</p></td>
+<td><p>断面を表示する平面をXY、YZ、ZXから選択します。</p></td>
+</tr>
+<tr class="row-even"><td><p>位置</p></td>
+<td><p>XY面ではZ座標、YZ面ではX座標、ZX面ではY座標を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>メッセージの出力</p></td>
+<td><p>外部計算の経過をメッセージビューで確認します。</p></td>
+</tr>
+<tr class="row-even"><td><p>カラースケール</p></td>
+<td><p>線形は値の差を、対数は桁の異なる分布を見比べるときに使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p>デフォルト核種テーブル</p></td>
+<td><p>放射性核種の定義ファイルを指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>元素テーブル</p></td>
+<td><p>材料を構成する元素の定義ファイルを指定します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">線量計とガンマカメラ</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>シミュレータの下に線量シミュレータアイテムを置きます。カラースケールとデフォルト遮蔽体テーブルを確認します。</p></li>
+<li><p>DoseMeter を持つ機体を分布の範囲内で動かし、表示が変化するかを確かめます。</p></li>
+<li><p>ガンマカメラを持つボディの下にガンマイメージャアイテムを置きます。その子のガンマ画像可視化アイテムを選び、ヒストリ、バッチ、メッセージの出力を確認します。</p></li>
+<li><p>対象の可視化アイテムを右クリックし「PHITS」-「開始」を選びます。線量分布全体の計算と対象を取り違えないようにします。</p></li>
+</ol>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 60 </span><span class="caption-text">定義ファイル</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>デフォルト核種テーブル</p></td>
+<td><p>ガンマイメージャで使用する核種の定義ファイルです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>元素テーブル</p></td>
+<td><p>元素の定義ファイルです。</p></td>
+</tr>
+<tr class="row-even"><td><p>エナジーフィルタ</p></td>
+<td><p>対象とするエネルギーの範囲を定義したファイルです。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>この版では GammaVisionSimulatorItem の新規作成と、右クリックでのエナジーフィルタ編集は登録されていません。Tank-phits のビジョン用アイテムは GLVisionSimulatorItem です。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>ここではシミュレーションの画面操作を扱います。図の色やサンプルの数値を、実際の作業場所の安全判定に使わないでください。</p>
+</div>
+<section id="dosemeter">
+<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">DoseMeterノード</a><a class="headerlink" href="#dosemeter" title="Link to this heading">¶</a></h3>
+<p>線量分布の中で、機体に取り付けた線量計の位置を指定します。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 61 </span><span class="caption-text">DoseMeterノードのフィールド</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DoseMeter</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>線量計の表示を切り替えます。初期値は <code class="docutils literal notranslate"><span class="pre">false</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>表示色を RGB で指定します。初期値は白 <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span> <span class="pre">]</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>遮蔽材の名前です。初期値は空文字列です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<td><p>遮蔽材の厚さです。初期値は 0 です。材質を指定し、厚さを正の値にすると遮蔽が有効になります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
+<td><p>積算線量の初期値です。初期値は 0 です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">ガンマカメラに共通のフィールド</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>PinholeCamera と ComptonCamera では、通常のカメラ画像の大きさと放射線の分布を計算するための分割数を別々に指定します。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 62 </span><span class="caption-text">ガンマカメラのフィールド</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resolution</span></code></p></td>
+<td><p>放射線分布の横と縦の分割数です。初期値は <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">8,</span> <span class="pre">8</span> <span class="pre">]</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>計算に使用する材料名です。初期値は空文字列です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>カメラを有効にするには <code class="docutils literal notranslate"><span class="pre">true</span></code> を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>カラー画像を取得する場合は <code class="docutils literal notranslate"><span class="pre">COLOR</span></code> を指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p>画像の幅です。初期値は 640 画素です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p>画像の高さです。初期値は 480 画素です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_of_view</span></code></p></td>
+<td><p>画角です。初期値は約 45 度です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_rate</span></code></p></td>
+<td><p>1秒当たりの画像の枚数です。初期値は 30 です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">near_clip_distance</span></code></p></td>
+<td><p>描画する範囲の手前の限界です。初期値は 0.04 m です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far_clip_distance</span></code></p></td>
+<td><p>描画する範囲の奥の限界です。初期値は 200 m です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lens_type</span></code></p></td>
+<td><p>通常のレンズは <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code> 、魚眼レンズは <code class="docutils literal notranslate"><span class="pre">FISHEYE</span></code> 、二つの魚眼レンズは <code class="docutils literal notranslate"><span class="pre">DUAL_FISHEYE</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optical_frame</span></code></p></td>
+<td><p>光学座標系を <code class="docutils literal notranslate"><span class="pre">gl</span></code> （初期値）、<code class="docutils literal notranslate"><span class="pre">cv</span></code> 、<code class="docutils literal notranslate"><span class="pre">robotics</span></code> から選択します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">optical_frame_rotation</span></code></p></td>
+<td><p>光学座標系に加える回転を軸と角度で指定します。</p></td>
+</tr>
+</tbody>
+</table>
+<p>例えば、付属の <code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/phits/model/Tank.body</span></code> のピンホールカメラでは、画像は横640画素、縦480画素で、放射線分布は横10、縦10に分割しています。以下は設定の一部です。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
+<span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COLOR</span>
+<span class="w">    </span><span class="nt">width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">640</span>
+<span class="w">    </span><span class="nt">height</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
+<span class="w">    </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tungsten</span>
+</pre></div>
+</div>
+</section>
+<section id="pinholecamera">
+<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id21" role="doc-backlink">PinholeCameraノード</a><a class="headerlink" href="#pinholecamera" title="Link to this heading">¶</a></h3>
+<p>遮蔽体の小さな穴を通る放射線を利用するカメラを定義します。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 63 </span><span class="caption-text">PinholeCameraノードのフィールド</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PinholeCamera</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<td><p>遮蔽体の厚さです。初期値は 2 cm です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pinhole_opening</span></code></p></td>
+<td><p>ピンホールの開口の大きさです。初期値は 0.5 cm です。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">type</span></code> に <code class="docutils literal notranslate"><span class="pre">GammaCamera</span></code> を指定した場合も、ピンホールカメラとして読み込まれます。</p>
+</section>
+<section id="comptoncamera">
+<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink">ComptonCameraノード</a><a class="headerlink" href="#comptoncamera" title="Link to this heading">¶</a></h3>
+<p>散乱体と吸収体を用いるコンプトンカメラを定義します。</p>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 64 </span><span class="caption-text">ComptonCameraノードのフィールド</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ComptonCamera</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">element_width</span></code></p></td>
+<td><p>検出素子の幅です。初期値は 0.5 cm です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scatterer_thickness</span></code></p></td>
+<td><p>散乱体の厚さです。初期値は 0.5 cm です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">absorber_thickness</span></code></p></td>
+<td><p>吸収体の厚さです。初期値は 0.5 cm です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td><p>散乱体と吸収体の間隔です。初期値は 5.5 cm です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arm</span></code></p></td>
+<td><p>画像の再構成で用いる角度分解能です。初期値は 6 度です。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>「GammaData が見つかりません」と表示されたら、同じワールドに分布データを読み込んだか確認します。外部計算には phits.sh または QAD-CGGP2R の実行環境が必要です。QAD の選択肢は PATH に QADGP2R が含まれる場合に表示されます。</p>
+<p>関連項目　<a class="reference internal" href="vfx-plugin.html"><span class="doc">VFXプラグイン</span></a> ・ <a class="reference internal" href="resource-monitor-plugin.html"><span class="doc">ResourceMonitorプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/phits-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">プラグイン</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTunerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffectsプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSampleプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlowプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlannerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistanceプラグイン</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">PHITSプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Allyプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXRプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBarプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreviewプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Clientプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1プラグイン</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Allyプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="frechet-distance-plugin.html" title="FrechetDistanceプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PHITSプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

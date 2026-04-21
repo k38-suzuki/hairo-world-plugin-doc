@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sample plugins &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DeviceTuner Plugin" href="../plugins/device-tuner-plugin.html" />
+    <link rel="prev" title="Device node reference" href="../devices/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../plugins/device-tuner-plugin.html" title="DeviceTuner Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../devices/index.html" title="Device node reference"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Sample plugins</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="sample-plugins">
+<h1>Sample plugins<a class="headerlink" href="#sample-plugins" title="Link to this heading">¶</a></h1>
+<p>This chapter covers the plugins in the <code class="docutils literal notranslate"><span class="pre">sample</span></code> directory. Before building Choreonoid, enable the CMake options for the examples you want to try. See <a class="reference internal" href="../install/index.html"><span class="doc">Installation</span></a> for the options and dependencies.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTuner Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#adjusting-cameras-and-lights">Adjusting cameras and lights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/aero-effects-plugin.html">AeroEffects Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#comparing-rotor-forces-near-a-floor-wall-or-ceiling">Comparing rotor forces near a floor, wall or ceiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#coefficients-in-the-supplied-model">Coefficients in the supplied model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html#checking-the-result">Checking the result</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/lift-sample-plugin.html">LiftSample Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#testing-a-hydrofoil">Testing a hydrofoil</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#liftsample-plugin-settings">LiftSample plugin settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html">UnsteadyFlow Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#changing-flow-periodically">Changing flow periodically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/joint-planner-plugin.html">JointPlanner Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#planning-a-path-for-a-robot-arm">Planning a path for a robot arm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/frechet-distance-plugin.html">FrechetDistance Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#measuring-the-separation-between-paths">Measuring the separation between paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#interpreting-the-result">Interpreting the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#preparing-test-data">Preparing test data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/phits-plugin.html">PHITS Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#viewing-cross-sections-of-a-dose-distribution">Viewing cross sections of a dose distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#dose-meters-and-gamma-cameras">Dose meters and gamma cameras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/ally-plugin.html">Ally Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#using-the-built-in-gamepad-on-a-handheld-pc">Using the built-in gamepad on a handheld PC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/openxr-plugin.html">OpenXR Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#viewing-a-scene-with-a-virtual-or-physical-headset">Viewing a scene with a virtual or physical headset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/zbar-plugin.html">ZBar Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#reading-a-qr-code-from-an-image">Reading a QR code from an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/icon-preview-plugin.html">IconPreview Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#finding-icons-in-the-desktop-theme">Finding icons in the desktop theme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/s3-client-plugin.html">S3Client Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#preparing-file-transfers">Preparing file transfers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/s3-sample1-plugin.html">S3Sample1 Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#transferring-a-file-to-and-from-local-storage">Transferring a file to and from local storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#operating-notes">Operating notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/samples/index.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Sample plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTuner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html">AeroEffects Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html">LiftSample Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/unsteady-flow-plugin.html">UnsteadyFlow Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/joint-planner-plugin.html">JointPlanner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/frechet-distance-plugin.html">FrechetDistance Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/phits-plugin.html">PHITS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/ally-plugin.html">Ally Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/openxr-plugin.html">OpenXR Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/zbar-plugin.html">ZBar Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/icon-preview-plugin.html">IconPreview Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html">S3Client Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html">S3Sample1 Plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../plugins/device-tuner-plugin.html" title="DeviceTuner Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../devices/index.html" title="Device node reference"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Sample plugins</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

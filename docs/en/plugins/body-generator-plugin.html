@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>BodyGenerator Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="WorldEdit Plugin" href="world-edit-plugin.html" />
+    <link rel="prev" title="Plugins" href="index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEdit Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Plugins"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">BodyGenerator Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="bodygenerator-plugin">
+<span id="index-0"></span><h1>BodyGenerator Plugin<a class="headerlink" href="#bodygenerator-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id14">Overview</a></p></li>
+<li><p><a class="reference internal" href="#creating-terrain-pipes-and-tracked-robots" id="id15">Creating terrain, pipes and tracked robots</a></p></li>
+<li><p><a class="reference internal" href="#straight-and-bent-pipes" id="id16">Straight and bent pipes</a></p></li>
+<li><p><a class="reference internal" href="#slopes-grating-and-uneven-terrain" id="id17">Slopes, grating and uneven terrain</a></p></li>
+<li><p><a class="reference internal" href="#tracked-robots" id="id18">Tracked robots</a></p></li>
+<li><p><a class="reference internal" href="#calculating-link-inertia" id="id19">Calculating link inertia</a></p></li>
+<li><p><a class="reference internal" href="#converting-a-body-file" id="id20">Converting a body file</a></p></li>
+<li><p><a class="reference internal" href="#choosing-dimensions" id="id21">Choosing dimensions</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id22">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The Body Generator creates body files from dimensions. A staircase makes it easy to compare the numbers you enter with the resulting scene.</p>
+<p>Required plugins include Body.</p>
+</section>
+<section id="creating-terrain-pipes-and-tracked-robots">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Creating terrain, pipes and tracked robots</a><a class="headerlink" href="#creating-terrain-pipes-and-tracked-robots" title="Link to this heading">¶</a></h2>
+<p>This example uses <strong>Tank.cnoid</strong>. Open Tools - Body Generator. Use the list on the left to select a shape. Add the resulting staircase to the same World as Tank to compare their sizes.</p>
+<ol class="arabic simple">
+<li><p>Select Stairs and click New to restore the defaults.</p></li>
+<li><p>Set the tread to 0.30 m, riser to 0.15 m and number of steps to 4. The total rise is 0.60 m.</p></li>
+<li><p>Choose Save As and save stairs.body in a writable directory.</p></li>
+<li><p>Select World, load the saved body and check the item. Look at the steps from the side.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="Stair dimensions and step count" src="../_images/gen3.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Stair dimensions and step count</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 10 </span><span class="caption-text">File commands and staircase dimensions</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>New</p></td>
+<td><p>Restores the default parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Save</p></td>
+<td><p>Overwrites the current output file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Save As</p></td>
+<td><p>Lets you choose a file name and location.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mass</p></td>
+<td><p>Body mass in kilograms.</p></td>
+</tr>
+<tr class="row-even"><td><p>Color</p></td>
+<td><p>Click the button to choose a display color.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tread</p></td>
+<td><p>Depth of one step in the direction of travel.</p></td>
+</tr>
+<tr class="row-even"><td><p>Stair width</p></td>
+<td><p>Distance from one side to the other.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Riser</p></td>
+<td><p>Vertical distance between adjacent treads.</p></td>
+</tr>
+<tr class="row-even"><td><p>Stringer width</p></td>
+<td><p>Width of each board supporting the treads at the sides.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tread thickness</p></td>
+<td><p>Thickness of the board on which the robot stands.</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of steps</p></td>
+<td><p>Enter 1 to 9999.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="straight-and-bent-pipes">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Straight and bent pipes</a><a class="headerlink" href="#straight-and-bent-pipes" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id3">
+<img alt="Enter the inner and outer diameters of the pipe" src="../_images/gen0.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">Enter the inner and outer diameters of the pipe</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 11 </span><span class="caption-text">Pipe dimensions</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Inner diameter</p></td>
+<td><p>Diameter of the bore. Set it below the outer diameter.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Outer diameter</p></td>
+<td><p>Total diameter. Half the difference between diameters gives the wall thickness.</p></td>
+</tr>
+<tr class="row-even"><td><p>Length</p></td>
+<td><p>Distance along the pipe axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Opening angle</p></td>
+<td><p>Angular extent of the cutout in the side.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inner and outer step angles</p></td>
+<td><p>Angular spacing of faces in a cross section. Smaller values produce a rounder surface with more faces.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Advanced settings</p></td>
+<td><p>For a square pipe, specify width, height, radius and length. Width and height are linked.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bend radius</p></td>
+<td><p>Radius of the arc followed by the pipe.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bend angle</p></td>
+<td><p>Change in direction. Use 90 degrees for a right angle.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bend step angle</p></td>
+<td><p>Angular spacing along the bend.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Step angle</p></td>
+<td><p>Angular spacing around a cross section.</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id5">
+<img alt="Bend radius and pipe diameter are independent" src="../_images/gen1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">Bend radius and pipe diameter are independent</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="slopes-grating-and-uneven-terrain">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Slopes, grating and uneven terrain</a><a class="headerlink" href="#slopes-grating-and-uneven-terrain" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id6">
+<img alt="Slope width, height and length" src="../_images/gen2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">Slope width, height and length</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">Terrain parameters</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Slope width</p></td>
+<td><p>Distance across the slope.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope height</p></td>
+<td><p>Height at the upper end.</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope length</p></td>
+<td><p>Distance along the travel direction. Increasing length at a fixed height makes the slope gentler.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Grating height</p></td>
+<td><p>Height of the bars.</p></td>
+</tr>
+<tr class="row-even"><td><p>Frame width</p></td>
+<td><p>Horizontal dimension of the outer frame member.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frame depth</p></td>
+<td><p>Vertical dimension of the outer frame member in plan view.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cell width</p></td>
+<td><p>Horizontal dimension of one cell.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cell depth</p></td>
+<td><p>Vertical dimension of one cell in plan view.</p></td>
+</tr>
+<tr class="row-even"><td><p>Horizontal cell count</p></td>
+<td><p>Number of cells per row.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vertical cell count</p></td>
+<td><p>Number of cells per column.</p></td>
+</tr>
+<tr class="row-even"><td><p>CSV file</p></td>
+<td><p>Enter one height at each grid location. Omit headers and use the same column count in each row. Negative heights become zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale</p></td>
+<td><p>Multiplier from 0.1 to 10. At the default of 1, spacing is 0.1 m and a value of 2 gives a height of 0.2 m.</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id8">
+<img alt="Grating frame and cells" src="../_images/gen4.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Grating frame and cells</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id9">
+<img alt="CSV input for box terrain" src="../_images/gen5.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">CSV input for box terrain</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0,0,0,0
+0,1,2,0
+0,0,0,0
+</pre></div>
+</div>
+</section>
+<section id="tracked-robots">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Tracked robots</a><a class="headerlink" href="#tracked-robots" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id10">
+<img alt="Chassis and left and right track settings" src="../_images/gen6.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Chassis and left and right track settings</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">Table 13 </span><span class="caption-text">Chassis and tracks</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Chassis mass</p></td>
+<td><p>Mass of the main body.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chassis color</p></td>
+<td><p>Display color of the body.</p></td>
+</tr>
+<tr class="row-even"><td><p>Chassis dimensions</p></td>
+<td><p>Lengths along X, Y and Z.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track mass</p></td>
+<td><p>Mass of the track assembly.</p></td>
+</tr>
+<tr class="row-even"><td><p>Track color</p></td>
+<td><p>Display color of the track.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Radius</p></td>
+<td><p>Wheel radius.</p></td>
+</tr>
+<tr class="row-even"><td><p>Width</p></td>
+<td><p>Track width.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wheelbase</p></td>
+<td><p>Distance between front and rear wheel centers.</p></td>
+</tr>
+<tr class="row-even"><td><p>Subtrack radii</p></td>
+<td><p>Wheel radii at the front and rear ends of the auxiliary track.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Subtrack width</p></td>
+<td><p>Width of the auxiliary track.</p></td>
+</tr>
+<tr class="row-even"><td><p>Subtrack wheelbase</p></td>
+<td><p>Distance between the two wheel centers of the auxiliary track.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spacer dimensions</p></td>
+<td><p>Size of the part between the main and auxiliary tracks.</p></td>
+</tr>
+<tr class="row-even"><td><p>Enable AGX</p></td>
+<td><p>Uses AGX belts with a compatible simulator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of nodes</p></td>
+<td><p>Number of elements making up the belt.</p></td>
+</tr>
+<tr class="row-even"><td><p>Node width</p></td>
+<td><p>Width of each element.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Recess thickness</p></td>
+<td><p>Thickness of the thinner part of the belt.</p></td>
+</tr>
+<tr class="row-even"><td><p>Projection thickness</p></td>
+<td><p>Thickness including the raised tread.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Projection interval</p></td>
+<td><p>Number of elements between raised treads.</p></td>
+</tr>
+<tr class="row-even"><td><p>Tension</p></td>
+<td><p>Adjusts belt tension.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hinge friction</p></td>
+<td><p>Resistance to rotation between adjacent elements.</p></td>
+</tr>
+<tr class="row-even"><td><p>Normal force</p></td>
+<td><p>Force used to calculate friction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Compliance</p></td>
+<td><p>How readily a part deforms under load.</p></td>
+</tr>
+<tr class="row-even"><td><p>Damping</p></td>
+<td><p>How quickly oscillations subside.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Merge threshold</p></td>
+<td><p>Condition for treating the track and wheel as a unit.</p></td>
+</tr>
+<tr class="row-even"><td><p>Split threshold</p></td>
+<td><p>Condition for separating merged parts.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Import</p></td>
+<td><p>Reads generator settings from YAML.</p></td>
+</tr>
+<tr class="row-even"><td><p>Export</p></td>
+<td><p>Writes settings to YAML. Save the body file separately.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="calculating-link-inertia">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Calculating link inertia</a><a class="headerlink" href="#calculating-link-inertia" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id12">
+<img alt="Mass properties calculated from collision geometry" src="../_images/inertia.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Mass properties calculated from collision geometry</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p>Right-click the body in the item tree and choose Calculate inertia.</p></li>
+<li><p>Select a link and enter a positive mass. Check each collision shape and dimension. Add material and subtract cavities.</p></li>
+<li><p>Click Calculate to inspect volume, density, center of mass and inertia tensor. Use Copy to retrieve the result.</p></li>
+</ol>
+</section>
+<section id="converting-a-body-file">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Converting a body file</a><a class="headerlink" href="#converting-a-body-file" title="Link to this heading">¶</a></h2>
+<p>Right-click the body and choose Convert Format. Check the targets and destination version, 1.0 or 2.0. Leave overwrite off for the first conversion. The Message View reports converted, unchanged and failed files. Use a single UTF-8 document. Inspect the original for duplicate keys or entries the destination format cannot retain.</p>
+</section>
+<section id="choosing-dimensions">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Choosing dimensions</a><a class="headerlink" href="#choosing-dimensions" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">Table 14 </span><span class="caption-text">Defaults and accepted ranges</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 32.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Straight pipe length</p></td>
+<td><p>1 m</p></td>
+<td><p>0.01–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Straight pipe inner diameter</p></td>
+<td><p>0.03 m</p></td>
+<td><p>0.01–1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Straight pipe outer diameter</p></td>
+<td><p>0.05 m</p></td>
+<td><p>0.01–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Opening angle</p></td>
+<td><p>0 degrees</p></td>
+<td><p>0–359 degrees</p></td>
+</tr>
+<tr class="row-even"><td><p>Bend radius</p></td>
+<td><p>0.5 m</p></td>
+<td><p>0.01–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bend angle</p></td>
+<td><p>90 degrees</p></td>
+<td><p>1–360 degrees</p></td>
+</tr>
+<tr class="row-even"><td><p>Inner step angle</p></td>
+<td><p>30 degrees</p></td>
+<td><p>1–120 degrees</p></td>
+</tr>
+<tr class="row-odd"><td><p>Outer step angle</p></td>
+<td><p>30 degrees</p></td>
+<td><p>1–120 degrees</p></td>
+</tr>
+<tr class="row-even"><td><p>Bend step angle</p></td>
+<td><p>30 degrees</p></td>
+<td><p>1–120 degrees</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bent pipe cross-section step</p></td>
+<td><p>30 degrees</p></td>
+<td><p>1–120 degrees</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope width</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slope height</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Slope length</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stair tread</p></td>
+<td><p>0.15 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Stair width</p></td>
+<td><p>0.75 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Riser</p></td>
+<td><p>0.23 m</p></td>
+<td><p>0.001–1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>Number of steps</p></td>
+<td><p>10</p></td>
+<td><p>1–9999</p></td>
+</tr>
+<tr class="row-odd"><td><p>Horizontal cell count</p></td>
+<td><p>50</p></td>
+<td><p>0–1000</p></td>
+</tr>
+<tr class="row-even"><td><p>Vertical cell count</p></td>
+<td><p>5</p></td>
+<td><p>0–1000</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The inertia tool uses box, sphere and cylinder collision shapes. A link with only visual geometry cannot be calculated. When preserving the original, converting robot.body to version 2 produces robotv2.body.</p>
+</div>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>Reload the saved body to see changes. If the object is missing, check visibility, viewpoint and units.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEdit Plugin</span></a>, <a class="reference internal" href="body-contact-plugin.html"><span class="doc">BodyContact Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/body-generator-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEdit Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Plugins"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">BodyGenerator Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

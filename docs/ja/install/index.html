@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>インストール &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="プラグイン" href="../plugins/index.html" />
+    <link rel="prev" title="HAIROWorldプラグインについて" href="../about/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="../plugins/index.html" title="プラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../about/index.html" title="HAIROWorldプラグインについて"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">インストール</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>インストール<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2>ソースコードの入手<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>日本原子力研究開発機構（JAEA）のソフトウェア管理方針の変更に伴い、HAIROWorldPluginはGitHubでの一般公開を終了し、利用申込に基づいて配布されています。以下の申込書をダウンロードしてください。</p>
+<p><a class="reference download internal" download="" href="../_downloads/ad676b737f13a79ef1938d249c86eeec/application-form.pdf"><code class="xref download docutils literal notranslate"><span class="pre">利用申込書のダウンロード（PDF）</span></code></a></p>
+<ol class="arabic simple">
+<li><p>PDFの灰色の欄に必要事項を入力します。印刷せず、PDFのまま提出してください。</p></li>
+<li><p>利用申込書と誓約書の <strong>2か所</strong> に署名します。Acrobatで署名欄をクリックし、自己署名デジタルIDの作成を選びます。氏名とメールアドレスを入力し、作成したIDをファイルに保存して署名します。デジタルIDの使い方が分からない場合は、手書きの署名を画像にして貼り付けることもできます。</p></li>
+<li><p>所属と氏名が分かるようにファイル名を変更します。例えば、<code class="docutils literal notranslate"><span class="pre">利用申込書__HAIROWorldPlugin(ヤマト大学</span> <span class="pre">佐々木サトシ).pdf</span></code> とします。</p></li>
+<li><p>記入したPDFをメールに添付し、<code class="docutils literal notranslate"><span class="pre">suzuki.kenta38[a]jaea.go.jp</span></code> 宛てに送付します。送信時には <code class="docutils literal notranslate"><span class="pre">[a]</span></code> を <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> に置き換えてください。</p></li>
+</ol>
+<p>申込が受理されると、JAEAの担当者からダウンロード方法を記載したメールが届きます。取得したソースコードを展開し、Choreonoidのソースディレクトリ直下の <code class="docutils literal notranslate"><span class="pre">ext</span></code> に置きます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>choreonoid/
+├─ CMakeLists.txt
+├─ ext/
+│  └─ hairo-world-plugin/
+│     ├─ CMakeLists.txt
+│     ├─ src/
+│     ├─ sample/
+│     └─ script/
+└─ build/
+</pre></div>
+</div>
+</section>
+<section id="cmake">
+<h2>CMakeによるビルドの設定<a class="headerlink" href="#cmake" title="Link to this heading">¶</a></h2>
+<p>Choreonoidのビルドディレクトリ（上の例では <code class="docutils literal notranslate"><span class="pre">choreonoid/build</span></code> ）で次のコマンドを実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>..
+</pre></div>
+</div>
+<p>末尾のピリオドは2つです。これで一つ上のディレクトリを指定します。CMakeが必要なライブラリを確認し、Makefileを更新します。</p>
+<p>続いて、同じディレクトリで次のコマンドを実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ccmake<span class="w"> </span>..
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">BUILD_HAIRO_WORLD_PLUGIN</span></code> を <strong>ON</strong> にします。設定を変更した場合は、<code class="docutils literal notranslate"><span class="pre">c</span></code> キーで構成し、<code class="docutils literal notranslate"><span class="pre">g</span></code> キーでMakefileを生成します。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>旧版のインストール手順には、2022年12月21日の更新でこの設定を廃止し、Choreonoidと一緒に自動でビルドするようになったと記載されています。本書の対象版ではこの設定があり、初期値は <strong>ON</strong> です。以前の設定が <strong>OFF</strong> のまま残っている場合は <strong>ON</strong> に変更してください。</p>
+</div>
+</section>
+<section id="choreonoid">
+<h2>Choreonoidのビルドとインストール<a class="headerlink" href="#choreonoid" title="Link to this heading">¶</a></h2>
+<p>Makefileが生成されたら、ビルドディレクトリで次のコマンドを実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make
+</pre></div>
+</div>
+<p>ビルドした場所から起動する場合は、インストールを省略できます。インストールする場合は、CMakeの設定時に <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> で書き込み可能な場所を指定し、ビルド後にChoreonoidのソースディレクトリ直下で <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--install</span> <span class="pre">build</span></code> を実行します。詳しくは <a class="reference external" href="https://choreonoid.org/ja/manuals/latest/install/build-ubuntu.html">Choreonoidのビルド方法</a> を参照してください。</p>
+</section>
+<section id="id3">
+<h2>実習とサンプルのビルド設定<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 2 </span><span class="caption-text">実習で追加する設定</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>設定項目</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BUILD_SIMPLE_CONTROLLER_SAMPLES</p></td>
+<td><p>Tankの操縦とカメラ画像の保存例に使用します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>BUILD_DJI_SAMPLES</p></td>
+<td><p>DJIのサンプル機体とDJIJoystickControllerを用意します。</p></td>
+</tr>
+<tr class="row-even"><td><p>BUILD_SCENE_EFFECTS_PLUGIN</p></td>
+<td><p>WRSの競技パッケージが参照するシーン効果を組み込みます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>BUILD_WRS2018</p></td>
+<td><p>2024年版、2025年版の配布物で共通の前提となるサンプルです。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>機能が見つからない場合<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>まずメッセージビューで起動時のプラグイン読み込み結果を確認します。たとえば「ボディジェネレータ」は「ツール」にあります。一方、デバイスの調整はボディを右クリックしたときだけ表示されます。目的の機能がないときは下表のビルド設定を確認します。</p>
+</section>
+<section id="id5">
+<h2>ソースから用意する場合<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>Ubuntu で Choreonoid 本体のビルド環境が準備済みの場合の例です。ソース直下の ext/hairo-world-plugin にプラグイン集を置き、Choreonoid のソース直下で実行します。通常の利用者が毎回行う作業ではありません。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DENABLE_GUI<span class="o">=</span>ON<span class="w"> </span>-DENABLE_GETTEXT<span class="o">=</span>ON<span class="w"> </span>-DBUILD_HAIRO_WORLD_PLUGIN<span class="o">=</span>ON<span class="w"> </span>-DBUILD_GL_VISION_SIMULATOR_PLUGIN<span class="o">=</span>ON<span class="w"> </span>-DBUILD_SIMPLE_CONTROLLER_SAMPLES<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+build/bin/choreonoid<span class="w"> </span>sample/SimpleController/Tank.cnoid
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>追加機能は表の変数を -D変数名=ON の形で cmake の設定に加え、ビルドをやり直します。ライブラリがない場合は先に準備します。指定したプラグインだけをビルドすると、モデルやコントローラがまだ作成されていない場合があります。</p>
+</div>
+</section>
+<section id="id6">
+<h2>プラグイン別の設定<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 3 </span><span class="caption-text">ファイルと画面</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/file-browser-plugin.html"><span class="doc">FileBrowserプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/system-ui-plugin.html"><span class="doc">SystemUIプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>本体</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/resource-monitor-plugin.html"><span class="doc">ResourceMonitorプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/world-edit-plugin.html"><span class="doc">WorldEditプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/tpv-camera-plugin.html"><span class="doc">TPVCameraプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 4 </span><span class="caption-text">ボディと領域</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/body-generator-plugin.html"><span class="doc">BodyGeneratorプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/simple-collider-plugin.html"><span class="doc">SimpleColliderプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFDプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body、SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/vfx-plugin.html"><span class="doc">VFXプラグイン</span></a></p></td>
+<td><p>BUILD_GL_VISION_SIMULATOR_PLUGIN</p></td>
+<td><p>Body、GLVisionSimulator、SimpleCollider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/netem-plugin.html"><span class="doc">Netemプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body、SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openal-plugin.html"><span class="doc">OpenALプラグイン</span></a></p></td>
+<td><p>BUILD_OPEN_AL_PLUGIN</p></td>
+<td><p>Body、CFD</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 5 </span><span class="caption-text">実験と記録</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/task-edit-plugin.html"><span class="doc">TaskEditプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body、SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/wrs-util-plugin.html"><span class="doc">WRSUtilプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/body-contact-plugin.html"><span class="doc">BodyContactプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCaptureプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/motion-replay-plugin.html"><span class="doc">MotionReplayプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 6 </span><span class="caption-text">入力と制御</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joystick-adapter-plugin.html"><span class="doc">JoystickAdapterプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/joystick-action-plugin.html"><span class="doc">JoystickActionプラグイン</span></a></p></td>
+<td><p>共通設定</p></td>
+<td><p>本体</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/pytorch-plugin.html"><span class="doc">PyTorchプラグイン</span></a></p></td>
+<td><p>BUILD_PYTORCH_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 7 </span><span class="caption-text">サンプル ― 機体と計測</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/device-tuner-plugin.html"><span class="doc">DeviceTunerプラグイン</span></a></p></td>
+<td><p>BUILD_DEVICE_TUNER_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/aero-effects-plugin.html"><span class="doc">AeroEffectsプラグイン</span></a></p></td>
+<td><p>BUILD_AERO_EFFECTS_PLUGIN</p></td>
+<td><p>Body、CFD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/lift-sample-plugin.html"><span class="doc">LiftSampleプラグイン</span></a></p></td>
+<td><p>BUILD_LIFT_SAMPLES</p></td>
+<td><p>Body、CFD</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/unsteady-flow-plugin.html"><span class="doc">UnsteadyFlowプラグイン</span></a></p></td>
+<td><p>BUILD_UNSTEADY_FLOW_SAMPLE</p></td>
+<td><p>Body、CFD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joint-planner-plugin.html"><span class="doc">JointPlannerプラグイン</span></a></p></td>
+<td><p>BUILD_JOINT_PLANNER_PLUGIN</p></td>
+<td><p>Body、OMPL</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/frechet-distance-plugin.html"><span class="doc">FrechetDistanceプラグイン</span></a></p></td>
+<td><p>BUILD_FRECHET_DISTANCE_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/phits-plugin.html"><span class="doc">PHITSプラグイン</span></a></p></td>
+<td><p>BUILD_PHITS_PLUGIN</p></td>
+<td><p>Body、GLVisionSimulator</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">表 8 </span><span class="caption-text">サンプル ― 周辺機器とサービス</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>プラグイン</p></th>
+<th class="head"><p>有効にする項目</p></th>
+<th class="head"><p>必要な機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/ally-plugin.html"><span class="doc">Allyプラグイン</span></a></p></td>
+<td><p>BUILD_ALLY_PLUGIN</p></td>
+<td><p>JoystickAdapter</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openxr-plugin.html"><span class="doc">OpenXRプラグイン</span></a></p></td>
+<td><p>BUILD_OPEN_XR_PLUGIN</p></td>
+<td><p>本体</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/zbar-plugin.html"><span class="doc">ZBarプラグイン</span></a></p></td>
+<td><p>BUILD_ZBAR_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/icon-preview-plugin.html"><span class="doc">IconPreviewプラグイン</span></a></p></td>
+<td><p>BUILD_ICON_PREVIEW_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/s3-client-plugin.html"><span class="doc">S3Clientプラグイン</span></a></p></td>
+<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
+<td><p>本体</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/s3-sample1-plugin.html"><span class="doc">S3Sample1プラグイン</span></a></p></td>
+<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
+<td><p>S3Client</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2>追加で準備するもの<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 9 </span><span class="caption-text">外部機能と環境</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VFX</p></td>
+<td><p>BUILD_GL_VISION_SIMULATOR_PLUGINを有効にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>PHITS</p></td>
+<td><p>BUILD_GL_VISION_SIMULATOR_PLUGINとBUILD_PHITS_SAMPLESを有効にします。外部計算には別途実行環境が必要です。</p></td>
+</tr>
+<tr class="row-even"><td><p>QAD</p></td>
+<td><p>ENABLE_QADとBUILD_QAD_SAMPLESを有効にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>JointPlanner</p></td>
+<td><p>BUILD_OMPL_PLUGIN と OMPL を用意します。</p></td>
+</tr>
+<tr class="row-even"><td><p>Netem</p></td>
+<td><p>Linux の iproute2、polkit、Python 3、専用ヘルパーを使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenAL</p></td>
+<td><p>UNIX 系で OpenAL の開発用ライブラリを用意します。</p></td>
+</tr>
+<tr class="row-even"><td><p>PyTorch</p></td>
+<td><p>LibTorchを用意し、PYTORCH_DIRを設定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>SpotRL</p></td>
+<td><p>Spotのモデルを利用するためにBUILD_BOSDYN_SAMPLESを有効にします。</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenXR</p></td>
+<td><p>Linux で X11、OpenGL、GLX、OpenXR。仮想機器では Monado も使用します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3Client</p></td>
+<td><p>AWS CLI v2をインストールします。</p></td>
+</tr>
+<tr class="row-even"><td><p>S3Sample1</p></td>
+<td><p>接続先のサービスを別途用意します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZBar</p></td>
+<td><p>UNIX系の環境でzbarimgを使用します。</p></td>
+</tr>
+<tr class="row-even"><td><p>Ally</p></td>
+<td><p>Linuxで利用できます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h2>準備用のスクリプト<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>プラグイン集の script に setup-openal-dev.sh、setup-libtorch.sh、setup-openxr-ubuntu.sh、setup-aws-cli-v2.sh、setup-netem-helper.sh があります。対象 OS と変更内容を確認し、必要なものだけを管理者と準備してください。</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/install/index.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">インストール</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">ソースコードの入手</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cmake">CMakeによるビルドの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choreonoid">Choreonoidのビルドとインストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">実習とサンプルのビルド設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">機能が見つからない場合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">ソースから用意する場合</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">プラグイン別の設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">追加で準備するもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">準備用のスクリプト</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="../plugins/index.html" title="プラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../about/index.html" title="HAIROWorldプラグインについて"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">インストール</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

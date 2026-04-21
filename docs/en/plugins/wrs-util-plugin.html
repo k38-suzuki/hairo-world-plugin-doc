@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>WRSUtil Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CFD Plugin" href="cfd-plugin.html" />
+    <link rel="prev" title="TaskEdit Plugin" href="task-edit-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="cfd-plugin.html" title="CFD Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="task-edit-plugin.html" title="TaskEdit Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WRSUtil Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="wrsutil-plugin">
+<span id="index-0"></span><h1>WRSUtil Plugin<a class="headerlink" href="#wrsutil-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
+<li><p><a class="reference internal" href="#recording-a-world-log" id="id6">Recording a world log</a></p></li>
+<li><p><a class="reference internal" href="#assembling-a-mission" id="id7">Assembling a mission</a></p></li>
+<li><p><a class="reference internal" href="#structure-of-wrs2018-yaml" id="id8">Structure of wrs2018.yaml</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id9">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#selecting-a-mission-at-startup" id="id10">Selecting a mission at startup</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Combine arena, robot and simulator projects to repeat experiments and replay their results.</p>
+<p>Required plugins include Body.</p>
+</section>
+<section id="recording-a-world-log">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Recording a world log</a><a class="headerlink" href="#recording-a-world-log" title="Link to this heading">¶</a></h2>
+<p>This example uses <strong>Tank.cnoid</strong>. Under Options - World Log File, enable Auto Save. Select AISTSimulator and drive Tank. Stop to open the save dialog.</p>
+</section>
+<section id="assembling-a-mission">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Assembling a mission</a><a class="headerlink" href="#assembling-a-mission" title="Link to this heading">¶</a></h2>
+<p>Show the WRSUtil bar from View - Show Toolbar.</p>
+<ol class="arabic simple">
+<li><p>Save your work and select a YAML file with Load a mission file. This example also requires the WRS2018 project files.</p></li>
+<li><p>Select T1 under Select a mission and click Build the selected mission.</p></li>
+<li><p>Check that World contains the arena, robot and simulator. After editing the mission file, update and build again.</p></li>
+<li><p>Enable Auto Save, run briefly and check the save dialog after stopping.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="From a mission file to a replayable log" src="../_images/WRSUtil-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">From a mission file to a replayable log</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 21 </span><span class="caption-text">Toolbar and logging options</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Load a mission file</p></td>
+<td><p>Select the mission definition.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Update missions</p></td>
+<td><p>Reload an edited file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Build the selected mission</p></td>
+<td><p>Load the projects for the selected mission.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Auto Save</p></td>
+<td><p>Finds a world log or creates a recording item at 50 frames per second. Opens the save dialog at the end.</p></td>
+</tr>
+<tr class="row-even"><td><p>Time Stamp</p></td>
+<td><p>Adds the time to the log name to distinguish runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Start Live Playback</p></td>
+<td><p>Follows a log while it is being written. The startup option is <code class="docutils literal notranslate"><span class="pre">--start-live</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Save World Log File</p></td>
+<td><p>Select a log with the save button and create an archive for replay.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="structure-of-wrs2018-yaml">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Structure of wrs2018.yaml</a><a class="headerlink" href="#structure-of-wrs2018-yaml" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WRSUtil</span>
+<span class="nt">format_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="nt">share_subdirectory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WRS2018</span>
+<span class="nt">material_table</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="nt">robot_list</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;RobotList</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">AizuSpiderSS</span><span class="w"> </span><span class="p p-Indicator">]</span>
+
+<span class="nt">missions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">T1</span>
+<span class="w">    </span><span class="nt">task_project</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">T1L</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">robot_project</span><span class="p">:</span><span class="w"> </span><span class="nv">*RobotList</span>
+<span class="w">    </span><span class="nt">robot_alignment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">X+</span>
+<span class="w">    </span><span class="nt">robot_spacing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span>
+<span class="w">    </span><span class="nt">start_position</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">simulator_project</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">AISTSimulator</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">view_project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SingleSceneView</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 22 </span><span class="caption-text">Mission file entries</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>format</p></td>
+<td><p>Set to WRSUtil.</p></td>
+</tr>
+<tr class="row-odd"><td><p>format_version</p></td>
+<td><p>Format version. A registered version takes priority when selecting the corresponding directory.</p></td>
+</tr>
+<tr class="row-even"><td><p>share_subdirectory</p></td>
+<td><p>Path relative to the share directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p>material_table</p></td>
+<td><p>Contact material table. Use default for the standard Choreonoid table.</p></td>
+</tr>
+<tr class="row-even"><td><p>missions</p></td>
+<td><p>List of missions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>Unique name shown in the mission selector.</p></td>
+</tr>
+<tr class="row-even"><td><p>task_project</p></td>
+<td><p>Arena project. For all project entries use the file name under project without the .cnoid extension.</p></td>
+</tr>
+<tr class="row-odd"><td><p>robot_project</p></td>
+<td><p>Project that loads the robot.</p></td>
+</tr>
+<tr class="row-even"><td><p>simulator_project</p></td>
+<td><p>Project that configures the simulator.</p></td>
+</tr>
+<tr class="row-odd"><td><p>view_project</p></td>
+<td><p>Project that sets the view layout.</p></td>
+</tr>
+<tr class="row-even"><td><p>start_position</p></td>
+<td><p>Translation added to each original robot position.</p></td>
+</tr>
+<tr class="row-odd"><td><p>robot_alignment</p></td>
+<td><p>Heading and direction in which to place the robots.</p></td>
+</tr>
+<tr class="row-even"><td><p>robot_spacing</p></td>
+<td><p>Separation between neighbors. In the X+ example each subsequent robot is 1.5 m farther in the negative Y direction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_recording</p></td>
+<td><p>Enables recording. Off if omitted.</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_tracking</p></td>
+<td><p>Enables tracking. Off if omitted.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_ros</p></td>
+<td><p>Enables ROS integration. Off if omitted.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 23 </span><span class="caption-text">Placing multiple robots</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>X+ / X-</p></td>
+<td><p>Face positive or negative X. Offset successive robots toward negative or positive Y respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y+ / Y-</p></td>
+<td><p>Face positive or negative Y. Offset successive robots toward positive or negative X respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p>ZX+ / ZX- / ZY+ / ZY-</p></td>
+<td><p>The part after Z determines heading. Each subsequent robot is placed higher.</p></td>
+</tr>
+<tr class="row-odd"><td><p>robot_spacing</p></td>
+<td><p>Specify a positive distance. Default 1.5 m.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>Check duplicate names, project locations and the robot’s SimpleController. The supplied YAML references competition projects that must be installed separately.</p>
+</section>
+<section id="selecting-a-mission-at-startup">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Selecting a mission at startup</a><a class="headerlink" href="#selecting-a-mission-at-startup" title="Link to this heading">¶</a></h2>
+<p>Set format to WRSUtil when passing a mission file as a startup argument. Specify the registered mission name after <code class="docutils literal notranslate"><span class="pre">--wrs-util</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="task-edit-plugin.html"><span class="doc">TaskEdit Plugin</span></a>, <a class="reference internal" href="motion-replay-plugin.html"><span class="doc">MotionReplay Plugin</span></a></p>
+</div>
+<p>For examples of loading competition courses, see <a class="reference internal" href="../world-robot-summit/pre-competition.html"><span class="doc">World Robot Summit 2025 Pre-Competition</span></a> and <a class="reference internal" href="../world-robot-summit/wrs-2025.html"><span class="doc">World Robot Summit 2025</span></a>.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/wrs-util-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="cfd-plugin.html" title="CFD Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="task-edit-plugin.html" title="TaskEdit Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WRSUtil Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

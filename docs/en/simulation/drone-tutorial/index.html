@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Drone tutorial &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=92efeca0" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Step 0 — Building the Drone model" href="step0.html" />
+    <link rel="prev" title="S3Sample1 Plugin" href="../../plugins/s3-sample1-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="step0.html" title="Step 0 — Building the Drone model"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../../plugins/s3-sample1-plugin.html" title="S3Sample1 Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Drone tutorial</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="drone-tutorial">
+<h1>Drone tutorial<a class="headerlink" href="#drone-tutorial" title="Link to this heading">¶</a></h1>
+<p>In this tutorial you will fly the Drone model with a gamepad. Start by building the aircraft and its surroundings. You will then make it hover, steer it and capture a picture with its onboard camera.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The exercises follow Choreonoid’s <a class="reference external" href="https://choreonoid.org/en/manuals/latest/simulation/tank-tutorial/index.html">Tank tutorial</a> using Drone as the robot.</p>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="step0.html">Step 0 — Building the Drone model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#the-drone-model">The Drone model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#parts-of-the-model">Parts of the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#preparing-the-file">Preparing the file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#yaml-conventions">YAML conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#file-header">File header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#listing-links">Listing links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#link-entries">Link entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#defining-the-chassis">Defining the chassis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#root-placement">Root placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#mass-and-inertia">Mass and inertia</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#chassis-geometry">Chassis geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#inspecting-the-partially-built-model">Inspecting the partially built model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#naming-a-reusable-value">Naming a reusable value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#adding-elements">Adding elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#using-aliases">Using aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#adding-devices">Adding devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#camera-settings">Camera settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#positioning-the-camera">Positioning the camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#lens-geometry">Lens geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#inertial-measurements">Inertial measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#battery-settings">Battery settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#adding-a-rotor-link">Adding a rotor link</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#relative-placement">Relative placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#specifying-a-joint">Specifying a joint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#testing-the-joint">Testing the joint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#rigidbody-elements">RigidBody elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#transform-elements">Transform elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#local-transformations">Local transformations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#front-right-rotor">Front-right rotor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#front-left-rotor">Front-left rotor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#rear-left-rotor">Rear-left rotor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step0.html#rear-right-rotor">Rear-right rotor</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step1.html">Step 1 — Preparing a simulation project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#starting-choreonoid">Starting Choreonoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#loading-drone">Loading Drone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#adding-the-floor">Adding the floor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#adding-the-simulator">Adding the simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#body-properties">Body properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#creating-a-fluid-region">Creating a fluid region</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#fluid-region-properties">Fluid region properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#adding-a-sub-simulator">Adding a sub-simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#saving-the-project">Saving the project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#starting-the-run">Starting the run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html#stopping-the-run">Stopping the run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step2.html">Step 2 — Writing a controller</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#choosing-an-interface">Choosing an interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#the-first-controller">The first controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#creating-a-working-directory">Creating a working directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#building-with-choreonoid">Building with Choreonoid</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#build-settings">Build settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#compiling-the-module">Compiling the module</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#adding-the-controller-item">Adding the controller item</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#selecting-the-module">Selecting the module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#testing-the-controller">Testing the controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html#how-the-program-works">How the program works</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#controller-class">Controller class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#headers">Headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#stored-data">Stored data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#initialisation">Initialisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#control-loop">Control loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step2.html#factory-entry-point">Factory entry point</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step3.html">Step 3 — Flying with a gamepad</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#checking-the-gamepad">Checking the gamepad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#setting-up-the-virtual-joystick">Setting up the virtual joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#flight-controller-source">Flight controller source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#compiling-the-flight-controller">Compiling the flight controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#replacing-the-previous-module">Replacing the previous module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#flying-drone">Flying Drone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html#how-the-program-works">How the program works</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#headers">Headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#constants-and-scope">Constants and scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#stored-data">Stored data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#initialisation">Initialisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#control-loop">Control loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="step3.html#factory-entry-point">Factory entry point</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="step4.html">Step 4 — Simulating and capturing camera images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#the-onboard-camera">The onboard camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#switching-viewpoints">Switching viewpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#generating-sensor-images">Generating sensor images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#image-capture-source">Image capture source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#attaching-the-camera-controller">Attaching the camera controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#taking-and-viewing-a-picture">Taking and viewing a picture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html#how-capture-works">How capture works</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="drone.html">Complete Drone model file</a></li>
+</ul>
+</div>
+<p>The commands assume Ubuntu Linux. On other systems the source files are the same, but the build procedure follows the platform’s Choreonoid build.</p>
+<p>Download <a class="reference download internal" download="" href="../../_downloads/75de1c4f072e48d81857ab5452e83423/drone.zip"><code class="xref download docutils literal notranslate"><span class="pre">drone.zip</span></code></a> for the projects and source files used in the exercises.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../../ja/simulation/drone-tutorial/index.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Drone tutorial</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="step0.html">Step 0 — Building the Drone model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html">Step 1 — Preparing a simulation project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html">Step 2 — Writing a controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html">Step 3 — Flying with a gamepad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html">Step 4 — Simulating and capturing camera images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="drone.html">Complete Drone model file</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="step0.html" title="Step 0 — Building the Drone model"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../../plugins/s3-sample1-plugin.html" title="S3Sample1 Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Drone tutorial</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

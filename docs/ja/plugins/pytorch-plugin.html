@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PyTorchプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="MotionCaptureプラグイン" href="motion-capture-plugin.html" />
+    <link rel="prev" title="JoystickActionプラグイン" href="joystick-action-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="motion-capture-plugin.html" title="MotionCaptureプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="joystick-action-plugin.html" title="JoystickActionプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PyTorchプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="pytorch">
+<span id="index-0"></span><h1>PyTorchプラグイン<a class="headerlink" href="#pytorch" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id8">PyTorchプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">学習済みの動作を試す</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">PyTorchプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id11">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">PyTorchプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>学習済みモデルにロボットの状態を渡して、次の操作量を受け取る機能です。付属の SpotRL を使って動作を確認できます。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_PYTORCH_PLUGIN=ON</span></code> を指定しておきます。本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">学習済みの動作を試す</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>この例では学習済みモデルに対応する四脚ロボットを使用します。プラグイン集に含まれる以下のプロジェクトを読み込んでください。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/SpotRL/sample/SpotRL.cnoid
+</pre></div>
+</div>
+<p>専用ビューはありません。LibTorch の場所を PYTORCH_DIR で指定してビルドします。</p>
+<ol class="arabic simple">
+<li><p>配布元を確認したモデルを使います。サンプルの機体と SpotPolicyController が利用可能なことを確認します。</p></li>
+<li><p>SpotRL.cnoid を開き、ロボットの下にあるコントローラのオプションを確認します。</p></li>
+<li><p>実行し、メッセージビューにモデルの読み込み失敗や入力数の不一致がないか確認します。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="学習済みの動作を試す際の手順" src="../_images/PyTorch-flow.svg" /><figcaption>
+<p><span class="caption-number">図 25 </span><span class="caption-text">学習済みの動作を試す際の手順</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">PyTorchプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 30 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>モデルファイル</p></td>
+<td><p>SpotRL の既定は共有フォルダー SpotRL/policy 内の spot_policy.pt です。コントローラの最初の引数でファイル名を変更します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>計算間隔</p></td>
+<td><p>付属の Spot 用コントローラでは 0.02 秒です。</p></td>
+</tr>
+<tr class="row-even"><td><p>入力</p></td>
+<td><p>CPU の float32、形は [1, 入力数]。値の並びと数はコントローラが決めます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>出力</p></td>
+<td><p>CPU の float32 のベクトルまたは１行の配列です。要素数と有限値を確認します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>読み込みエラーなら TorchScript 形式とファイルの配置を確認します。要素数のエラーなら機体とモデルの組み合わせを確認します。</p>
+<p>関連項目　<a class="reference internal" href="resource-monitor-plugin.html"><span class="doc">ResourceMonitorプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/pytorch-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="motion-capture-plugin.html" title="MotionCaptureプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="joystick-action-plugin.html" title="JoystickActionプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">PyTorchプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

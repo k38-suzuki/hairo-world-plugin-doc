@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Step 0 — Building the Drone model &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/guide.css?v=92efeca0" />
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Step 1 — Preparing a simulation project" href="step1.html" />
+    <link rel="prev" title="Drone tutorial" href="index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="step1.html" title="Step 1 — Preparing a simulation project"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Drone tutorial"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Drone tutorial</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Step 0 — Building the Drone model</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="step-0-building-the-drone-model">
+<h1>Step 0 — Building the Drone model<a class="headerlink" href="#step-0-building-the-drone-model" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#the-drone-model" id="id13">The Drone model</a></p></li>
+<li><p><a class="reference internal" href="#parts-of-the-model" id="id14">Parts of the model</a></p></li>
+<li><p><a class="reference internal" href="#preparing-the-file" id="id15">Preparing the file</a></p></li>
+<li><p><a class="reference internal" href="#yaml-conventions" id="id16">YAML conventions</a></p></li>
+<li><p><a class="reference internal" href="#file-header" id="id17">File header</a></p></li>
+<li><p><a class="reference internal" href="#listing-links" id="id18">Listing links</a></p></li>
+<li><p><a class="reference internal" href="#link-entries" id="id19">Link entries</a></p></li>
+<li><p><a class="reference internal" href="#defining-the-chassis" id="id20">Defining the chassis</a></p></li>
+<li><p><a class="reference internal" href="#root-placement" id="id21">Root placement</a></p></li>
+<li><p><a class="reference internal" href="#mass-and-inertia" id="id22">Mass and inertia</a></p></li>
+<li><p><a class="reference internal" href="#chassis-geometry" id="id23">Chassis geometry</a></p></li>
+<li><p><a class="reference internal" href="#inspecting-the-partially-built-model" id="id24">Inspecting the partially built model</a></p></li>
+<li><p><a class="reference internal" href="#naming-a-reusable-value" id="id25">Naming a reusable value</a></p></li>
+<li><p><a class="reference internal" href="#adding-elements" id="id26">Adding elements</a></p></li>
+<li><p><a class="reference internal" href="#using-aliases" id="id27">Using aliases</a></p></li>
+<li><p><a class="reference internal" href="#adding-devices" id="id28">Adding devices</a></p></li>
+<li><p><a class="reference internal" href="#camera-settings" id="id29">Camera settings</a></p></li>
+<li><p><a class="reference internal" href="#positioning-the-camera" id="id30">Positioning the camera</a></p></li>
+<li><p><a class="reference internal" href="#lens-geometry" id="id31">Lens geometry</a></p></li>
+<li><p><a class="reference internal" href="#inertial-measurements" id="id32">Inertial measurements</a></p></li>
+<li><p><a class="reference internal" href="#battery-settings" id="id33">Battery settings</a></p></li>
+<li><p><a class="reference internal" href="#adding-a-rotor-link" id="id34">Adding a rotor link</a></p></li>
+<li><p><a class="reference internal" href="#relative-placement" id="id35">Relative placement</a></p></li>
+<li><p><a class="reference internal" href="#specifying-a-joint" id="id36">Specifying a joint</a></p></li>
+<li><p><a class="reference internal" href="#testing-the-joint" id="id37">Testing the joint</a></p></li>
+<li><p><a class="reference internal" href="#rigidbody-elements" id="id38">RigidBody elements</a></p></li>
+<li><p><a class="reference internal" href="#transform-elements" id="id39">Transform elements</a></p></li>
+<li><p><a class="reference internal" href="#local-transformations" id="id40">Local transformations</a></p></li>
+<li><p><a class="reference internal" href="#front-right-rotor" id="id41">Front-right rotor</a></p></li>
+<li><p><a class="reference internal" href="#front-left-rotor" id="id42">Front-left rotor</a></p></li>
+<li><p><a class="reference internal" href="#rear-left-rotor" id="id43">Rear-left rotor</a></p></li>
+<li><p><a class="reference internal" href="#rear-right-rotor" id="id44">Rear-right rotor</a></p></li>
+</ul>
+</nav>
+<section id="the-drone-model">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">The Drone model</a><a class="headerlink" href="#the-drone-model" title="Link to this heading">¶</a></h2>
+<p>Build the aircraft shown here. Four rotors support the airframe, which carries a camera, an inertial measurement unit (IMU) and a battery.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/step0-1.png"><img alt="Drone" src="../../_images/step0-1.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 54 </span><span class="caption-text">Drone</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="parts-of-the-model">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Parts of the model</a><a class="headerlink" href="#parts-of-the-model" title="Link to this heading">¶</a></h2>
+<p>A link represents a rigid part. Start with CHASSIS and attach four links in front-right, front-left, rear-left and rear-right order. Each has visible geometry and a device that produces thrust.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../_images/step0-2.png"><img alt="Chassis and four rotor links" src="../../_images/step0-2.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 55 </span><span class="caption-text">Chassis and four rotor links</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="preparing-the-file">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">Preparing the file</a><a class="headerlink" href="#preparing-the-file" title="Link to this heading">¶</a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">drone.body</span></code> in a text editor. Add the excerpts in sequence. Refer to <a class="reference internal" href="drone.html"><span class="doc">Complete Drone model file</span></a> to check the indentation.</p>
+</section>
+<section id="yaml-conventions">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">YAML conventions</a><a class="headerlink" href="#yaml-conventions" title="Link to this heading">¶</a></h2>
+<p>Separate a key from its value with a colon and a space. Align sibling keys using spaces. A dash starts a list entry. Brackets enclose inline lists of comma-separated values. Select YAML highlighting in the editor to check the structure.</p>
+</section>
+<section id="file-header">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">File header</a><a class="headerlink" href="#file-header" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChoreonoidBody</span>
+<span class="nt">formatVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="nt">angleUnit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">degree</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Drone</span>
+</pre></div>
+</div>
+<p>These entries identify the format, its version, the angle unit and the model. The example uses version 1.0 with degrees. Version 2.0 fixes angles in degrees and uses keys such as <code class="docutils literal notranslate"><span class="pre">format_version</span></code>.</p>
+</section>
+<section id="listing-links">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Listing links</a><a class="headerlink" href="#listing-links" title="Link to this heading">¶</a></h2>
+<p>Place all entries at the same level under <code class="docutils literal notranslate"><span class="pre">links</span></code>. List the root first and identify the parent in each child entry.</p>
+</section>
+<section id="link-entries">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Link entries</a><a class="headerlink" href="#link-entries" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 71 </span><span class="caption-text">Link fields</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>Unique link name</p></td>
+</tr>
+<tr class="row-odd"><td><p>parent</p></td>
+<td><p>Parent link name</p></td>
+</tr>
+<tr class="row-even"><td><p>translation</p></td>
+<td><p>Origin relative to the parent (m)</p></td>
+</tr>
+<tr class="row-odd"><td><p>rotation</p></td>
+<td><p>Axis and angle</p></td>
+</tr>
+<tr class="row-even"><td><p>jointType</p></td>
+<td><p>Joint type</p></td>
+</tr>
+<tr class="row-odd"><td><p>jointAxis</p></td>
+<td><p>Axis of rotation or travel</p></td>
+</tr>
+<tr class="row-even"><td><p>jointRange</p></td>
+<td><p>Limits of travel</p></td>
+</tr>
+<tr class="row-odd"><td><p>jointId</p></td>
+<td><p>Numeric joint ID</p></td>
+</tr>
+<tr class="row-even"><td><p>centerOfMass</p></td>
+<td><p>Local centre of mass (m)</p></td>
+</tr>
+<tr class="row-odd"><td><p>mass</p></td>
+<td><p>Mass (kg)</p></td>
+</tr>
+<tr class="row-even"><td><p>inertia</p></td>
+<td><p>Inertia matrix about the centre of mass (kg·m²)</p></td>
+</tr>
+<tr class="row-odd"><td><p>elements</p></td>
+<td><p>Shapes, devices and other components</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defining-the-chassis">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Defining the chassis</a><a class="headerlink" href="#defining-the-chassis" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">links</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.03</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">free</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.093</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.43e-05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.76e-05</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4.22e-05</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</section>
+<section id="root-placement">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Root placement</a><a class="headerlink" href="#root-placement" title="Link to this heading">¶</a></h2>
+<p>CHASSIS has no parent. Its origin starts 3 cm above the world origin. A <code class="docutils literal notranslate"><span class="pre">free</span></code> joint permits both translation and rotation.</p>
+</section>
+<section id="mass-and-inertia">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Mass and inertia</a><a class="headerlink" href="#mass-and-inertia" title="Link to this heading">¶</a></h2>
+<p>Place the centre of mass at the origin and set the mass to 0.093 kg. Enter the nine inertia coefficients row by row. Only the diagonal terms are nonzero here.</p>
+</section>
+<section id="chassis-geometry">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">Chassis geometry</a><a class="headerlink" href="#chassis-geometry" title="Link to this heading">¶</a></h2>
+<p>Each <code class="docutils literal notranslate"><span class="pre">Shape</span></code> combines geometry and appearance. Rotate two thin boxes by opposite angles of 42 degrees to form a cross and place a translucent box above them.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.065</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.035</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.025</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">42</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;BodyAppearance</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-42</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.01</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nv">*BodyAppearance</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.02</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Box</span><span class="p p-Indicator">,</span><span class="nt"> size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.17</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.175</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.02</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.5</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 72 </span><span class="caption-text">Material properties</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ambient</p></td>
+<td><p>Ambient reflection</p></td>
+</tr>
+<tr class="row-odd"><td><p>diffuse</p></td>
+<td><p>Diffuse colour</p></td>
+</tr>
+<tr class="row-even"><td><p>emissive</p></td>
+<td><p>Emitted colour</p></td>
+</tr>
+<tr class="row-odd"><td><p>specular</p></td>
+<td><p>Specular colour</p></td>
+</tr>
+<tr class="row-even"><td><p>specular_exponent</p></td>
+<td><p>Concentration of highlights</p></td>
+</tr>
+<tr class="row-odd"><td><p>shininess</p></td>
+<td><p>Surface shininess</p></td>
+</tr>
+<tr class="row-even"><td><p>transparency</p></td>
+<td><p>Opacity decreases from opaque at 0 to transparent at 1.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inspecting-the-partially-built-model">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">Inspecting the partially built model</a><a class="headerlink" href="#inspecting-the-partially-built-model" title="Link to this heading">¶</a></h2>
+<p>Save the file, load it as a body from the File menu and check Drone in the item tree. Compare the chassis with the figure. If loading fails, look for the offending line in the Message view.</p>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../_images/step0-3.png"><img alt="Chassis in the scene" src="../../_images/step0-3.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 56 </span><span class="caption-text">Chassis in the scene</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="naming-a-reusable-value">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">Naming a reusable value</a><a class="headerlink" href="#naming-a-reusable-value" title="Link to this heading">¶</a></h2>
+<p>The anchor <code class="docutils literal notranslate"><span class="pre">&amp;BodyAppearance</span></code> gives the material a name for reuse.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;BodyAppearance</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-elements">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">Adding elements</a><a class="headerlink" href="#adding-elements" title="Link to this heading">¶</a></h2>
+<p>Align the dash of each new shape with the preceding entries under <code class="docutils literal notranslate"><span class="pre">elements</span></code>. Devices belong in this list too.</p>
+</section>
+<section id="using-aliases">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">Using aliases</a><a class="headerlink" href="#using-aliases" title="Link to this heading">¶</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">*BodyAppearance</span></code> on the second arm. Editing the anchored colour now affects both arms.</p>
+</section>
+<section id="adding-devices">
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">Adding devices</a><a class="headerlink" href="#adding-devices" title="Link to this heading">¶</a></h2>
+<p>Give each device a type and a name so the controller can find it. Attach the next three devices to CHASSIS.</p>
+</section>
+<section id="camera-settings">
+<h2><a class="toc-backref" href="#id29" role="doc-backlink">Camera settings</a><a class="headerlink" href="#camera-settings" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 73 </span><span class="caption-text">Camera fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>Camera</p></td>
+</tr>
+<tr class="row-odd"><td><p>format</p></td>
+<td><p>COLOR for RGB, DEPTH for depth, COLOR_DEPTH for both, POINT_CLOUD for points or COLOR_POINT_CLOUD for coloured points</p></td>
+</tr>
+<tr class="row-even"><td><p>lens_type</p></td>
+<td><p>For colour images choose NORMAL, FISHEYE or DUAL_FISHEYE.</p></td>
+</tr>
+<tr class="row-odd"><td><p>on</p></td>
+<td><p>Power state (true or false)</p></td>
+</tr>
+<tr class="row-even"><td><p>width</p></td>
+<td><p>Width in pixels</p></td>
+</tr>
+<tr class="row-odd"><td><p>height</p></td>
+<td><p>Height in pixels, derived from width for fisheye lenses</p></td>
+</tr>
+<tr class="row-even"><td><p>field_of_view</p></td>
+<td><p>Viewing angle, omitted for DUAL_FISHEYE</p></td>
+</tr>
+<tr class="row-odd"><td><p>near_clip_distance</p></td>
+<td><p>Near clipping distance (m)</p></td>
+</tr>
+<tr class="row-even"><td><p>far_clip_distance</p></td>
+<td><p>Far clipping distance (m)</p></td>
+</tr>
+<tr class="row-odd"><td><p>frame_rate</p></td>
+<td><p>Frames per second</p></td>
+</tr>
+<tr class="row-even"><td><p>optical_frame</p></td>
+<td><p>Optical frame convention, gl, cv or robotics</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Camera</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Camera</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.0325</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">COLOR</span>
+<span class="w">        </span><span class="nt">fieldOfView</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">62</span>
+<span class="w">        </span><span class="nt">nearClipDistance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.06</span>
+<span class="w">        </span><span class="nt">width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">640</span>
+<span class="w">        </span><span class="nt">height</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">480</span>
+<span class="w">        </span><span class="nt">frameRate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+<span class="w">        </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span>
+<span class="w">            </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">            </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.005</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.005</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">            </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="positioning-the-camera">
+<h2><a class="toc-backref" href="#id30" role="doc-backlink">Positioning the camera</a><a class="headerlink" href="#positioning-the-camera" title="Link to this heading">¶</a></h2>
+<p>The default gl frame looks along −Z with +Y up. In robotics, +X points ahead and +Z points up. Move the camera 32.5 mm forward and combine the two rotations to face the nose.</p>
+</section>
+<section id="lens-geometry">
+<h2><a class="toc-backref" href="#id31" role="doc-backlink">Lens geometry</a><a class="headerlink" href="#lens-geometry" title="Link to this heading">¶</a></h2>
+<p>The cylinder under the camera’s own <code class="docutils literal notranslate"><span class="pre">elements</span></code> should appear as a small lens at the nose.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../_images/step0-4.png"><img alt="Camera on the nose" src="../../_images/step0-4.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 57 </span><span class="caption-text">Camera on the nose</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="inertial-measurements">
+<h2><a class="toc-backref" href="#id32" role="doc-backlink">Inertial measurements</a><a class="headerlink" href="#inertial-measurements" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">Table 74 </span><span class="caption-text">IMU fields</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>IMU</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_acceleration</p></td>
+<td><p>Acceleration limit per axis (m/s²)</p></td>
+</tr>
+<tr class="row-even"><td><p>max_angular_velocity</p></td>
+<td><p>Angular speed limit (rad/s)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IMU</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Imu</span>
+<span class="w">        </span><span class="nt">maxAcceleration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1000.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1000.0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">maxAngularVelocity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
+</pre></div>
+</div>
+</section>
+<section id="battery-settings">
+<h2><a class="toc-backref" href="#id33" role="doc-backlink">Battery settings</a><a class="headerlink" href="#battery-settings" title="Link to this heading">¶</a></h2>
+<p>Add a <a class="reference internal" href="../../devices/index.html#device-batterydevice"><span class="std std-ref">BatteryDevice</span></a> to the chassis. Set the full capacity (<code class="docutils literal notranslate"><span class="pre">maxCapacity</span></code>) to 1100 mAh and current draw (<code class="docutils literal notranslate"><span class="pre">current</span></code>) to 5077 mA. The field <code class="docutils literal notranslate"><span class="pre">max_capacity</span></code> in the reference corresponds to <code class="docutils literal notranslate"><span class="pre">maxCapacity</span></code> in this example.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BatteryDevice</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FlightBattery</span>
+<span class="w">        </span><span class="nt">maxCapacity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1100</span>
+<span class="w">        </span><span class="nt">current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5077</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-a-rotor-link">
+<h2><a class="toc-backref" href="#id34" role="doc-backlink">Adding a rotor link</a><a class="headerlink" href="#adding-a-rotor-link" title="Link to this heading">¶</a></h2>
+<p>Return to the <code class="docutils literal notranslate"><span class="pre">links</span></code> list. Attach ROTOR_FR to CHASSIS.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_FR</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_shape1</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.02</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0375</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="relative-placement">
+<h2><a class="toc-backref" href="#id35" role="doc-backlink">Relative placement</a><a class="headerlink" href="#relative-placement" title="Link to this heading">¶</a></h2>
+<p>The offset is 40 mm forward, 45 mm right and 15 mm up. Wireframe mode reveals the rotor inside the box.</p>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../../_images/step0-5.png"><img alt="Rotor in wireframe view" src="../../_images/step0-5.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 58 </span><span class="caption-text">Rotor in wireframe view</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="specifying-a-joint">
+<h2><a class="toc-backref" href="#id36" role="doc-backlink">Specifying a joint</a><a class="headerlink" href="#specifying-a-joint" title="Link to this heading">¶</a></h2>
+<p>To test a hinge, temporarily replace <code class="docutils literal notranslate"><span class="pre">jointType:</span> <span class="pre">fixed</span></code> on the front-right link with these entries. A sliding joint uses <code class="docutils literal notranslate"><span class="pre">prismatic</span></code> and an axis of travel.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">revolute</span>
+<span class="nt">jointAxis</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-Z</span>
+<span class="nt">jointRange</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unlimited</span>
+<span class="nt">jointId</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+</pre></div>
+</div>
+</section>
+<section id="testing-the-joint">
+<h2><a class="toc-backref" href="#id37" role="doc-backlink">Testing the joint</a><a class="headerlink" href="#testing-the-joint" title="Link to this heading">¶</a></h2>
+<p>Reload the model. Move slider 0 in the Joint Displacement view. An unlimited joint has a slider spanning −360 to +360 degrees.</p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../../_images/step0-6.png"><img alt="Joint displacement slider" src="../../_images/step0-6.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 59 </span><span class="caption-text">Joint displacement slider</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>You can also drag the part in scene edit mode. Restore the fixed joint used by the supplied model after this test.</p>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../../_images/step0-7.png"><img alt="Rotated joint" src="../../_images/step0-7.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 60 </span><span class="caption-text">Rotated joint</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="rigidbody-elements">
+<h2><a class="toc-backref" href="#id38" role="doc-backlink">RigidBody elements</a><a class="headerlink" href="#rigidbody-elements" title="Link to this heading">¶</a></h2>
+<p>For a composite link, give each RigidBody its own centre of mass, mass and inertia. Their placements determine the combined properties.</p>
+</section>
+<section id="transform-elements">
+<h2><a class="toc-backref" href="#id39" role="doc-backlink">Transform elements</a><a class="headerlink" href="#transform-elements" title="Link to this heading">¶</a></h2>
+<p>Group elements under a Transform to move them together. The following rotation about Z and translation move the group 20 cm forward after a quarter turn.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</section>
+<section id="local-transformations">
+<h2><a class="toc-backref" href="#id40" role="doc-backlink">Local transformations</a><a class="headerlink" href="#local-transformations" title="Link to this heading">¶</a></h2>
+<p>To move just one RigidBody, put <code class="docutils literal notranslate"><span class="pre">translation</span></code> and <code class="docutils literal notranslate"><span class="pre">rotation</span></code> directly on that node.</p>
+</section>
+<section id="front-right-rotor">
+<h2><a class="toc-backref" href="#id41" role="doc-backlink">Front-right rotor</a><a class="headerlink" href="#front-right-rotor" title="Link to this heading">¶</a></h2>
+<p>Thrust acts along local +Z. Add a Rotor beside the cylinder in the elements list.</p>
+<p>Name the front-right rotor <code class="docutils literal notranslate"><span class="pre">Rotor_FR</span></code> and set <code class="docutils literal notranslate"><span class="pre">symbol:</span> <span class="pre">false</span></code> to hide its thrust direction marker. See the <a class="reference internal" href="../../devices/index.html#device-rotor"><span class="std std-ref">Rotor node</span></a> for thrust limits and offsets.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_device</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_FR</span><span class="p p-Indicator">,</span><span class="nt"> symbol</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="front-left-rotor">
+<h2><a class="toc-backref" href="#id42" role="doc-backlink">Front-left rotor</a><a class="headerlink" href="#front-left-rotor" title="Link to this heading">¶</a></h2>
+<p>Reverse the Y offset, reuse the front shape and give the device a new name.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_FL</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_shape1</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_FL</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="rear-left-rotor">
+<h2><a class="toc-backref" href="#id43" role="doc-backlink">Rear-left rotor</a><a class="headerlink" href="#rear-left-rotor" title="Link to this heading">¶</a></h2>
+<p>Use a negative X offset and a different colour for the rear pair.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_RL</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">-0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nl">&amp;rotor_shape2</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shape</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">geometry</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Cylinder</span><span class="p p-Indicator">,</span><span class="nt"> height</span><span class="p">:</span><span class="w"> </span><span class="nv">0.02</span><span class="p p-Indicator">,</span><span class="nt"> radius</span><span class="p">:</span><span class="w"> </span><span class="nv">0.0375</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="nt">appearance</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> material</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> diffuseColor</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.3</span><span class="w"> </span><span class="p p-Indicator">],</span><span class="nt"> transparency</span><span class="p">:</span><span class="w"> </span><span class="nv">0.8</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_RL</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</section>
+<section id="rear-right-rotor">
+<h2><a class="toc-backref" href="#id44" role="doc-backlink">Rear-right rotor</a><a class="headerlink" href="#rear-right-rotor" title="Link to this heading">¶</a></h2>
+<p>Reuse the rear shape and give both X and Y negative offsets. Save, reload and compare the result with the figure.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ROTOR_RR</span>
+<span class="w">    </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHASSIS</span>
+<span class="w">    </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">-0.04</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.045</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.015</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">jointType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">centerOfMass</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0005</span>
+<span class="w">    </span><span class="nt">inertia</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span>
+<span class="w">      </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.92e-07</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span>
+<span class="w">      </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.52e-07</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_shape2</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> &lt;&lt;</span><span class="p">:</span><span class="w"> </span><span class="nv">*rotor_device</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">Rotor_RR</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<figure class="align-center" id="id12">
+<a class="reference internal image-reference" href="../../_images/step0-8.png"><img alt="Finished model" src="../../_images/step0-8.png" style="width: 320px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 61 </span><span class="caption-text">Finished model</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../../ja/simulation/drone-tutorial/step0.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Drone tutorial</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Step 0 — Building the Drone model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step1.html">Step 1 — Preparing a simulation project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step2.html">Step 2 — Writing a controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step3.html">Step 3 — Flying with a gamepad</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step4.html">Step 4 — Simulating and capturing camera images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="drone.html">Complete Drone model file</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="step1.html" title="Step 1 — Preparing a simulation project"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="Drone tutorial"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Drone tutorial</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Step 0 — Building the Drone model</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

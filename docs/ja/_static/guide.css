@@ -1,0 +1,16 @@
+div.sphinxsidebar a.current { font-weight: bold; }
+div.sphinxsidebar a { overflow-wrap: anywhere; }
+div.sphinxsidebar ul { margin-right: 8px; }
+div.sphinxsidebarwrapper > ul:not(:last-of-type) { margin-bottom: 0; }
+div.sphinxsidebarwrapper > ul + ul { margin-top: 0; }
+div.body table.docutils { max-width: 100%; }
+div.body table.docutils td, div.body table.docutils th { overflow-wrap: anywhere; vertical-align: top; }
+div.body p { overflow-wrap: anywhere; }
+div.body img { max-width: 100%; height: auto; }
+div.body figure { text-align: center; }
+@media screen and (max-width: 700px) {
+    div.bodywrapper { margin-left: 0; }
+    div.sphinxsidebar { float: none; clear: both; margin: 0; width: auto; }
+    div.body { padding: 0 12px 12px; }
+    div.sphinxsidebarwrapper > ul { columns: 2; }
+}

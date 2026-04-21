@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DeviceTunerプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="AeroEffectsプラグイン" href="aero-effects-plugin.html" />
+    <link rel="prev" title="サンプルプラグイン" href="../samples/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffectsプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="../samples/index.html" title="サンプルプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">DeviceTunerプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="devicetuner">
+<span id="index-0"></span><h1>DeviceTunerプラグイン<a class="headerlink" href="#devicetuner" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id8">DeviceTunerプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">カメラとライトを調整する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">DeviceTunerプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id11">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">DeviceTunerプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>モデルを開いたまま、照明の届き方やカメラの写る範囲を試せます。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_DEVICE_TUNER_SAMPLE=ON</span></code> を指定しておきます。本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">カメラとライトを調整する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankの砲塔にはカメラのKinectとTheta、およびライトのLightが取り付けられています。ここではKinectの視野角を変更してみましょう。画像を得るために、あらかじめAISTSimulatorの子アイテムとしてGLビジョンシミュレータアイテムを追加しておきます。</p>
+<p>ボディを右クリックして「デバイスの調整」を開きます。</p>
+<ol class="arabic simple">
+<li><p>停止した状態で対象のボディを選び、機器の一覧からカメラを選びます。</p></li>
+<li><p>有効にして視野角を変えます。カメラの出力を表示し、同じ位置から写る範囲を比較します。</p></li>
+<li><p>照明がある場合は光源に切り替え、色、強度、減衰の順に１項目ずつ変えます。</p></li>
+<li><p>停止状態で「元に戻す」ボタンを使い、変更前と比較します。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="ボディの右クリックメニューの「デバイスの調整」" src="../_images/tunerchoices.png" />
+<figcaption>
+<p><span class="caption-number">図 38 </span><span class="caption-text">ボディの右クリックメニューの「デバイスの調整」</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">DeviceTunerプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 53 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>有効</p></td>
+<td><p>機器のオンとオフを切り替えます。距離センサもこの切り替えに対応します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>赤・緑・青</p></td>
+<td><p>点光源の各色を 0～1 で調整します。白は３色とも 1 です。</p></td>
+</tr>
+<tr class="row-even"><td><p>強度</p></td>
+<td><p>光源の明るさを指定します。設定範囲は0～1000000です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>一定減衰</p></td>
+<td><p>光源からの距離によらない減衰係数です。設定範囲は0～1000000です。</p></td>
+</tr>
+<tr class="row-even"><td><p>一次減衰</p></td>
+<td><p>距離に比例する項の係数です。設定範囲は0～1000000 [1/m]です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>二次減衰</p></td>
+<td><p>距離の2乗に比例する項の係数です。設定範囲は0～1000000 [1/m^2]です。</p></td>
+</tr>
+<tr class="row-even"><td><p>方向 X、Y、Z</p></td>
+<td><p>スポットライトの向きです。各 −1～1。全部 0 は使えません。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ビーム幅</p></td>
+<td><p>光の強さが一定となる範囲を0～180度で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>カットオフ角</p></td>
+<td><p>光が届く範囲の外縁を0～180度で指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>指数</p></td>
+<td><p>ビームの外側で光が弱くなる度合いを0～1000000の範囲で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>視野角</p></td>
+<td><p>0.01～179.99 度。値を大きくすると同じ距離で広い範囲が入ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>近クリップ距離</p></td>
+<td><p>0.0001～100000 mの範囲で指定します。カメラからこの距離より手前にある物体は描画されません。</p></td>
+</tr>
+<tr class="row-even"><td><p>遠クリップ距離</p></td>
+<td><p>0.001～1000000 mの範囲で指定します。この距離より遠くにある物体は描画されません。近クリップ距離より大きな値としてください。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>対応機器がない場合は別のボディを選びます。実行中に編集できない場合は停止します。一時停止中の変更で再開時に反映すると表示された場合は再開して確認します。元のモデルファイルへの保存とは別です。</p>
+<p>関連項目　<a class="reference internal" href="vfx-plugin.html"><span class="doc">VFXプラグイン</span></a> ・ <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCameraプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/device-tuner-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">プラグイン</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DeviceTunerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffectsプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSampleプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlowプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlannerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistanceプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phits-plugin.html">PHITSプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Allyプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXRプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBarプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreviewプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Clientプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1プラグイン</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffectsプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="../samples/index.html" title="サンプルプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">DeviceTunerプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

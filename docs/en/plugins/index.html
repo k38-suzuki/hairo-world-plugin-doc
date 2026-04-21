@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Plugins &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="BodyGenerator Plugin" href="body-generator-plugin.html" />
+    <link rel="prev" title="Installation" href="../install/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGenerator Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="../install/index.html" title="Installation"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Plugins</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="plugins">
+<h1>Plugins<a class="headerlink" href="#plugins" title="Link to this heading">¶</a></h1>
+<p>HAIROWorld extends Choreonoid with tools for modelling work sites, operating robots remotely and examining their motion. This chapter groups plugins by task. See <a class="reference internal" href="../samples/index.html"><span class="doc">Sample plugins</span></a> for the plugins distributed as examples.</p>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#plugin-basics" id="id1">Plugin basics</a></p></li>
+<li><p><a class="reference internal" href="#models-and-work-environments" id="id2">Models and work environments</a></p></li>
+<li><p><a class="reference internal" href="#simulation-plugins" id="id3">Simulation plugins</a></p></li>
+<li><p><a class="reference internal" href="#robot-operation-and-control" id="id4">Robot operation and control</a></p></li>
+<li><p><a class="reference internal" href="#recording-replay-and-evaluation" id="id5">Recording, replay and evaluation</a></p></li>
+<li><p><a class="reference internal" href="#cameras-images-and-sound" id="id6">Cameras, images and sound</a></p></li>
+<li><p><a class="reference internal" href="#workspace-and-resource-monitoring" id="id7">Workspace and resource monitoring</a></p></li>
+<li><p><a class="reference internal" href="#file-management" id="id8">File management</a></p></li>
+<li><p><a class="reference internal" href="#device-settings" id="id9">Device settings</a></p></li>
+</ul>
+</nav>
+<section id="plugin-basics">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Plugin basics</a><a class="headerlink" href="#plugin-basics" title="Link to this heading">¶</a></h2>
+<section id="enabling-plugins">
+<h3>Enabling plugins<a class="headerlink" href="#enabling-plugins" title="Link to this heading">¶</a></h3>
+<p>When configuring Choreonoid with CMake, leave <code class="docutils literal notranslate"><span class="pre">BUILD_HAIRO_WORLD_PLUGIN</span></code> set to <strong>ON</strong>. This is the default.</p>
+<p>Some plugins have their own switches. For example, to play sounds with OpenAL, install the OpenAL development library and set <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_PLUGIN</span></code> to <strong>ON</strong> before building. See the plugin tables in <a class="reference internal" href="../install/index.html"><span class="doc">Installation</span></a> and the individual plugin pages for build options and prerequisites.</p>
+</section>
+<section id="where-choreonoid-looks-for-plugins">
+<h3>Where Choreonoid looks for plugins<a class="headerlink" href="#where-choreonoid-looks-for-plugins" title="Link to this heading">¶</a></h3>
+<p>Choreonoid loads plugins from its plugin directory at startup. For example, an Ubuntu build places the CFD plugin in <code class="docutils literal notranslate"><span class="pre">lib/choreonoid-x.y</span></code> under the build directory as <code class="docutils literal notranslate"><span class="pre">libCnoidCFDPlugin.so</span></code>. The numbers in place of <code class="docutils literal notranslate"><span class="pre">x.y</span></code> identify the Choreonoid version.</p>
+<p>Check the Message view at startup. If a plugin is missing, look for its file in the plugin directory of the copy of Choreonoid you launched. Check the messages for errors loading required libraries or other plugins.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Turning a build option <strong>OFF</strong> and installing again can leave an earlier plugin file in place. If the plugin still loads, check the installation directory.</p>
+</div>
+</section>
+</section>
+<section id="models-and-work-environments">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Models and work environments</a><a class="headerlink" href="#models-and-work-environments" title="Link to this heading">¶</a></h2>
+<p>Create models of stairs and pipes and place them in a robot’s work area. For a competition, set up checkpoints and scores or load the course and robots for a particular mission.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="body-generator-plugin.html">BodyGenerator Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-edit-plugin.html">WorldEdit Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simple-collider-plugin.html">SimpleCollider Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="task-edit-plugin.html">TaskEdit Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wrs-util-plugin.html">WRSUtil Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="simulation-plugins">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Simulation plugins</a><a class="headerlink" href="#simulation-plugins" title="Link to this heading">¶</a></h2>
+<p>Simulate forces exerted by air or water, or try controlling a robot remotely over a network with delays.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cfd-plugin.html">CFD Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="netem-plugin.html">Netem Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="robot-operation-and-control">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Robot operation and control</a><a class="headerlink" href="#robot-operation-and-control" title="Link to this heading">¶</a></h2>
+<p>Assign actions to gamepad buttons or use a trained model to control a robot.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="joystick-adapter-plugin.html">JoystickAdapter Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="joystick-action-plugin.html">JoystickAction Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pytorch-plugin.html">PyTorch Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="recording-replay-and-evaluation">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Recording, replay and evaluation</a><a class="headerlink" href="#recording-replay-and-evaluation" title="Link to this heading">¶</a></h2>
+<p>Record a run, replay it alongside another run or count contacts with obstacles.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="motion-capture-plugin.html">MotionCapture Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="motion-replay-plugin.html">MotionReplay Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="body-contact-plugin.html">BodyContact Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="cameras-images-and-sound">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Cameras, images and sound</a><a class="headerlink" href="#cameras-images-and-sound" title="Link to this heading">¶</a></h2>
+<p>Add noise or distortion to camera images, follow a robot with an external camera or play contact sounds.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="vfx-plugin.html">VFX Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tpv-camera-plugin.html">TPVCamera Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="openal-plugin.html">OpenAL Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="workspace-and-resource-monitoring">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Workspace and resource monitoring</a><a class="headerlink" href="#workspace-and-resource-monitoring" title="Link to this heading">¶</a></h2>
+<p>Save view layouts and monitor processor load and memory usage during a simulation.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="system-ui-plugin.html">SystemUI Plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource-monitor-plugin.html">ResourceMonitor Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="file-management">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">File management</a><a class="headerlink" href="#file-management" title="Link to this heading">¶</a></h2>
+<p>Use the file browser to find and open projects.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="file-browser-plugin.html">FileBrowser Plugin</a></li>
+</ul>
+</div>
+</section>
+<section id="device-settings">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Device settings</a><a class="headerlink" href="#device-settings" title="Link to this heading">¶</a></h2>
+<p>Specify the position and orientation of devices such as rotors and thrusters in the body file. You can also set thrust limits, battery capacity and other device parameters.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../devices/index.html">Device node reference</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/index.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="body-generator-plugin.html" title="BodyGenerator Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="../install/index.html" title="Installation"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Plugins</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

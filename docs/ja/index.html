@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>HAIROWorldプラグインマニュアル &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="_static/guide.css?v=92efeca0" />
+    <script src="_static/documentation_options.js?v=c033477b"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="HAIROWorldプラグインについて" href="about/index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="about/index.html" title="HAIROWorldプラグインについて"
+             accesskey="N">次へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="#">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">HAIROWorldプラグインマニュアル</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="hairoworld">
+<h1>HAIROWorldプラグインマニュアル<a class="headerlink" href="#hairoworld" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2>はじめに<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>HAIROWorldプラグインは、日本原子力研究開発機構（JAEA）が開発したChoreonoidの拡張機能です。廃炉作業に用いるロボットの研究開発のために、作業現場の様子や遠隔操作の条件をシミュレーション上で再現できます。</p>
+<p>本マニュアルでは、Choreonoidに付属の <strong>Tank.cnoid</strong> を主な例として、ロボットの配置、シミュレーション環境の設定、動作の記録などの手順を説明します。</p>
+<p>HAIROWorldPluginの主な機能を動画で紹介します（33秒・音声なし）。</p>
+<video controls playsinline preload="none" width="1280" style="max-width: 100%; height: auto;"
+       aria-label="HAIROWorldPluginの紹介動画" poster="../media/hairoworld-intro.jpg">
+  <source src="../media/hairoworld-intro.webm" type="video/webm">
+  <a href="../media/hairoworld-intro.webm">HAIROWorldPluginの紹介動画 (WebM)</a>
+</video><section id="id2">
+<h3>動作環境<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>HAIROWorldプラグインはChoreonoidの開発版に合わせて開発されています。2026年3月時点の対応バージョンはChoreonoid 2.4で、対象OSは <strong>Ubuntu 22.04 LTS</strong> および <strong>Ubuntu 24.04 LTS</strong> です。</p>
+<p>その他のOS、ディストリビューション、バージョン、アーキテクチャはサポートの対象外です。Ubuntuをベースとする他のディストリビューションでは、ビルドに成功しても動作は保証されません。VMwareやVirtualBoxなどの仮想マシン上での動作も保証されません。</p>
+</section>
+</section>
+<section id="id3">
+<h2>免責事項<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>HAIROWorldプラグインの利用に伴って生じたトラブル、損失および損害について、日本原子力研究開発機構（JAEA）は一切の責任を負いません。利用者ご自身の責任でご利用ください。</p>
+</section>
+<section id="id4">
+<h2>使い始める前に<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>プラグイン集のファイルは、特に断りのない限り <code class="docutils literal notranslate"><span class="pre">ext/hairo-world-plugin</span></code> からの相対パスで示します。導入方法は <a class="reference internal" href="install/index.html"><span class="doc">インストール</span></a> 、用途別の一覧は <a class="reference internal" href="plugins/index.html"><span class="doc">プラグイン</span></a> を参照してください。</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install/index.html">インストール</a></li>
+</ul>
+</div>
+</section>
+<section id="id5">
+<h2>プラグインとチュートリアル<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+</div>
+</section>
+<section id="world-robot-summit">
+<h2>World Robot Summit<a class="headerlink" href="#world-robot-summit" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+</div>
+</section>
+<section id="id6">
+<h2>資料<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update/index.html">更新履歴</a></li>
+</ul>
+</div>
+<p><a class="reference internal" href="genindex.html"><span class="std std-ref">索引</span></a> ・ <a class="reference internal" href="search.html"><span class="std std-ref">検索ページ</span></a> ・ <a class="reference external" href="https://choreonoid.org/ja/manuals/latest/index.html">Choreonoid 開発版マニュアル</a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../en/index.html" hreflang="en">English</a></h3>
+<h3><a href="#">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install/index.html">インストール</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins/index.html">プラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="about/index.html" title="HAIROWorldプラグインについて"
+             >次へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="#">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">HAIROWorldプラグインマニュアル</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

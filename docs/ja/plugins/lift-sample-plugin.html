@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LiftSampleプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="UnsteadyFlowプラグイン" href="unsteady-flow-plugin.html" />
+    <link rel="prev" title="AeroEffectsプラグイン" href="aero-effects-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="unsteady-flow-plugin.html" title="UnsteadyFlowプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffectsプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">LiftSampleプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="liftsample">
+<span id="index-0"></span><h1>LiftSampleプラグイン<a class="headerlink" href="#liftsample" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id8">LiftSampleプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">水中翼の働きを調べる</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">LiftSampleプラグインの設定</a></p>
+<ul>
+<li><p><a class="reference internal" href="#wingdevice" id="id11">WingDeviceノード</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id5" id="id12">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">LiftSampleプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>前進する機体で翼の角度を変え、上下方向の動きを調べます。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_LIFT_SAMPLES=ON</span></code> を指定しておきます。本プラグインはBody、CFDプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">水中翼の働きを調べる</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>この例では水中翼を備えたモデルを使用します。プラグイン集に含まれる以下のプロジェクトを読み込んでください。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Lift/LiftSample.cnoid
+</pre></div>
+</div>
+<p>LiftSample.cnoid を開きます。</p>
+<ol class="arabic simple">
+<li><p>SimpleROV の子に WingController があること、シミュレータの下に CFD と Lift の両方があることを確認します。</p></li>
+<li><p>流体領域に機体が入っている状態で実行し、左右の翼がジョイスティックの軸 1 で動くことを確かめます。</p></li>
+<li><p>前に進む状態で翼を動かし、停止中との違いを見ます。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="水中翼の働きを調べる際の手順" src="../_images/LiftSample-flow.svg" /><figcaption>
+<p><span class="caption-number">図 41 </span><span class="caption-text">水中翼の働きを調べる際の手順</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">LiftSampleプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>LiftSimulatorItem は、流体の密度と翼を取り付けたリンクの動きを読み取ります。</p>
+<section id="wingdevice">
+<span id="device-wingdevice"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id11" role="doc-backlink">WingDeviceノード</a><a class="headerlink" href="#wingdevice" title="Link to this heading">¶</a></h3>
+<p>水中翼を取り付けるリンクに記述します。</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 55 </span><span class="caption-text">WingDeviceノードのフィールド</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WingDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>動作を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>シーンビューに記号を表示します。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wingspan</span></code></p></td>
+<td><p>翼の両端の間の長さです。初期値は 1 m です。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chord_length</span></code></p></td>
+<td><p>翼の前縁から後縁までの長さです。初期値は 1 m です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cl</span></code></p></td>
+<td><p>揚力係数です。初期値は 0 です。</p></td>
+</tr>
+</tbody>
+</table>
+<p>付属のLiftSimulatorItemは、リンクの表示形状を囲む箱のX方向とY方向の長さを掛けて翼面積を求めます。計算に用いる揚力係数は、度で表した迎え角の 0.1 倍です。</p>
+</section>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>静止中や前進成分がない場合に翼を動かすだけでは揚力を確認できません。CFD 領域、翼の向き、リンク名を順に確認します。</p>
+<p>関連項目　<a class="reference internal" href="cfd-plugin.html"><span class="doc">CFDプラグイン</span></a> ・ <a class="reference internal" href="joystick-adapter-plugin.html"><span class="doc">JoystickAdapterプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/lift-sample-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">プラグイン</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTunerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffectsプラグイン</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LiftSampleプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlowプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlannerプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistanceプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phits-plugin.html">PHITSプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Allyプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXRプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBarプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreviewプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Clientプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1プラグイン</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="unsteady-flow-plugin.html" title="UnsteadyFlowプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="aero-effects-plugin.html" title="AeroEffectsプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >サンプルプラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">LiftSampleプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

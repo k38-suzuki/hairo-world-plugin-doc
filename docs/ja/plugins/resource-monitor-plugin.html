@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ResourceMonitorプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="FileBrowserプラグイン" href="file-browser-plugin.html" />
+    <link rel="prev" title="SystemUIプラグイン" href="system-ui-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="file-browser-plugin.html" title="FileBrowserプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="system-ui-plugin.html" title="SystemUIプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ResourceMonitorプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="resourcemonitor">
+<span id="index-0"></span><h1>ResourceMonitorプラグイン<a class="headerlink" href="#resourcemonitor" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id9">ResourceMonitorプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id10">計算負荷とメモリを監視する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id11">ResourceMonitorプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#csv" id="id12">CSV で比較する</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id13">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">ResourceMonitorプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>カメラを増やしたときの負荷を調べます。メモリが上限に達したところで一時停止することもできます。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">計算負荷とメモリを監視する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。シミュレーションを開始する前と、Tankを走行させている間とで、CPU使用率やメモリ使用量がどのように変化するかを調べてみましょう。</p>
+<p>「ツール」-「リソースモニタ」を選択します。</p>
+<ol class="arabic simple">
+<li><p>開始前の使用量を控え、「CSV記録を開始」で保存先を選びます。</p></li>
+<li><p>シミュレーションを実行し、使用量と増加速度を見ます。</p></li>
+<li><p>上限を使う場合は現在の使用量より大きい値を GiB で指定し、一時停止にチェックを入れます。</p></li>
+<li><p>「CSV記録を停止」を押します。カメラ台数だけを変え、同じ時間の記録を比較します。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="実行前の表示。GPUの値を取得できないときは横線になります。" src="../_images/monitor.png" />
+<figcaption>
+<p><span class="caption-number">図 36 </span><span class="caption-text">実行前の表示。GPUの値を取得できないときは横線になります。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">ResourceMonitorプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 43 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU使用率 [%]</p></td>
+<td><p>計算処理の負荷を見ます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>メモリ使用量 [MiB]</p></td>
+<td><p>プロセスが使用しているメモリです。</p></td>
+</tr>
+<tr class="row-even"><td><p>メモリ増加速度 [MiB/s]</p></td>
+<td><p>１秒当たりの変化です。連続して増えるか確認します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU使用率 [%]</p></td>
+<td><p>GPUが処理を行っている時間の割合です。</p></td>
+</tr>
+<tr class="row-even"><td><p>GPUメモリ使用量 [MiB]</p></td>
+<td><p>使用中のビデオメモリの量です。他のアプリケーションによる使用量も含まれます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>メモリ上限 [GiB]</p></td>
+<td><p>0～4096。0 は制限なし。1 GiB は 1024 MiB です。</p></td>
+</tr>
+<tr class="row-even"><td><p>上限到達時にシミュレーションを一時停止</p></td>
+<td><p>使用量が上限以上になったとき、実行中の計算を一時停止します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSV記録</p></td>
+<td><p>開始時に出力先を指定し、終了時に停止します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="csv">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">CSV で比較する</a><a class="headerlink" href="#csv" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 44 </span><span class="caption-text">保存する９列</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>unix_ms</p></td>
+<td><p>記録時の時刻をUNIX時間で表した値です。単位はミリ秒です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>simulation_s</p></td>
+<td><p>シミュレーション開始からの経過時間です。単位は秒です。</p></td>
+</tr>
+<tr class="row-even"><td><p>real_time_factor</p></td>
+<td><p>実時間に対する進み方です。1 が実時間と同じ速さです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>rss_mib</p></td>
+<td><p>Choreonoidが使用している物理メモリの量です。単位はMiBです。</p></td>
+</tr>
+<tr class="row-even"><td><p>growth_mib_s</p></td>
+<td><p>1秒当たりのメモリ使用量の増加分です。単位はMiB/sです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>cpu_percent</p></td>
+<td><p>CPU使用率をパーセントで表した値です。</p></td>
+</tr>
+<tr class="row-even"><td><p>fps</p></td>
+<td><p>1秒間に描画したフレーム数です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpu_percent</p></td>
+<td><p>GPU使用率をパーセントで表した値です。取得できない場合はN/Aとなります。</p></td>
+</tr>
+<tr class="row-even"><td><p>vram_mib</p></td>
+<td><p>ビデオメモリの使用量をMiBで表した値です。取得できない場合はN/Aとなります。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>約１秒ごとに更新します。監視中はダイアログを表示したままにします。上限で停止した後は値を引き上げるか 0 にしてから再開します。</p>
+</div>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>横線は 0 を意味しません。記録できなければ保存先への書き込み権限と空き容量を確認します。上限は GPU メモリには適用されません。</p>
+<p>関連項目　<a class="reference internal" href="motion-capture-plugin.html"><span class="doc">MotionCaptureプラグイン</span></a> ・ <a class="reference internal" href="vfx-plugin.html"><span class="doc">VFXプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/resource-monitor-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="file-browser-plugin.html" title="FileBrowserプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="system-ui-plugin.html" title="SystemUIプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">ResourceMonitorプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

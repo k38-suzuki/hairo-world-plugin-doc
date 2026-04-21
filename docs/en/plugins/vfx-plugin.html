@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>VFX Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="TPVCamera Plugin" href="tpv-camera-plugin.html" />
+    <link rel="prev" title="BodyContact Plugin" href="body-contact-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="tpv-camera-plugin.html" title="TPVCamera Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="body-contact-plugin.html" title="BodyContact Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VFX Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="vfx-plugin">
+<span id="index-0"></span><h1>VFX Plugin<a class="headerlink" href="#vfx-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id8">Overview</a></p></li>
+<li><p><a class="reference internal" href="#adding-noise-and-distortion-to-camera-images" id="id9">Adding noise and distortion to camera images</a></p></li>
+<li><p><a class="reference internal" href="#scheduling-effects" id="id10">Scheduling effects</a></p></li>
+<li><p><a class="reference internal" href="#comparing-the-two-regions" id="id11">Comparing the two regions</a></p></li>
+<li><p><a class="reference internal" href="#camera-positions" id="id12">Camera positions</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id13">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#vision-simulator-settings" id="id14">Vision simulator settings</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Apply effects at selected locations or times along the same route. Observe the camera output in the Image View. The Scene View continues to show the original scene.</p>
+<p>Required plugins include Body, GLVisionSimulator, SimpleCollider.</p>
+</section>
+<section id="adding-noise-and-distortion-to-camera-images">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Adding noise and distortion to camera images</a><a class="headerlink" href="#adding-noise-and-distortion-to-camera-images" title="Link to this heading">¶</a></h2>
+<p>This example uses <strong>Tank.cnoid</strong>. Use Tank’s Kinect camera. Add a VFX Vision Simulator under AISTSimulator and a MultiCollider of type VFX under World.</p>
+<ol class="arabic simple">
+<li><p>Set the target body to Tank and the target sensor to Kinect. Disable any GL Vision Simulator processing the same camera.</p></li>
+<li><p>Name the region VFXCollider1. Enter position <code class="docutils literal notranslate"><span class="pre">-1</span> <span class="pre">-0.5</span> <span class="pre">0.5</span></code> and size <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">1</span> <span class="pre">1</span></code>.</p></li>
+<li><p>Right-click the region, choose VFX, change only the standard deviation to 0.1 and click OK.</p></li>
+<li><p>Run AISTSimulator and select Tank’s Kinect on the image toolbar. Drive forward and compare frames before and after entering the box. To test timed effects, restore the region settings, specify an event file and restart.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="Adjusting one image parameter at a time" src="../_images/VFX.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">Adjusting one image parameter at a time</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 35 </span><span class="caption-text">Image effects</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hue</p></td>
+<td><p>First hsv component, 0–1. Changes the hue.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Saturation</p></td>
+<td><p>Second hsv component, 0–1. Controls color intensity.</p></td>
+</tr>
+<tr class="row-even"><td><p>Value</p></td>
+<td><p>Third hsv component, 0–1. Controls brightness.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Red, green and blue (rgb)</p></td>
+<td><p>Color channel adjustments, each 0–1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Distortion (coef_b)</p></td>
+<td><p>−1 to 0. Try a grid pattern at zero and then a small negative value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Magnification (coef_d)</p></td>
+<td><p>1–32. The reference value in the dialog is 1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Standard deviation (std_dev)</p></td>
+<td><p>Strength of variations across the image, 0–1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Salt amount</p></td>
+<td><p>Amount of white speckling (salt_amount), 0–1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Salt chance</p></td>
+<td><p>Probability of adding white noise (salt_chance), 0–1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pepper amount</p></td>
+<td><p>Amount of black speckling (pepper_amount), 0–1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pepper chance</p></td>
+<td><p>Probability of adding black noise (pepper_chance), 0–1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mosaic chance</p></td>
+<td><p>Probability of mosaic processing (mosaic_chance), 0–1.</p></td>
+</tr>
+<tr class="row-even"><td><p>Mosaic size</p></td>
+<td><p>Block size (kernel), 8–64. Larger blocks produce a coarser image.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Event file</p></td>
+<td><p>Specify the YAML path on the VFX Vision Simulator. The file loads at startup.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="scheduling-effects">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Scheduling effects</a><a class="headerlink" href="#scheduling-effects" title="Link to this heading">¶</a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">events</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Noise</span>
+<span class="w">    </span><span class="nt">std_dev</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+<span class="w">    </span><span class="nt">coef_d</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">begin_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">end_time</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
+<span class="w">    </span><span class="nt">duration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">cycle</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">target_collider</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">VFXCollider1</span><span class="w"> </span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 36 </span><span class="caption-text">Event timing and targets</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>events</p></td>
+<td><p>List of events.</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>Event name. Loading an event creates a VFXEventItem.</p></td>
+</tr>
+<tr class="row-even"><td><p>target_collider</p></td>
+<td><p>Array of region names. Use the names of the colliders here.</p></td>
+</tr>
+<tr class="row-odd"><td><p>begin_time</p></td>
+<td><p>First instant of the effect in seconds, inclusive.</p></td>
+</tr>
+<tr class="row-even"><td><p>end_time</p></td>
+<td><p>End in seconds, exclusive.</p></td>
+</tr>
+<tr class="row-odd"><td><p>duration</p></td>
+<td><p>Duration from the start in seconds. The effective end is the later of end_time and begin_time plus duration.</p></td>
+</tr>
+<tr class="row-even"><td><p>cycle</p></td>
+<td><p>Two positive values repeat the event after the first interval. With [ 2, 3 ], it waits three seconds and runs for two.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparing-the-two-regions">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Comparing the two regions</a><a class="headerlink" href="#comparing-the-two-regions" title="Link to this heading">¶</a></h2>
+<p>Add VFXCollider2 with the dimensions below. The supplied vfx_events.yaml sets a standard deviation of 0.3 in VFXCollider1 for the first five seconds. In the next five seconds it sets a mosaic chance of 0.3 in VFXCollider2. Move the camera link into each region during its own interval.</p>
+<figure class="align-center" id="id4">
+<img alt="Regions and time windows in vfx_events.yaml" src="../_images/eventtime.svg" /><figcaption>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">Regions and time windows in vfx_events.yaml</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="camera-positions">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Camera positions</a><a class="headerlink" href="#camera-positions" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 37 </span><span class="caption-text">Example regions</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 32.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Center [m]</p></th>
+<th class="head"><p>Size [m]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VFXCollider1</p></td>
+<td><p>−1, −0.5, 0.5</p></td>
+<td><p>1 × 1 × 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>VFXCollider2</p></td>
+<td><p>0, −0.5, 0.5</p></td>
+<td><p>1 × 1 × 1</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>Check capitalization, sensor selection and start time. Region membership uses the origin of the link carrying the camera rather than the lens position. Overlapping effects are combined.</p>
+</section>
+<section id="vision-simulator-settings">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Vision simulator settings</a><a class="headerlink" href="#vision-simulator-settings" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id6">
+<img alt="Rendering and sensor properties inherited from GL Vision and the event file field" src="../_images/VFXVisionSimulatorItem.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Rendering and sensor properties inherited from GL Vision and the event file field</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 38 </span><span class="caption-text">Common vision properties</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Target bodies</p></td>
+<td><p>Body names to process. Use Tank here.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target sensors</p></td>
+<td><p>Names of sensors mounted on those bodies. Use Kinect here.</p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum frame rate</p></td>
+<td><p>Upper limit on images per second. Default 1000.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum latency [s]</p></td>
+<td><p>Maximum delay before an image becomes available. Default 1 s.</p></td>
+</tr>
+<tr class="row-even"><td><p>Record vision data</p></td>
+<td><p>Includes images and related data in the recording. Monitor memory usage.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Thread mode</p></td>
+<td><p>Choose joint rendering, one thread per sensor or one per screen.</p></td>
+</tr>
+<tr class="row-even"><td><p>Best effort</p></td>
+<td><p>Controls whether the simulation waits for image updates when rendering falls behind.</p></td>
+</tr>
+<tr class="row-odd"><td><p>All scene objects</p></td>
+<td><p>Includes other scene items in rendering.</p></td>
+</tr>
+<tr class="row-even"><td><p>Range sensor precision ratio</p></td>
+<td><p>Rendering precision for distance calculations. Set to at least 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Depth error</p></td>
+<td><p>Error added to the measured depth.</p></td>
+</tr>
+<tr class="row-even"><td><p>Background color</p></td>
+<td><p>RGB color where no object appears.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Headlight</p></td>
+<td><p>Enables light shining forward from the viewpoint.</p></td>
+</tr>
+<tr class="row-even"><td><p>World light</p></td>
+<td><p>Enables world illumination.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Additional lights</p></td>
+<td><p>Enables lights attached to models and other objects.</p></td>
+</tr>
+<tr class="row-even"><td><p>Anti-aliasing</p></td>
+<td><p>Smooths jagged outlines.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MSAA level</p></td>
+<td><p>Selects the sampling level for smoother edges.</p></td>
+</tr>
+<tr class="row-even"><td><p>Infinite far clip</p></td>
+<td><p>Changes clipping of distant objects.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="simple-collider-plugin.html"><span class="doc">SimpleCollider Plugin</span></a>, <a class="reference internal" href="device-tuner-plugin.html"><span class="doc">DeviceTuner Plugin</span></a>, <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCamera Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/vfx-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="tpv-camera-plugin.html" title="TPVCamera Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="body-contact-plugin.html" title="BodyContact Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VFX Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

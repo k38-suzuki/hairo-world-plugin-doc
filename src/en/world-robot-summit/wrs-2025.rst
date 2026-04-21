@@ -1,0 +1,322 @@
+World Robot Summit 2025
+=================================================
+
+.. contents:: Contents
+   :local:
+   :depth: 2
+
+This chapter describes automatic course loading and robot placement for the main WRS 2025 event.
+
+.. note::
+
+   In April 2025 the official course is still awaiting release. In the meantime, teams can prepare using the practice course below.
+
+You will need the `WRS-2025 <https://github.com/wrs-frei-simulation/WRS-2025>`__ package. These instructions may change as work on the course progresses.
+
+Setting up materials
+-------------------------------------------
+
+If your robot uses AGX tracks, check the following settings carefully. They are required to negotiate stairs and inclines on the course.
+
+Editing the material definitions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In a text editor, open ``WRS2025/share/default/materials.yaml``. Locate lines 272 and 273.
+
+.. code-block:: yaml
+
+   reference_body: <your robot name>
+   reference_link: <root link of your robot>
+
+On line 272 enter the body name. For a body called MyRobot, write
+
+.. code-block:: yaml
+
+   reference_body: MyRobot
+
+Line 273 identifies the root link. For a link called CHASSIS, write
+
+.. code-block:: yaml
+
+   reference_link: CHASSIS
+
+Save your changes.
+
+Assigning materials to the robot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Now edit the AGX track in the robot model. Here is a sample ``AGXVehicleContinuousTrackDevice`` entry.
+
+.. code-block:: yaml
+
+   -
+     type: AGXVehicleContinuousTrackDevice
+     name: TRACK_R
+     sprocketNames: [ SPROCKET_R ]
+     rollerNames: [ ROLLER_R ]
+     idlerNames: [ IDLER_R ]
+     upAxis: [ 0, 0, 1 ]
+     numberOfNodes: 42
+     nodeThickness: 0.01
+     nodeWidth: 0.1
+     nodeThickerThickness: 0.02
+     useThickerNodeEvery: 3
+     material: WRSCommonTracks
+     nodeDistanceTension: 0.002
+     stabilizingHingeFrictionParameter: 8e-07
+     minStabilizingHingeNormalForce: 100
+     hingeCompliance: 2e-05
+     hingeSpookDamping: 0.01
+     nodesToWheelsMergeThreshold: -0.1
+     nodesToWheelsSplitThreshold: -0.05
+
+Use ``WRSCommonTracks`` as the track's ``material``.
+
+Next assign a material to each wheel. The following excerpt shows a sprocket link.
+
+.. code-block:: yaml
+
+   -
+     name: SPROCKET_L
+     translation: [ 0.25, 0.2, 0 ]
+     jointId: 0
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass:  [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+Use ``WRSCommonWheel`` for the sprocket, roller and idler links.
+
+**Roller link excerpt**
+
+.. code-block:: yaml
+
+   -
+     name: ROLLER_L
+     translation: [ 0, 0.2, 0 ]
+     jointId: 2
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass: [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+**Idler link excerpt**
+
+.. code-block:: yaml
+
+   -
+     name: IDLER_L
+     translation: [ -0.25, 0.2, 0 ]
+     jointId: 4
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass: [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+With all materials assigned, rebuild Choreonoid. If a ROS 2 build misses newly added files, run it again with ``--cmake-clean-cache``.
+
+.. list-table:: Location of ``materials.yaml`` after building
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Installation
+     - Directory
+   * - ROS 2
+     - ``ros2_ws/install/choreonoid/share/choreonoid-x.x/WRS2025/share/default``
+   * - Standalone
+     - ``choreonoid/build/share/choreonoid-x.x/WRS2025/share/default``
+
+Substitute your version number for ``x.x``. Open the resulting file in a text editor and check that the body and root link names match your edits.
+
+Opening the practice course from a terminal
+-----------------------------------------------------------------------------------------
+
+Choose the command for your installation to start Choreonoid.
+
+**With ROS 2**
+
+.. code-block:: text
+
+   ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2025/registration/registration_m3.yaml --wrs-util <mission_name>
+
+**Standalone** (run from ``choreonoid/build``)
+
+.. code-block:: text
+
+   ./bin/choreonoid ../ext/WRS2025/registration/registration_m3.yaml --wrs-util <mission_name>
+
+.. list-table:: Value for ``<mission_name>``
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Argument
+     - Course and robots
+   * - M3
+     - The practice course starts with AizuSpiderDA and HobbyDrone.
+
+To use your robot, edit ``robot_list`` in ``WRS2025/registration/registration_m3.yaml`` or a copy of it. The section on custom robots below explains the procedure.
+
+Opening the practice course from the toolbar
+-------------------------------------------------------------------------------------------
+
+You can also use the graphical interface. In the main menu, choose **View** → **Show Toolbar** and check **WRSUtil Bar**.
+
+.. figure:: images/show_toolbar.png
+   :align: center
+   :alt: Enabling the WRSUtil bar
+
+   Enabling the WRSUtil bar
+
+Look for the following controls in the toolbar area.
+
+.. figure:: images/toolbar_1.png
+   :align: center
+   :alt: Initial appearance of the bar
+
+   Initial appearance of the bar
+
+Click **Open** on the bar.
+
+.. figure:: images/open_icon.png
+   :align: center
+   :alt: Open icon
+
+   Open icon
+
+In the file dialog, open this file.
+
+.. code-block:: text
+
+   ~/ros2_ws/src/choreonoid/ext/WRS2025/registration/registration_m3.yaml
+
+.. figure:: images/select_yaml.png
+   :align: center
+   :alt: Selecting the YAML file
+
+   Selecting the YAML file
+
+The list on the bar now reflects the contents of the file.
+
+.. figure:: images/toolbar_2.png
+   :align: center
+   :alt: WRSUtil bar with M3 selected
+
+   WRSUtil bar with M3 selected
+
+The file defines M3, which is now listed and selected. Any additional projects defined in the file can be selected here as well.
+
+Click **Build** to assemble the practice course.
+
+.. figure:: images/build_icon.png
+   :align: center
+   :alt: Build icon
+
+   Build icon
+
+Once loading finishes, the scene should resemble the one below. Its appearance may vary slightly.
+
+.. figure:: images/build_trial_env.png
+   :align: center
+   :alt: The completed practice scene
+
+   The completed practice scene
+
+Using your own robot for practice
+---------------------------------------------------------------------
+
+To include a robot of your own, proceed in four steps.
+
+#. Copy the model files.
+#. Prepare a project for the robot.
+#. Prepare the YAML configuration.
+#. Start Choreonoid.
+
+Copying the model files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. Make a subdirectory such as ``model_<team_name>`` in ``choreonoid/ext/WRS2025/model`` and copy all the model files there.
+#. Build Choreonoid again. If the ROS 2 build overlooks the new files, repeat it with ``--cmake-clean-cache``.
+#. Locate ``WRS2025/model`` under ``install`` for ROS 2 or ``build/share`` for a standalone build. Check that it contains the new directory.
+
+Preparing a robot project
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. Start Choreonoid. Load the copy of the model in the resulting ``share`` directory. Avoid opening the source copy.
+#. Set up the Simple Controllers and any other items the robot needs.
+#. To publish camera images, range measurements or other sensor data over ROS 2, give the robot a **BodyROS2** child item.
+#. Create a directory such as ``project_<team_name>`` under ``ext/WRS2025/project`` and save the project (``.cnoid``) there. Use the model name as the project name and keep it handy for the YAML file.
+#. Rebuild Choreonoid to put the project under ``install`` or ``build/share``.
+
+Preparing the YAML configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Copy ``WRS2025/registration/registration_m3.yaml`` to a file such as ``registration_m3_<team_name>.yaml``. Enter the directory and project names on line 2.
+
+.. code-block:: text
+
+   robot_list: &RobotList [ <directory>/<project> ]
+
+For example, team1 saved ``my_robot.cnoid`` in ``project_team1``. Its entry reads
+
+.. code-block:: yaml
+
+   robot_list: &RobotList [ project_team1/my_robot ]
+
+.. list-table:: Supplied robot models
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Project
+     - Description
+   * - AizuSpiderDA-ROS2
+     - AizuSpiderDS running on AGX, listening to ``/joy``.
+   * - AizuSpiderDS-ROS2
+     - AizuSpiderDS running on AIST, listening to ``/joy``.
+   * - MonoCrawlerNA-ROS2
+     - MonoCrawler running on AGX, listening to ``/joy``.
+   * - MonoCrawlerNS-ROS2
+     - MonoCrawler running on AIST, listening to ``/joy``.
+   * - HobbyDrone-ROS2
+     - HobbyDrone receives ``sensor_msgs::msg::Joy`` messages on ``/joy2``.
+   * - SampleDrone-ROS2
+     - SampleDrone listens to ``/cmd_vel`` and needs ``choreonoid_ros2_sample_drone_tutorial``.
+
+To pair ``my_robot`` with the AGX version of AizuSpider, enter
+
+.. code-block:: yaml
+
+   robot_list: &RobotList [ project_team1/my_robot, AizuSpiderDA-ROS2 ]
+
+The order determines placement, first on the left and second on the right.
+
+Starting Choreonoid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Supply the file you just created when starting Choreonoid.
+
+**With ROS 2**
+
+.. code-block:: text
+
+   ros2 run choreonoid_ros choreonoid <path/to/yaml> --wrs-util M3
+
+**Standalone**
+
+.. code-block:: text
+
+   ./bin/choreonoid <path/to/yaml> --wrs-util M3
+
+To correct the placement, adjust ``start_position`` in the YAML file. Enter ``[x, y, z]`` in metres.
+
+Conclusion
+-----------------------
+
+Two ready-to-use projects are also provided for practice.
+
+* ``WRS2025/project/M3/M3-NoROS2.cnoid``
+* ``WRS2025/project/M3/M3-ROS2.cnoid``
+
+For a quick look at the course, choose **Open Project** in the main menu and open either file directly.

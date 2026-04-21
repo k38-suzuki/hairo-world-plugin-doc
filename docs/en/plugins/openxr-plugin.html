@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>OpenXR Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ZBar Plugin" href="zbar-plugin.html" />
+    <link rel="prev" title="Ally Plugin" href="ally-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="zbar-plugin.html" title="ZBar Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Ally Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">OpenXR Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="openxr-plugin">
+<span id="index-0"></span><h1>OpenXR Plugin<a class="headerlink" href="#openxr-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#viewing-a-scene-with-a-virtual-or-physical-headset" id="id4">Viewing a scene with a virtual or physical headset</a></p></li>
+<li><p><a class="reference internal" href="#operating-notes" id="id5">Operating notes</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Test the rendering environment with a virtual headset before connecting hardware.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_XR_PLUGIN=ON</span></code> when building Choreonoid.</p>
+</section>
+<section id="viewing-a-scene-with-a-virtual-or-physical-headset">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Viewing a scene with a virtual or physical headset</a><a class="headerlink" href="#viewing-a-scene-with-a-virtual-or-physical-headset" title="Link to this heading">¶</a></h2>
+<p>This example uses <strong>Tank.cnoid</strong>. On Linux, prepare X11, GLX, OpenGL and OpenXR. Open Tools - VR Launcher.</p>
+<ol class="arabic simple">
+<li><p>Show Tank and the floor in the Scene View.</p></li>
+<li><p>Select Virtual headset and press Start. The button changes to Stop during operation.</p></li>
+<li><p>Stop the virtual session. Prepare the OpenXR runtime for your headset.</p></li>
+<li><p>Select Physical headset and start again. Press Stop to disconnect when finished.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="Sending a stereo view to a headset" src="../_images/OpenXR-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 49 </span><span class="caption-text">Sending a stereo view to a headset</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 66 </span><span class="caption-text">Launch settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Launch mode</p></td>
+<td><p>Choose virtual or physical. The selection persists between sessions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Virtual headset</p></td>
+<td><p>Uses Monado. Check monado-service and libopenxr1-monado.</p></td>
+</tr>
+<tr class="row-even"><td><p>Physical headset</p></td>
+<td><p>Requires a compatible runtime and stereo rendering.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Graphics environment</p></td>
+<td><p>Use Qt xcb, direct GLX rendering and OpenGL 3.3 or later. Meet any additional runtime requirements.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="operating-notes">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
+<p>Show the Scene View first if no camera is available. Check the launch environment for X11 errors. For virtual startup failures, inspect the Monado service and configuration.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="system-ui-plugin.html"><span class="doc">SystemUI Plugin</span></a>, <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCamera Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/openxr-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">Sample plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTuner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffects Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSample Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlow Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlanner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistance Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phits-plugin.html">PHITS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Ally Plugin</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">OpenXR Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zbar-plugin.html">ZBar Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreview Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Client Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1 Plugin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="zbar-plugin.html" title="ZBar Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ally-plugin.html" title="Ally Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >Sample plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">OpenXR Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

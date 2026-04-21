@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; hairo-world-plugin-doc 0.0.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
-    <link rel="stylesheet" type="text/css" href="../../_static/nature.css?v=601dbdee" />
-    <script src="../../_static/documentation_options.js?v=7026087e"></script>
-    <script src="../../_static/doctools.js?v=888ff710"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Building and Installing from Source (Ubuntu Linux)" href="install.html" />
-    <link rel="prev" title="HAIROWorldPlugin Operation Manual (in English)" href="../index.html" /> 
+    <title>Installation &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Plugins" href="../plugins/index.html" />
+    <link rel="prev" title="About HAIROWorld" href="../about/index.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
+          <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="install.html" title="Building and Installing from Source (Ubuntu Linux)"
+          <a href="../plugins/index.html" title="Plugins"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="../index.html" title="HAIROWorldPlugin Operation Manual (in English)"
+          <a href="../about/index.html" title="About HAIROWorld"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">hairo-world-plugin-doc 0.0.0 documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="../index.html" accesskey="U">HAIROWorldPlugin Operation Manual (in English)</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Installation</a></li> 
       </ul>
     </div>  
@@ -41,18 +41,386 @@
             
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Building and Installing from Source (Ubuntu Linux)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="install.html#obtaining-the-source-code">Obtaining the source code</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#installing-dependent-packages">Installing dependent packages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#cmake-build-settings">CMake build settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#building-choreonoid">Building Choreonoid</a></li>
-<li class="toctree-l2"><a class="reference internal" href="install.html#installation">Installation</a></li>
-</ul>
-</li>
-</ul>
+<section id="obtaining-the-source">
+<h2>Obtaining the source<a class="headerlink" href="#obtaining-the-source" title="Link to this heading">¶</a></h2>
+<p>Following a change in software distribution policy, the Japan Atomic Energy Agency (JAEA) supplies HAIROWorldPlugin by application. Public GitHub distribution has ended.</p>
+<p><a class="reference download internal" download="" href="../_downloads/ad676b737f13a79ef1938d249c86eeec/application-form.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">the</span> <span class="pre">application</span> <span class="pre">form</span> <span class="pre">(PDF,</span> <span class="pre">Japanese)</span></code></a></p>
+<ol class="arabic simple">
+<li><p>Fill in the shaded fields. Submit the completed PDF electronically without printing it.</p></li>
+<li><p>Sign <strong>both</strong> the application and the pledge. In Acrobat, select a signature field and create a self-signed digital ID. Enter your name and email address, save the ID to a file and use it to sign. You may also insert a scan of your signature.</p></li>
+<li><p>Include your affiliation and name in the filename, following the example <code class="docutils literal notranslate"><span class="pre">利用申込書__HAIROWorldPlugin(ヤマト大学</span> <span class="pre">佐々木サトシ).pdf</span></code>.</p></li>
+<li><p>Email the PDF to <code class="docutils literal notranslate"><span class="pre">suzuki.kenta38[a]jaea.go.jp</span></code>, substituting <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> for <code class="docutils literal notranslate"><span class="pre">[a]</span></code>.</p></li>
+</ol>
+<p>JAEA will email download instructions after acceptance. Extract the package under <code class="docutils literal notranslate"><span class="pre">ext</span></code> in the Choreonoid source tree.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>choreonoid/
+├─ CMakeLists.txt
+├─ ext/
+│  └─ hairo-world-plugin/
+│     ├─ CMakeLists.txt
+│     ├─ src/
+│     ├─ sample/
+│     └─ script/
+└─ build/
+</pre></div>
 </div>
+</section>
+<section id="configuring-the-build-with-cmake">
+<h2>Configuring the build with CMake<a class="headerlink" href="#configuring-the-build-with-cmake" title="Link to this heading">¶</a></h2>
+<p>In the build directory (<code class="docutils literal notranslate"><span class="pre">choreonoid/build</span></code> above), run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>..
+</pre></div>
+</div>
+<p>The two dots select the parent directory. CMake checks library dependencies and updates the Makefile. In the same directory, run</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ccmake<span class="w"> </span>..
+</pre></div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_HAIRO_WORLD_PLUGIN</span></code> to <strong>ON</strong>. After editing a setting, press <code class="docutils literal notranslate"><span class="pre">c</span></code> to configure and <code class="docutils literal notranslate"><span class="pre">g</span></code> to generate the Makefile.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The previous installation instructions describe automatic inclusion of the plugin following the removal of this option on 21 December 2022. The revision covered here provides the option and defaults to <strong>ON</strong>. Change any cached <strong>OFF</strong> value to <strong>ON</strong>.</p>
+</div>
+</section>
+<section id="building-and-installing-choreonoid">
+<h2>Building and installing Choreonoid<a class="headerlink" href="#building-and-installing-choreonoid" title="Link to this heading">¶</a></h2>
+<p>After generating the Makefile, run this command in the build directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make
+</pre></div>
+</div>
+<p>You can run Choreonoid directly from the build tree. For a separate installation, choose a writable <code class="docutils literal notranslate"><span class="pre">CMAKE_INSTALL_PREFIX</span></code> during configuration and run <code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--install</span> <span class="pre">build</span></code> from the source root after building. See the <a class="reference external" href="https://choreonoid.org/en/manuals/latest/install/build-ubuntu.html">Choreonoid build guide</a> for details.</p>
+</section>
+<section id="build-settings-for-exercises-and-samples">
+<h2>Build settings for exercises and samples<a class="headerlink" href="#build-settings-for-exercises-and-samples" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Additional options for the exercises</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BUILD_SIMPLE_CONTROLLER_SAMPLES</p></td>
+<td><p>Provides the Tank controller and the camera capture example.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BUILD_DJI_SAMPLES</p></td>
+<td><p>Provides the DJI sample aircraft and DJIJoystickController.</p></td>
+</tr>
+<tr class="row-even"><td><p>BUILD_SCENE_EFFECTS_PLUGIN</p></td>
+<td><p>Builds the scene effects required by the WRS packages.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BUILD_WRS2018</p></td>
+<td><p>Enables a prerequisite shared by the two competition packages.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="locating-a-plugin">
+<h2>Locating a plugin<a class="headerlink" href="#locating-a-plugin" title="Link to this heading">¶</a></h2>
+<p>Check the Message View for plugin loading messages at startup. Body Generator appears in the Tools menu, for example, while Device Tuner is available when you right-click a body. If the command is missing, check the build settings below.</p>
+</section>
+<section id="building-from-source">
+<h2>Building from source<a class="headerlink" href="#building-from-source" title="Link to this heading">¶</a></h2>
+<p>The commands below assume an Ubuntu system ready to build Choreonoid. Place the plugin collection in <code class="docutils literal notranslate"><span class="pre">ext/hairo-world-plugin</span></code> and run the commands from the Choreonoid source directory. You only need to do this when building or updating the software.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DENABLE_GUI<span class="o">=</span>ON<span class="w"> </span>-DENABLE_GETTEXT<span class="o">=</span>ON<span class="w"> </span>-DBUILD_HAIRO_WORLD_PLUGIN<span class="o">=</span>ON<span class="w"> </span>-DBUILD_GL_VISION_SIMULATOR_PLUGIN<span class="o">=</span>ON<span class="w"> </span>-DBUILD_SIMPLE_CONTROLLER_SAMPLES<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j4
+build/bin/choreonoid<span class="w"> </span>sample/SimpleController/Tank.cnoid
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To include an optional feature, add its switch to the CMake command in the form <code class="docutils literal notranslate"><span class="pre">-DNAME=ON</span></code> and rebuild. Install the required libraries first. Building a single plugin target may leave out the models and controllers needed by the project.</p>
+</div>
+</section>
+<section id="plugin-settings">
+<h2>Plugin settings<a class="headerlink" href="#plugin-settings" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Files and views</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/file-browser-plugin.html"><span class="doc">FileBrowser Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/system-ui-plugin.html"><span class="doc">SystemUI Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Choreonoid core</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/resource-monitor-plugin.html"><span class="doc">ResourceMonitor Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/world-edit-plugin.html"><span class="doc">WorldEdit Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/tpv-camera-plugin.html"><span class="doc">TPVCamera Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">Bodies and regions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/body-generator-plugin.html"><span class="doc">BodyGenerator Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/simple-collider-plugin.html"><span class="doc">SimpleCollider Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFD Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body, SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/vfx-plugin.html"><span class="doc">VFX Plugin</span></a></p></td>
+<td><p>BUILD_GL_VISION_SIMULATOR_PLUGIN</p></td>
+<td><p>Body, GLVisionSimulator, SimpleCollider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/netem-plugin.html"><span class="doc">Netem Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body, SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openal-plugin.html"><span class="doc">OpenAL Plugin</span></a></p></td>
+<td><p>BUILD_OPEN_AL_PLUGIN</p></td>
+<td><p>Body, CFD</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Experiments and recording</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/task-edit-plugin.html"><span class="doc">TaskEdit Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body, SimpleCollider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/wrs-util-plugin.html"><span class="doc">WRSUtil Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/body-contact-plugin.html"><span class="doc">BodyContact Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCapture Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/motion-replay-plugin.html"><span class="doc">MotionReplay Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">Input and control</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joystick-adapter-plugin.html"><span class="doc">JoystickAdapter Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/joystick-action-plugin.html"><span class="doc">JoystickAction Plugin</span></a></p></td>
+<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
+<td><p>Choreonoid core</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/pytorch-plugin.html"><span class="doc">PyTorch Plugin</span></a></p></td>
+<td><p>BUILD_PYTORCH_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">Samples for robots and measurement</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/device-tuner-plugin.html"><span class="doc">DeviceTuner Plugin</span></a></p></td>
+<td><p>BUILD_DEVICE_TUNER_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/aero-effects-plugin.html"><span class="doc">AeroEffects Plugin</span></a></p></td>
+<td><p>BUILD_AERO_EFFECTS_PLUGIN</p></td>
+<td><p>Body, CFD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/lift-sample-plugin.html"><span class="doc">LiftSample Plugin</span></a></p></td>
+<td><p>BUILD_LIFT_SAMPLES</p></td>
+<td><p>Body, CFD</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/unsteady-flow-plugin.html"><span class="doc">UnsteadyFlow Plugin</span></a></p></td>
+<td><p>BUILD_UNSTEADY_FLOW_SAMPLE</p></td>
+<td><p>Body, CFD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joint-planner-plugin.html"><span class="doc">JointPlanner Plugin</span></a></p></td>
+<td><p>BUILD_JOINT_PLANNER_PLUGIN</p></td>
+<td><p>Body, OMPL</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/frechet-distance-plugin.html"><span class="doc">FrechetDistance Plugin</span></a></p></td>
+<td><p>BUILD_FRECHET_DISTANCE_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/phits-plugin.html"><span class="doc">PHITS Plugin</span></a></p></td>
+<td><p>BUILD_PHITS_PLUGIN</p></td>
+<td><p>Body, GLVisionSimulator</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 8 </span><span class="caption-text">Samples for peripherals and services</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Plugin</p></th>
+<th class="head"><p>Build option</p></th>
+<th class="head"><p>Required plugins</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/ally-plugin.html"><span class="doc">Ally Plugin</span></a></p></td>
+<td><p>BUILD_ALLY_PLUGIN</p></td>
+<td><p>JoystickAdapter</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openxr-plugin.html"><span class="doc">OpenXR Plugin</span></a></p></td>
+<td><p>BUILD_OPEN_XR_PLUGIN</p></td>
+<td><p>Choreonoid core</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/zbar-plugin.html"><span class="doc">ZBar Plugin</span></a></p></td>
+<td><p>BUILD_ZBAR_PLUGIN</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/icon-preview-plugin.html"><span class="doc">IconPreview Plugin</span></a></p></td>
+<td><p>BUILD_ICON_PREVIEW_SAMPLE</p></td>
+<td><p>Body</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../plugins/s3-client-plugin.html"><span class="doc">S3Client Plugin</span></a></p></td>
+<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
+<td><p>Choreonoid core</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/s3-sample1-plugin.html"><span class="doc">S3Sample1 Plugin</span></a></p></td>
+<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
+<td><p>S3Client</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-requirements">
+<h2>Additional requirements<a class="headerlink" href="#additional-requirements" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">Libraries and runtime requirements</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Requirement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VFX</p></td>
+<td><p>Enable BUILD_GL_VISION_SIMULATOR_PLUGIN.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PHITS</p></td>
+<td><p>Enable BUILD_GL_VISION_SIMULATOR_PLUGIN and BUILD_PHITS_SAMPLES. External calculations require a separate runtime.</p></td>
+</tr>
+<tr class="row-even"><td><p>QAD</p></td>
+<td><p>Enable ENABLE_QAD and BUILD_QAD_SAMPLES.</p></td>
+</tr>
+<tr class="row-odd"><td><p>JointPlanner</p></td>
+<td><p>Install OMPL and enable BUILD_OMPL_PLUGIN.</p></td>
+</tr>
+<tr class="row-even"><td><p>Netem</p></td>
+<td><p>On Linux, install iproute2, polkit, Python 3 and the Netem helper.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenAL</p></td>
+<td><p>Install the OpenAL development libraries on a UNIX-like system.</p></td>
+</tr>
+<tr class="row-even"><td><p>PyTorch</p></td>
+<td><p>Install LibTorch and set PYTORCH_DIR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SpotRL</p></td>
+<td><p>Enable BUILD_BOSDYN_SAMPLES for the Spot model.</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenXR</p></td>
+<td><p>Use Linux with X11, OpenGL, GLX and OpenXR. The virtual headset also uses Monado.</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3Client</p></td>
+<td><p>Install AWS CLI v2.</p></td>
+</tr>
+<tr class="row-even"><td><p>S3Sample1</p></td>
+<td><p>Provide a separate storage service.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZBar</p></td>
+<td><p>Install zbarimg on a UNIX-like system.</p></td>
+</tr>
+<tr class="row-even"><td><p>Ally</p></td>
+<td><p>Requires Linux.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="setup-scripts">
+<h2>Setup scripts<a class="headerlink" href="#setup-scripts" title="Link to this heading">¶</a></h2>
+<p>The script directory contains setup-openal-dev.sh, setup-libtorch.sh, setup-openxr-ubuntu.sh, setup-aws-cli-v2.sh and setup-netem-helper.sh. Check the supported operating system and the changes each script makes. Ask your administrator to install the components you need.</p>
+</section>
 </section>
 
 
@@ -61,66 +429,42 @@
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
-        <div class="sphinxsidebarwrapper">
-<h3><a href="../../index.html">Table Of Contents</a></h3>
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/install/index.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../about/index.html">HAIROWorldPlugin</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">インストール</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../cfd/index.html">CFDプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../netem/index.html">NetEmプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../vfx/index.html">VFXプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../motion/index.html">MotionCaptureプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../phits/index.html">PHITSプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../body/index.html">BodyCreatorプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../bookmark/index.html">Bookmarkプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../joystick/index.html">VirtualJoystickプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ompl/index.html">IKPlannerプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../lift/index.html">LiftSampleプラグイン</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros/index.html">ROSとの連携</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros2/index.html">ROS2との連携</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../paper/index.html">関連論文</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tips/index.html">補足事項</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../update/index.html">更新履歴</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../note/index.html">パッチノート</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">HAIROWorldPlugin Operation Manual (in English)</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extension/index.html">Extensions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../update/index.html">Updates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../note/index.html">Patch note</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#obtaining-the-source">Obtaining the source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-the-build-with-cmake">Configuring the build with CMake</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-and-installing-choreonoid">Building and installing Choreonoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-settings-for-exercises-and-samples">Build settings for exercises and samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#locating-a-plugin">Locating a plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-from-source">Building from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plugin-settings">Plugin settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-requirements">Additional requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setup-scripts">Setup scripts</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../wrs/index.html">講習会特設ページ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../internship/index.html">Crawlerチュートリアル</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../wrsutil/index.html">WRSUtilプラグイン</a></li>
 </ul>
-
-
-<div id="searchbox" style="display: none" role="search">
-  <h3>search</h3>
-    <form action="http://www.google.com/search" method=get>
-      <input type="hidden" name="hl" value="en">
-      <input type="hidden" name="sitesearch" value="http://choreonoid.org/en/manuals/latest">
-      <input type="text" name="q" style="WIDTH: 150px; HEIGHT: 20px"/>
-      <input type="submit" name="btnG" value="Go" style="WIDTH: 50px; HEIGHT: 20px"/>
-    </form>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
-
-<div id="searchbox" style="display: none" role="search">
-  <h3>search</h3>
-    <form action="http://www.google.com/search" method=get>
-      <input type="hidden" name="hl" value="ja">
-      <input type="hidden" name="sitesearch" value="http://choreonoid.org/ja/manuals/latest">
-      <input type="text" name="q" style="WIDTH: 150px; HEIGHT: 20px"/>
-      <input type="submit" name="btnG" value="Go" style="WIDTH: 50px; HEIGHT: 20px"/>
-    </form>
-</div>
-<script type="text/javascript">$('#searchbox').show(0);</script>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Sample plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
 
 <div id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
-    <form class="search" action="../../search.html" method="get">
+    <form class="search" action="../search.html" method="get">
       <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
       <input type="submit" value="Go" />
     </form>
@@ -135,21 +479,20 @@
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
+          <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="install.html" title="Building and Installing from Source (Ubuntu Linux)"
+          <a href="../plugins/index.html" title="Plugins"
              >next</a> |</li>
         <li class="right" >
-          <a href="../index.html" title="HAIROWorldPlugin Operation Manual (in English)"
+          <a href="../about/index.html" title="About HAIROWorld"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../index.html">hairo-world-plugin-doc 0.0.0 documentation</a> &#187;</li>
-          <li class="nav-item nav-item-1"><a href="../index.html" >HAIROWorldPlugin Operation Manual (in English)</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Installation</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2020, suzuki.kenta38.
+    &#169; Copyright .
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

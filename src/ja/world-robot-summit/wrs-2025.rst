@@ -1,0 +1,322 @@
+World Robot Summit 2025
+=================================================
+
+.. contents:: 目次
+   :local:
+   :depth: 2
+
+ここでは、WRS 2025本大会の競技環境を自動的に読み込み、ロボットを配置する方法を説明します。
+
+.. note::
+
+   2025年4月現在、本大会の競技環境はまだ公開されていません。公開までの間は、以下の練習環境を利用して大会の準備を進めてください。
+
+この機能を利用するには `WRS-2025 <https://github.com/wrs-frei-simulation/WRS-2025>`__ が必要です。競技環境の開発状況により、本ページの内容は変更されることがあります。
+
+マテリアルの設定
+-------------------
+
+独自のロボットにAGXクローラを使用する場合、競技環境の階段や坂を上るために以下の設定が必要です。必ず確認してください。
+
+YAMLファイルの編集
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``WRS2025/share/default`` にある ``materials.yaml`` をテキストエディタで開き、272行目と273行目を編集します。
+
+.. code-block:: yaml
+
+   reference_body: <your robot name>
+   reference_link: <root link of your robot>
+
+272行目にはロボットのボディ名を指定します。例えば、ボディ名がMyRobotの場合は次のように記述します。
+
+.. code-block:: yaml
+
+   reference_body: MyRobot
+
+273行目にはルートリンク名を指定します。例えば、ルートリンク名がCHASSISの場合は次のようになります。
+
+.. code-block:: yaml
+
+   reference_link: CHASSIS
+
+編集したYAMLファイルを保存します。
+
+マテリアルの指定
+~~~~~~~~~~~~~~~~~~~
+
+次に、ロボットモデルのAGXクローラの設定を変更します。まず、``AGXVehicleContinuousTrackDevice`` の記述例を示します。
+
+.. code-block:: yaml
+
+   -
+     type: AGXVehicleContinuousTrackDevice
+     name: TRACK_R
+     sprocketNames: [ SPROCKET_R ]
+     rollerNames: [ ROLLER_R ]
+     idlerNames: [ IDLER_R ]
+     upAxis: [ 0, 0, 1 ]
+     numberOfNodes: 42
+     nodeThickness: 0.01
+     nodeWidth: 0.1
+     nodeThickerThickness: 0.02
+     useThickerNodeEvery: 3
+     material: WRSCommonTracks
+     nodeDistanceTension: 0.002
+     stabilizingHingeFrictionParameter: 8e-07
+     minStabilizingHingeNormalForce: 100
+     hingeCompliance: 2e-05
+     hingeSpookDamping: 0.01
+     nodesToWheelsMergeThreshold: -0.1
+     nodesToWheelsSplitThreshold: -0.05
+
+このように、``material`` に ``WRSCommonTracks`` を指定します。
+
+続いて、クローラの車輪にマテリアルを指定します。スプロケットのリンクの記述例を以下に示します。
+
+.. code-block:: yaml
+
+   -
+     name: SPROCKET_L
+     translation: [ 0.25, 0.2, 0 ]
+     jointId: 0
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass:  [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+車輪の ``material`` には ``WRSCommonWheel`` を指定します。ローラとアイドラにも同じ設定を行います。
+
+**ローラの記述例**
+
+.. code-block:: yaml
+
+   -
+     name: ROLLER_L
+     translation: [ 0, 0.2, 0 ]
+     jointId: 2
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass: [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+**アイドラの記述例**
+
+.. code-block:: yaml
+
+   -
+     name: IDLER_L
+     translation: [ -0.25, 0.2, 0 ]
+     jointId: 4
+     parent: CHASSIS
+     jointType: revolute
+     jointAxis: Y
+     centerOfMass: [ 0, 0, 0 ]
+     material: WRSCommonWheel
+
+これでマテリアルの指定は完了です。最後にChoreonoidを再ビルドします。ROS 2で追加したファイルが認識されない場合は、``--cmake-clean-cache`` オプションを付けてください。
+
+.. list-table:: ビルド後の ``materials.yaml`` の格納先
+   :header-rows: 1
+   :widths: 32 68
+
+   * - 環境
+     - ディレクトリ
+   * - ROS 2
+     - ``ros2_ws/install/choreonoid/share/choreonoid-x.x/WRS2025/share/default``
+   * - 単独で使用する場合
+     - ``choreonoid/build/share/choreonoid-x.x/WRS2025/share/default``
+
+``choreonoid-x.x`` は使用中のバージョンに読み替えてください。上記のファイルをテキストエディタで開き、先ほどの変更が反映されていれば設定は完了です。
+
+練習環境の読み込み（基本編・コマンドライン）
+-----------------------------------------------
+
+次のコマンドでChoreonoidを起動します。
+
+**ROS 2を使用する場合**
+
+.. code-block:: text
+
+   ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2025/registration/registration_m3.yaml --wrs-util <mission_name>
+
+**Choreonoidを単独で使用する場合** （``choreonoid/build`` で実行）
+
+.. code-block:: text
+
+   ./bin/choreonoid ../ext/WRS2025/registration/registration_m3.yaml --wrs-util <mission_name>
+
+.. list-table:: ``<mission_name>`` に指定する引数
+   :header-rows: 1
+   :widths: 32 68
+
+   * - 引数
+     - 読み込まれる環境
+   * - M3
+     - 練習環境を読み込みます。初期設定ではAizuSpiderDAとHobbyDroneが配置されます。
+
+独自のロボットを配置する場合は、後述の応用編に従って、``WRS2025/registration/registration_m3.yaml`` の ``robot_list`` を編集します。ファイルを直接編集することも、コピーしてから編集することもできます。
+
+練習環境の読み込み（基本編・GUI）
+---------------------------------------
+
+コマンドラインでの操作に慣れていない場合は、画面上で練習環境を読み込むこともできます。まず、メインメニューの「表示」－「ツールバーの表示」で「WRSUtil Bar」にチェックを入れます。
+
+.. figure:: images/show_toolbar.png
+   :align: center
+   :alt: WRSUtilバーの表示設定
+
+   WRSUtilバーの表示設定
+
+ツールバー領域に次のバーが表示されます。
+
+.. figure:: images/toolbar_1.png
+   :align: center
+   :alt: 表示直後のWRSUtilバー
+
+   表示直後のWRSUtilバー
+
+WRSUtilバーの「Open」アイコンをクリックします。
+
+.. figure:: images/open_icon.png
+   :align: center
+   :alt: Openアイコン
+
+   Openアイコン
+
+ダイアログで次のファイルを選択して開きます。
+
+.. code-block:: text
+
+   ~/ros2_ws/src/choreonoid/ext/WRS2025/registration/registration_m3.yaml
+
+.. figure:: images/select_yaml.png
+   :align: center
+   :alt: YAMLファイルの選択
+
+   YAMLファイルの選択
+
+読み込みが完了すると、WRSUtilバーのコンボボックスが次のように変わります。
+
+.. figure:: images/toolbar_2.png
+   :align: center
+   :alt: M3が選択されたWRSUtilバー
+
+   M3が選択されたWRSUtilバー
+
+YAMLファイルで定義した「M3」が登録され、選択されています。他のプロジェクトも定義されている場合は、ここで選択できます。
+
+最後に「Build」アイコンをクリックして練習環境を読み込みます。
+
+.. figure:: images/build_icon.png
+   :align: center
+   :alt: Buildアイコン
+
+   Buildアイコン
+
+読み込みが完了すると、次のように練習環境が表示されます。実際の表示は多少異なる場合があります。
+
+.. figure:: images/build_trial_env.png
+   :align: center
+   :alt: 読み込まれた練習環境
+
+   読み込まれた練習環境
+
+練習環境の読み込み（応用編）
+-------------------------------
+
+独自のロボットを配置するには、以下の手順で作業を行います。
+
+#. ロボットモデルをコピーします。
+#. プロジェクトを作成します。
+#. YAMLファイルを作成します。
+#. Choreonoidを起動します。
+
+ロボットモデルのコピー
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. ``choreonoid/ext/WRS2025/model`` の下に、例えば ``model_<team_name>`` というディレクトリを作成し、モデルのファイル一式をコピーします。
+#. Choreonoidを再ビルドします。ROS 2で追加したファイルが認識されない場合は、``--cmake-clean-cache`` オプションを付けてください。
+#. ROS 2の場合は ``install`` 以下、単独で使用する場合は ``build/share`` 以下の ``WRS2025/model`` に、作成したディレクトリがあることを確認します。
+
+プロジェクトの作成
+~~~~~~~~~~~~~~~~~~~~~
+
+#. Choreonoidを起動し、ビルド先の ``share`` ディレクトリからロボットモデルを読み込みます。ソースディレクトリのモデルを読み込まないようにしてください。
+#. 必要なシンプルコントローラやアイテムを設定します。
+#. カメラや距離センサ等のデータをROS 2で配信する場合は、ロボットの子アイテムとして **BodyROS2** アイテムを追加します。
+#. ``ext/WRS2025/project`` の下に ``project_<team_name>`` 等のディレクトリを作成し、そこにプロジェクト（``.cnoid``）を保存します。ファイル名にはロボットモデル名を使用し、次のYAMLファイルの編集に備えて名前を控えておきます。
+#. 再度Choreonoidをビルドし、``install`` または ``build/share`` 以下にプロジェクトファイルを配置します。
+
+YAMLファイルの作成
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``WRS2025/registration/registration_m3.yaml`` をコピーし、``registration_m3_<team_name>.yaml`` 等の名前を付けます。2行目にディレクトリ名とプロジェクト名を記述します。
+
+.. code-block:: text
+
+   robot_list: &RobotList [ <directory>/<project> ]
+
+例えば、チーム名がteam1で、``project_team1`` に ``my_robot.cnoid`` を保存した場合は次のようになります。
+
+.. code-block:: yaml
+
+   robot_list: &RobotList [ project_team1/my_robot ]
+
+.. list-table:: 標準で用意されているモデル
+   :header-rows: 1
+   :widths: 32 68
+
+   * - プロジェクト名
+     - 内容
+   * - AizuSpiderDA-ROS2
+     - AGX用のAizuSpiderDSです。``/joy`` を購読します。
+   * - AizuSpiderDS-ROS2
+     - AIST用のAizuSpiderDSです。``/joy`` を購読します。
+   * - MonoCrawlerNA-ROS2
+     - AGX用のMonoCrawlerです。``/joy`` を購読します。
+   * - MonoCrawlerNS-ROS2
+     - AIST用のMonoCrawlerです。``/joy`` を購読します。
+   * - HobbyDrone-ROS2
+     - HobbyDroneです。``/joy2`` を ``sensor_msgs::msg::Joy`` 型で購読します。
+   * - SampleDrone-ROS2
+     - SampleDroneです。``/cmd_vel`` を購読します。``choreonoid_ros2_sample_drone_tutorial`` が必要です。
+
+独自のロボット ``my_robot`` とAGX用のAizuSpiderを一緒に配置する場合は、次のように記述します。
+
+.. code-block:: yaml
+
+   robot_list: &RobotList [ project_team1/my_robot, AizuSpiderDA-ROS2 ]
+
+1台目は左側に、2台目は右側に配置されます。
+
+Choreonoidの起動
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+作成したYAMLファイルを指定してChoreonoidを起動します。
+
+**ROS 2を使用する場合**
+
+.. code-block:: text
+
+   ros2 run choreonoid_ros choreonoid <path/to/yaml> --wrs-util M3
+
+**Choreonoidを単独で使用する場合**
+
+.. code-block:: text
+
+   ./bin/choreonoid <path/to/yaml> --wrs-util M3
+
+ロボットの位置がずれている場合は、YAMLファイルの ``start_position`` を調整してください。位置は ``[x, y, z]`` の順にメートル単位で指定します。
+
+おわりに
+------------------
+
+練習環境には、あらかじめ設定を済ませた次のプロジェクトも用意されています。
+
+* ``WRS2025/project/M3/M3-NoROS2.cnoid``
+* ``WRS2025/project/M3/M3-ROS2.cnoid``
+
+メインメニューの「プロジェクトを開く」から直接読み込むと、手軽に練習環境を確認できます。

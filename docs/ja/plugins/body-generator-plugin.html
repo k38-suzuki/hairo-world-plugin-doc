@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>BodyGeneratorプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="WorldEditプラグイン" href="world-edit-plugin.html" />
+    <link rel="prev" title="プラグイン" href="index.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEditプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="プラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">BodyGeneratorプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="bodygenerator">
+<span id="index-0"></span><h1>BodyGeneratorプラグイン<a class="headerlink" href="#bodygenerator" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id25">BodyGeneratorプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id26">地形・配管・クローラを作る</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id27">BodyGeneratorプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id28">直管と曲がりパイプ</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id29">斜面、格子床、段差</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id30">クローラロボット</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id31">リンクのイナーシャを調べる</a></p></li>
+<li><p><a class="reference internal" href="#id9" id="id32">ボディ形式を変換する</a></p></li>
+<li><p><a class="reference internal" href="#id10" id="id33">寸法を決めるときの目安</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id34">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">BodyGeneratorプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>寸法を入力してボディファイルを作成します。はじめに階段を作ると、数値とシーンの大きさを見比べられます。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">地形・配管・クローラを作る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankと階段の大きさを比較してみましょう。階段のボディアイテムを追加する際には、Tankと同じワールドアイテム「World」を選択しておきます。</p>
+<p>「ツール」-「ボディジェネレータ」を選択します。左側で形を選びます。</p>
+<ol class="arabic simple">
+<li><p>「階段」を選び、「新規作成」で初期値に戻します。</p></li>
+<li><p>踏み面を 0.30、蹴上げを 0.15、段数を 4 に設定します。合計の上がり幅は 0.60 m です。</p></li>
+<li><p>「名前を付けて保存」で書き込み可能な場所に stairs.body として保存します。</p></li>
+<li><p>ワールドを選び、ボディの読み込みで作ったファイルを開きます。チェックを入れ、横から段の高さを確認します。</p></li>
+</ol>
+<figure class="align-center" id="id12">
+<img alt="階段の寸法と段数" src="../_images/gen3.png" />
+<figcaption>
+<p><span class="caption-number">図 1 </span><span class="caption-text">階段の寸法と段数</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">BodyGeneratorプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 10 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>新規作成</p></td>
+<td><p>各項目を初期値に戻します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>保存</p></td>
+<td><p>現在の保存先に上書きします。</p></td>
+</tr>
+<tr class="row-even"><td><p>名前を付けて保存</p></td>
+<td><p>ファイル名と保存先を指定して保存します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>質量</p></td>
+<td><p>ボディの質量をkg単位で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>色</p></td>
+<td><p>ボタンを押して表示色を選択します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>踏み面</p></td>
+<td><p>進行方向に測った1段の奥行きです。</p></td>
+</tr>
+<tr class="row-even"><td><p>階段幅</p></td>
+<td><p>階段の左右の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>蹴上げ</p></td>
+<td><p>隣り合う段の高低差です。</p></td>
+</tr>
+<tr class="row-even"><td><p>側桁の幅</p></td>
+<td><p>階段の両側で踏み板を支える板の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>踏み板の厚さ</p></td>
+<td><p>足を載せる板の厚さです。</p></td>
+</tr>
+<tr class="row-even"><td><p>段数</p></td>
+<td><p>階段の段数を1～9999の範囲で指定します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">直管と曲がりパイプ</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id14">
+<img alt="パイプの内径と外径。直径で入力します。" src="../_images/gen0.png" />
+<figcaption>
+<p><span class="caption-number">図 2 </span><span class="caption-text">パイプの内径と外径。直径で入力します。</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">表 11 </span><span class="caption-text">配管の設定</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>内径</p></td>
+<td><p>管の内側の直径です。外径よりも小さな値を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>外径</p></td>
+<td><p>管の外側の直径です。外径と内径の差の半分が管の厚さとなります。</p></td>
+</tr>
+<tr class="row-even"><td><p>長さ</p></td>
+<td><p>管の軸に沿った長さです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>開口角度</p></td>
+<td><p>管の側面を切り取る範囲を角度で指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>きざみ角度（内側・外側）</p></td>
+<td><p>断面の分割角度です。小さいほど丸くなり、面の数が増えます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>高度な設定</p></td>
+<td><p>角パイプを生成するときに幅・高さ・半径・長さを使います。幅と高さは連動します。</p></td>
+</tr>
+<tr class="row-even"><td><p>曲げ半径</p></td>
+<td><p>管の曲がり具合を決める円弧の半径です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>曲げ角度</p></td>
+<td><p>管の向きを変える角度です。直角に曲げる場合は90度とします。</p></td>
+</tr>
+<tr class="row-even"><td><p>曲げきざみ角度</p></td>
+<td><p>管の曲がりに沿って形状を分割する角度です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>きざみ角度</p></td>
+<td><p>管の断面の円周を分割する角度です。</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id16">
+<img alt="曲がりパイプでは曲げ半径と管の太さを別々に指定します。" src="../_images/gen1.png" />
+<figcaption>
+<p><span class="caption-number">図 3 </span><span class="caption-text">曲がりパイプでは曲げ半径と管の太さを別々に指定します。</span><a class="headerlink" href="#id16" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id29" role="doc-backlink">斜面、格子床、段差</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id17">
+<img alt="スロープの設定" src="../_images/gen2.png" />
+<figcaption>
+<p><span class="caption-number">図 4 </span><span class="caption-text">スロープの設定</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-number">表 12 </span><span class="caption-text">床の種類</span><a class="headerlink" href="#id18" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>幅</p></td>
+<td><p>斜面の左右の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>高さ</p></td>
+<td><p>斜面の上端の高さです。</p></td>
+</tr>
+<tr class="row-even"><td><p>長さ</p></td>
+<td><p>進行方向の長さです。高さを変えずに長さを大きくすると傾斜が緩やかになります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>高さ</p></td>
+<td><p>格子を構成する部材の高さです。</p></td>
+</tr>
+<tr class="row-even"><td><p>フレームの横幅</p></td>
+<td><p>外枠の横方向の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>フレームの縦幅</p></td>
+<td><p>外枠の縦方向の幅です。</p></td>
+</tr>
+<tr class="row-even"><td><p>格子の横幅</p></td>
+<td><p>一つの格子の横幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>格子の縦幅</p></td>
+<td><p>一つの格子の縦幅です。</p></td>
+</tr>
+<tr class="row-even"><td><p>横方向の格子数</p></td>
+<td><p>横一列に並べる格子の数です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>縦方向の格子数</p></td>
+<td><p>縦一列に並べる格子の数です。</p></td>
+</tr>
+<tr class="row-even"><td><p>CSVファイル</p></td>
+<td><p>各位置の高さを並べます。見出しを付けずに各行の列数をそろえてください。負の値は0として扱われます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>スケール</p></td>
+<td><p>地形の倍率です。設定範囲は0.1～10です。初期値の1では格子間隔が0.1 mとなり、値が2の位置では高さが0.2 mとなります。</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id19">
+<img alt="グレーチングの外枠と格子" src="../_images/gen4.png" />
+<figcaption>
+<p><span class="caption-number">図 5 </span><span class="caption-text">グレーチングの外枠と格子</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id20">
+<img alt="ボックス地形のCSV入力" src="../_images/gen5.png" />
+<figcaption>
+<p><span class="caption-number">図 6 </span><span class="caption-text">ボックス地形のCSV入力</span><a class="headerlink" href="#id20" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0,0,0,0
+0,1,2,0
+0,0,0,0
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id30" role="doc-backlink">クローラロボット</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id21">
+<img alt="車体と左右の走行装置を設定する画面" src="../_images/gen6.png" />
+<figcaption>
+<p><span class="caption-number">図 7 </span><span class="caption-text">車体と左右の走行装置を設定する画面</span><a class="headerlink" href="#id21" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id22">
+<caption><span class="caption-number">表 13 </span><span class="caption-text">車体と履帯</span><a class="headerlink" href="#id22" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>シャーシの質量</p></td>
+<td><p>車体本体の質量です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>シャーシの色</p></td>
+<td><p>車体本体の表示色です。</p></td>
+</tr>
+<tr class="row-even"><td><p>シャーシの寸法</p></td>
+<td><p>X、Y、Z方向の長さを指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>トラックの質量</p></td>
+<td><p>履帯部分の質量です。</p></td>
+</tr>
+<tr class="row-even"><td><p>トラックの色</p></td>
+<td><p>履帯の表示色です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>半径</p></td>
+<td><p>車輪の半径です。</p></td>
+</tr>
+<tr class="row-even"><td><p>幅</p></td>
+<td><p>履帯の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ホイールベース</p></td>
+<td><p>前後の車輪の中心間の距離です。</p></td>
+</tr>
+<tr class="row-even"><td><p>サブトラックの半径</p></td>
+<td><p>補助履帯の前端と後端の車輪の半径を指定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>サブトラックの幅</p></td>
+<td><p>補助履帯の幅です。</p></td>
+</tr>
+<tr class="row-even"><td><p>サブトラックのホイールベース</p></td>
+<td><p>補助履帯の両端の車輪の中心間の距離です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>スペーサの寸法</p></td>
+<td><p>補助履帯と主履帯との間に取り付ける部品の寸法です。</p></td>
+</tr>
+<tr class="row-even"><td><p>AGXを有効にする</p></td>
+<td><p>AGX 用のベルトを使用します。対応するシミュレータの環境で使います。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ノード数</p></td>
+<td><p>履帯を構成する部品の数です。</p></td>
+</tr>
+<tr class="row-even"><td><p>ノードの幅</p></td>
+<td><p>各部品の幅です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>凹部の厚さ</p></td>
+<td><p>履帯の薄い部分の厚さです。</p></td>
+</tr>
+<tr class="row-even"><td><p>凸部の厚さ</p></td>
+<td><p>突起を含む部分の厚さです。</p></td>
+</tr>
+<tr class="row-odd"><td><p>凸部の周期</p></td>
+<td><p>いくつの部品ごとに突起を配置するかを指定します。</p></td>
+</tr>
+<tr class="row-even"><td><p>テンション</p></td>
+<td><p>履帯の張りを調整します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ヒンジの摩擦</p></td>
+<td><p>隣り合う部品の回転に対する抵抗を調整します。</p></td>
+</tr>
+<tr class="row-even"><td><p>法線力</p></td>
+<td><p>摩擦の計算に用いる力です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>コンプライアンス</p></td>
+<td><p>力を受けたときの変形のしやすさを表します。</p></td>
+</tr>
+<tr class="row-even"><td><p>減衰</p></td>
+<td><p>振動の収まり方を調整します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>マージ閾値</p></td>
+<td><p>履帯と車輪を一体として扱う条件です。</p></td>
+</tr>
+<tr class="row-even"><td><p>スプリット閾値</p></td>
+<td><p>一体として扱っていた部分を分離する条件です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>インポート</p></td>
+<td><p>YAMLファイルから作成条件を読み込みます。</p></td>
+</tr>
+<tr class="row-even"><td><p>エクスポート</p></td>
+<td><p>作成条件をYAMLファイルに保存します。ボディファイルは別途保存してください。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id31" role="doc-backlink">リンクのイナーシャを調べる</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id23">
+<img alt="干渉形状を使った質量特性の計算" src="../_images/inertia.png" />
+<figcaption>
+<p><span class="caption-number">図 8 </span><span class="caption-text">干渉形状を使った質量特性の計算</span><a class="headerlink" href="#id23" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p>ツリーでボディを右クリックし「イナーシャを計算」を選びます。</p></li>
+<li><p>リンクを選び、正の質量を指定します。干渉形状と寸法を確認し、材料は加算、くり抜く部分は減算にします。</p></li>
+<li><p>「計算」で体積、密度、重心位置、慣性テンソルを確認します。「コピー」で結果を取り出します。</p></li>
+</ol>
+</section>
+<section id="id9">
+<h2><a class="toc-backref" href="#id32" role="doc-backlink">ボディ形式を変換する</a><a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<p>ボディを右クリックして「フォーマット変換」を選びます。対象の一覧と変換先（Version 1.0 または 2.0）を確認し、最初は上書きを外して変換します。メッセージビューで変換・変更なし・失敗の件数を確認します。UTF-8 の単一文書を使用します。変換先で保持できない項目や重複キーがある場合は元のファイルを確認します。</p>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id33" role="doc-backlink">寸法を決めるときの目安</a><a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id24">
+<caption><span class="caption-number">表 14 </span><span class="caption-text">新規作成時の代表値と入力範囲</span><a class="headerlink" href="#id24" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 31.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>入力範囲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>直管の長さ</p></td>
+<td><p>1 m</p></td>
+<td><p>0.01～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>直管の内径</p></td>
+<td><p>0.03 m</p></td>
+<td><p>0.01～1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>直管の外径</p></td>
+<td><p>0.05 m</p></td>
+<td><p>0.01～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>直管の開口角度</p></td>
+<td><p>0度</p></td>
+<td><p>0～359度</p></td>
+</tr>
+<tr class="row-even"><td><p>曲がりパイプの曲げ半径</p></td>
+<td><p>0.5 m</p></td>
+<td><p>0.01～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>曲がりパイプの曲げ角度</p></td>
+<td><p>90度</p></td>
+<td><p>1～360度</p></td>
+</tr>
+<tr class="row-even"><td><p>直管の内側のきざみ角度</p></td>
+<td><p>30度</p></td>
+<td><p>1～120度</p></td>
+</tr>
+<tr class="row-odd"><td><p>直管の外側のきざみ角度</p></td>
+<td><p>30度</p></td>
+<td><p>1～120度</p></td>
+</tr>
+<tr class="row-even"><td><p>曲がりパイプの曲げきざみ角度</p></td>
+<td><p>30度</p></td>
+<td><p>1～120度</p></td>
+</tr>
+<tr class="row-odd"><td><p>曲がりパイプのきざみ角度</p></td>
+<td><p>30度</p></td>
+<td><p>1～120度</p></td>
+</tr>
+<tr class="row-even"><td><p>スロープの幅</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>スロープの高さ</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>スロープの長さ</p></td>
+<td><p>1 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>階段の踏み面</p></td>
+<td><p>0.15 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>階段幅</p></td>
+<td><p>0.75 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>階段の蹴上げ</p></td>
+<td><p>0.23 m</p></td>
+<td><p>0.001～1000 m</p></td>
+</tr>
+<tr class="row-even"><td><p>階段の段数</p></td>
+<td><p>10</p></td>
+<td><p>1～9999</p></td>
+</tr>
+<tr class="row-odd"><td><p>グレーチングの横方向の格子数</p></td>
+<td><p>50</p></td>
+<td><p>0～1000</p></td>
+</tr>
+<tr class="row-even"><td><p>グレーチングの縦方向の格子数</p></td>
+<td><p>5</p></td>
+<td><p>0～1000</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>慣性の計算は干渉形状の箱、球、円柱を確認します。表示用の形状しかないリンクでは計算できません。変換で元ファイルを残すと、例えば robot.body の変換先は robotv2.body です。</p>
+</div>
+</section>
+<section id="id11">
+<h2><a class="toc-backref" href="#id34" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<p>保存後に形が変わらない場合は、保存したファイルを読み込み直します。見つからないときはチェックと視点、寸法の単位を確認します。</p>
+<p>関連項目　<a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEditプラグイン</span></a> ・ <a class="reference internal" href="body-contact-plugin.html"><span class="doc">BodyContactプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/body-generator-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEditプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="index.html" title="プラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">BodyGeneratorプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

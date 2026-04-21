@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TaskEditプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="WRSUtilプラグイン" href="wrs-util-plugin.html" />
+    <link rel="prev" title="SimpleColliderプラグイン" href="simple-collider-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="wrs-util-plugin.html" title="WRSUtilプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">TaskEditプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="taskedit">
+<span id="index-0"></span><h1>TaskEditプラグイン<a class="headerlink" href="#taskedit" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id14">TaskEditプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id15">通過点と得点を設定する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id16">TaskEditプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id17">既存の姿勢を使う</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id18">得点と時刻を大きく表示する</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id19">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">TaskEditプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>コース上に通過点を設け、どこを何秒で通過したかを記録します。例えば最初の門に 10 点、ゴールに 20 点を設定します。</p>
+<p>本プラグインはBody、SimpleColliderプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">通過点と得点を設定する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankの車体に対応するリンクはCHASSISです。このリンクの原点が領域に入った時点で得点が加算されます。</p>
+<p>ワールドのマルチコライダで「チェックポイント」を選び、シミュレータの下に「ポイントシミュレータアイテム」を追加します。</p>
+<ol class="arabic simple">
+<li><p>通過点を２個作って Gate と Goal と名付けます。位置はそれぞれ <code class="docutils literal notranslate"><span class="pre">-2</span> <span class="pre">-0.5</span> <span class="pre">0.106</span></code> と <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">-0.5</span> <span class="pre">0.106</span></code> 、サイズはどちらも <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">1</span> <span class="pre">1</span></code> とします。</p></li>
+<li><p>「チェックポイント」ビューを表示し、名前と得点を確認します。ポイントシミュレータの対象ボディにTank、対象リンクにCHASSISを指定します。</p></li>
+<li><p>ツリーで Gate を Goal より上にし、順に採点する設定をオンにします。</p></li>
+<li><p>実行し、Gate、Goal の順に通ります。到達の表示と通過時刻、合計 30 点を確認します。</p></li>
+</ol>
+<figure class="align-center" id="id8">
+<img alt="チェックポイントビューの列。通過点を追加する前の状態です。" src="../_images/CheckpointEditView.png" />
+<figcaption>
+<p><span class="caption-number">図 13 </span><span class="caption-text">チェックポイントビューの列。通過点を追加する前の状態です。</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id9">
+<img alt="対象と制限時間を設定するプロパティ" src="../_images/PointSimulatorItem.png" />
+<figcaption>
+<p><span class="caption-number">図 14 </span><span class="caption-text">対象と制限時間を設定するプロパティ</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">TaskEditプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 19 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>得点</p></td>
+<td><p>領域ごとの配点です。0 以上を指定します。実行中は編集できません。</p></td>
+</tr>
+<tr class="row-odd"><td><p>対象ボディ</p></td>
+<td><p>特定の機体名、またはすべての可動ボディを選びます。重複する名前は変更します。</p></td>
+</tr>
+<tr class="row-even"><td><p>対象リンク</p></td>
+<td><p>未指定ならルートリンクです。先端だけで判定したい場合はそのリンクを選びます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>アイテムツリー順に採点</p></td>
+<td><p>先の通過点から順番に判定します。自由な順番なら外します。</p></td>
+</tr>
+<tr class="row-even"><td><p>制限時間</p></td>
+<td><p>秒単位です。0 は無制限です。時間を超えた後の得点と計算の停止を混同しないようにします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>選択したチェックポイントのみ</p></td>
+<td><p>対象を絞って編集するときに使います。</p></td>
+</tr>
+<tr class="row-even"><td><p>名前</p></td>
+<td><p>チェックポイントとして使用しているアイテムの名前です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>状態</p></td>
+<td><p>対象のリンクがチェックポイントに到達したかどうかを示します。</p></td>
+</tr>
+<tr class="row-even"><td><p>通過時刻</p></td>
+<td><p>チェックポイントに到達したときのシミュレーション時刻を秒単位で表示します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">既存の姿勢を使う</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>同じワールドのボディを選んで通過点の右クリックメニューから「ボディ位置を保存」を使うと、ルートリンクの位置と姿勢を通過点へ写せます。「ボディ位置を復元」は逆にボディを動かします。停止してから操作します。</p>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">得点と時刻を大きく表示する</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>「LCDスコア」と「LCDタイム」をビュー一覧から開きます。LCDタイムの「表示モード」でタイム（経過時間）とタイマ（タイムバーの最大時刻から現在時刻を引いた残り時間）を切り替えます。「オプション」-「Interval Timer」の 3 秒、5 秒、10 秒は開始までのカウントダウンです。停止後にも再開始するため、１回だけ試すときはオフにします。</p>
+<figure class="align-center" id="id11">
+<img alt="上から見た通過例。丸は判定に使うリンク原点、線はその移動経路です。" src="../_images/gates.svg" /><figcaption>
+<p><span class="caption-number">図 15 </span><span class="caption-text">上から見た通過例。丸は判定に使うリンク原点、線はその移動経路です。</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 20 </span><span class="caption-text">採点の境界条件</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>得点の初期値</p></td>
+<td><p>１か所 1 点です。ビューでは 0～1000000000 で指定できます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>同じ場所の再通過</p></td>
+<td><p>一度到達した点は、同じ実行中に再加算されません。</p></td>
+</tr>
+<tr class="row-even"><td><p>制限時刻と同じ時刻</p></td>
+<td><p>ちょうど制限時刻まで採点します。その後は判定を行わず、シミュレーション自体は続きます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>車体の一部が箱に触れても原点が外なら得点しません。順番、対象リンク、制限時間の順で切り分けます。</p>
+<figure class="align-center" id="id13">
+<img alt="LCDタイムの初期表示" src="../_images/LCDTimeView.png" />
+<figcaption>
+<p><span class="caption-number">図 16 </span><span class="caption-text">LCDタイムの初期表示</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>関連項目　<a class="reference internal" href="simple-collider-plugin.html"><span class="doc">SimpleColliderプラグイン</span></a> ・ <a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEditプラグイン</span></a> ・ <a class="reference internal" href="wrs-util-plugin.html"><span class="doc">WRSUtilプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/task-edit-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="wrs-util-plugin.html" title="WRSUtilプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">TaskEditプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

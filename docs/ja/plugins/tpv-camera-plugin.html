@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TPVCameraプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=92efeca0" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="OpenALプラグイン" href="openal-plugin.html" />
+    <link rel="prev" title="VFXプラグイン" href="vfx-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="openal-plugin.html" title="OpenALプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="vfx-plugin.html" title="VFXプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">TPVCameraプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="tpvcamera">
+<span id="index-0"></span><h1>TPVCameraプラグイン<a class="headerlink" href="#tpvcamera" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id8">TPVCameraプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">機体の後ろから追いかけて見る</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">TPVCameraプラグインの設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id11">動作上の注意</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">TPVCameraプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>ボディに追従するカメラを使い、旋回中にも機体と周囲の位置関係が分かるようにします。</p>
+<p>本プラグインはBodyプラグインに依存しています。</p>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">機体の後ろから追いかけて見る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankを後方から見た状態で走行させてみましょう。カメラの取り付け先としてTankのボディアイテムを選択します。</p>
+<p>ボディ同期カメラアイテムを右クリックし「TPVの設定」を選びます。</p>
+<ol class="arabic simple">
+<li><p>追いかけたいボディの下にボディ同期カメラを置き、シーンビューのカメラ選択でそのカメラを選びます。</p></li>
+<li><p>設定で「TPV表示」を有効にします。距離を調整して機体全体を画面に入れます。</p></li>
+<li><p>仰角を上げ、床と機体の両方が見える位置を探します。周回角度を変えて側面も確かめます。</p></li>
+<li><p>機体を旋回させて追従を確認します。正面の基準へ戻すには「視点を中央に戻す」を押します。</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<img alt="ボディ同期カメラごとの追従設定" src="../_images/tpv.png" />
+<figcaption>
+<p><span class="caption-number">図 33 </span><span class="caption-text">ボディ同期カメラごとの追従設定</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">TPVCameraプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 39 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TPV表示</p></td>
+<td><p>対象の同期カメラで追従表示を切り替えます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>機体の向きに滑らかに追従</p></td>
+<td><p>急旋回時の視点の変化を緩やかにします。</p></td>
+</tr>
+<tr class="row-even"><td><p>カメラと機体の間の物体を非表示</p></td>
+<td><p>手前の物体を描く範囲から外します。物体そのものは残ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>距離 [m]</p></td>
+<td><p>0.1～100。大きくするほど離れます。</p></td>
+</tr>
+<tr class="row-even"><td><p>仰角 [deg]</p></td>
+<td><p>−75～80。上から見るときは正の値にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>周回角度 [deg]</p></td>
+<td><p>−180～180。機体の周りを回り込む角度です。</p></td>
+</tr>
+<tr class="row-even"><td><p>画角 [deg]</p></td>
+<td><p>15～110。同じ距離でも大きいほど広く写ります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>視点を中央に戻す</p></td>
+<td><p>周回角度を 0 度に戻します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>設定が見つからない場合はカメラの親を確認します。画像ビューのセンサ映像と、シーンビューで選んだ観察用カメラは別々です。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>画面の初期値は距離 1 m、仰角 15 度、周回角度 0 度、画角 45 度です。TPV表示と滑らかな追従はオフ、手前を隠す設定はオンです。</p>
+</div>
+<p>関連項目　<a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEditプラグイン</span></a> ・ <a class="reference internal" href="device-tuner-plugin.html"><span class="doc">DeviceTunerプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/tpv-camera-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプルプラグイン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="openal-plugin.html" title="OpenALプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="vfx-plugin.html" title="VFXプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">TPVCameraプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>
