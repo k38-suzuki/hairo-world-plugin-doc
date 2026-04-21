@@ -1,0 +1,12 @@
+templates_path = ['_templates']
+project = 'HAIROWorld Plugin Manual'
+language = 'en'
+html_theme = 'nature'
+html_title = 'HAIROWorld Development Documentation'
+html_static_path = ['_static']
+html_css_files = ['guide.css']
+html_search_language = 'en'
+html_theme_options = {'globaltoc_maxdepth': 2, 'globaltoc_collapse': True}
+html_sidebars = {'**': ['language.html', 'globaltoc.html', 'searchbox.html']}
+numfig = True
+numfig_format = {'figure': 'Fig. %s', 'table': 'Table %s', 'code-block': 'Listing %s'}
