@@ -114,11 +114,17 @@
 <tr class="row-odd"><td><p>BUILD_KINOVA_SAMPLES</p></td>
 <td><p>Provides joystick control examples for Gen2, Gen3 and Gen3lite.</p></td>
 </tr>
-<tr class="row-even"><td><p>BUILD_CPR_SAMPLES</p></td>
-<td><p>Provides the Clearpath Robotics models.</p></td>
+<tr class="row-even"><td><p>BUILD_VISUAL_MARKER_PLUGIN</p></td>
+<td><p>Display QR codes and ArUco markers. Requires OpenCV.</p></td>
+</tr>
+<tr class="row-odd"><td><p>BUILD_WRS_SESSION_EXTENSION_PLUGIN</p></td>
+<td><p>Save marker lists with session data. Requires VisualMarker.</p></td>
+</tr>
+<tr class="row-even"><td><p>BUILD_PYTHON_EXTENSION_PLUGIN</p></td>
+<td><p>Build PythonTank. Requires ENABLE_PYTHON and nanobind.</p></td>
 </tr>
 <tr class="row-odd"><td><p>BUILD_NARREC_SAMPLES</p></td>
-<td><p>Provides the NARREC environment models.</p></td>
+<td><p>Provides MockupStairs and RobotTestPool. Off by default.</p></td>
 </tr>
 <tr class="row-even"><td><p>BUILD_SCENE_EFFECTS_PLUGIN</p></td>
 <td><p>Builds the scene effects required by the WRS packages.</p></td>
@@ -131,7 +137,7 @@
 </section>
 <section id="locating-a-plugin">
 <h2>Locating a plugin<a class="headerlink" href="#locating-a-plugin" title="Link to this heading">¶</a></h2>
-<p>Check the Message View for plugin loading messages at startup. Body Generator appears in the Tools menu, for example, while Device Tuner is available when you right-click a body. If the command is missing, check the build settings below.</p>
+<p>Check the Message View for plugin loading messages at startup. Body Generator appears in the Tools menu, for example, while Device Tuner is available when you right-click a body.</p>
 </section>
 <section id="building-from-source">
 <h2>Building from source<a class="headerlink" href="#building-from-source" title="Link to this heading">¶</a></h2>
@@ -146,292 +152,41 @@ build/bin/choreonoid<span class="w"> </span>sample/SimpleController/Tank.cnoid
 <p>To include an optional feature, add its switch to the CMake command in the form <code class="docutils literal notranslate"><span class="pre">-DNAME=ON</span></code> and rebuild. Install the required libraries first. Building a single plugin target may leave out the models and controllers needed by the project.</p>
 </div>
 </section>
-<section id="plugin-settings">
-<h2>Plugin settings<a class="headerlink" href="#plugin-settings" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 3 </span><span class="caption-text">Files and views</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/file-browser-plugin.html"><span class="doc">FileBrowser Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/system-ui-plugin.html"><span class="doc">SystemUI Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Choreonoid core</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/resource-monitor-plugin.html"><span class="doc">ResourceMonitor Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/world-edit-plugin.html"><span class="doc">WorldEdit Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/tpv-camera-plugin.html"><span class="doc">TPVCamera Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 4 </span><span class="caption-text">Bodies and regions</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/body-generator-plugin.html"><span class="doc">BodyGenerator Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/simple-collider-plugin.html"><span class="doc">SimpleCollider Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/cfd-plugin.html"><span class="doc">CFD Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body, SimpleCollider</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/vfx-plugin.html"><span class="doc">VFX Plugin</span></a></p></td>
-<td><p>BUILD_GL_VISION_SIMULATOR_PLUGIN</p></td>
-<td><p>Body, GLVisionSimulator, SimpleCollider</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/netem-plugin.html"><span class="doc">Netem Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body, SimpleCollider</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openal-plugin.html"><span class="doc">OpenAL Plugin</span></a></p></td>
-<td><p>BUILD_OPEN_AL_PLUGIN</p></td>
-<td><p>Body, CFD</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 5 </span><span class="caption-text">Experiments and recording</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/task-edit-plugin.html"><span class="doc">TaskEdit Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body, SimpleCollider</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/wrs-util-plugin.html"><span class="doc">WRSUtil Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/motion-capture-plugin.html"><span class="doc">MotionCapture Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Table 6 </span><span class="caption-text">Input and control</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joystick-adapter-plugin.html"><span class="doc">JoystickAdapter Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/joystick-action-plugin.html"><span class="doc">JoystickAction Plugin</span></a></p></td>
-<td><p>BUILD_HAIRO_WORLD_PLUGIN</p></td>
-<td><p>Choreonoid core</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/pytorch-plugin.html"><span class="doc">PyTorch Plugin</span></a></p></td>
-<td><p>BUILD_PYTORCH_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Table 7 </span><span class="caption-text">Samples for robots and measurement</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/device-tuner-plugin.html"><span class="doc">DeviceTuner Plugin</span></a></p></td>
-<td><p>BUILD_DEVICE_TUNER_SAMPLE</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/aero-effects-plugin.html"><span class="doc">AeroEffects Plugin</span></a></p></td>
-<td><p>BUILD_AERO_EFFECTS_PLUGIN</p></td>
-<td><p>Body, CFD</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/lift-sample-plugin.html"><span class="doc">LiftSample Plugin</span></a></p></td>
-<td><p>BUILD_LIFT_SAMPLE</p></td>
-<td><p>Body, CFD</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/unsteady-flow-plugin.html"><span class="doc">UnsteadyFlow Plugin</span></a></p></td>
-<td><p>BUILD_UNSTEADY_FLOW_SAMPLE</p></td>
-<td><p>Body, CFD</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/joint-planner-plugin.html"><span class="doc">JointPlanner Plugin</span></a></p></td>
-<td><p>BUILD_JOINT_PLANNER_PLUGIN</p></td>
-<td><p>Body, OMPL</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/frechet-distance-plugin.html"><span class="doc">FrechetDistance Plugin</span></a></p></td>
-<td><p>BUILD_FRECHET_DISTANCE_SAMPLE</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/radio-sample-plugin.html"><span class="doc">RadioSample</span></a></p></td>
-<td><p>BUILD_RADIO_SAMPLE</p></td>
-<td><p>Body, SimpleCollider</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/phits-plugin.html"><span class="doc">PHITS Plugin</span></a></p></td>
-<td><p>BUILD_PHITS_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Table 8 </span><span class="caption-text">Samples for peripherals and services</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 31.0%" />
-<col style="width: 44.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Plugin</p></th>
-<th class="head"><p>Build option</p></th>
-<th class="head"><p>Required plugins</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/ally-plugin.html"><span class="doc">Ally Plugin</span></a></p></td>
-<td><p>BUILD_ALLY_PLUGIN</p></td>
-<td><p>JoystickAdapter</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/openxr-plugin.html"><span class="doc">OpenXR Plugin</span></a></p></td>
-<td><p>BUILD_OPEN_XR_PLUGIN</p></td>
-<td><p>Choreonoid core</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/zbar-plugin.html"><span class="doc">ZBar Plugin</span></a></p></td>
-<td><p>BUILD_ZBAR_PLUGIN</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/icon-preview-plugin.html"><span class="doc">IconPreview Plugin</span></a></p></td>
-<td><p>BUILD_ICON_PREVIEW_SAMPLE</p></td>
-<td><p>Body</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../plugins/s3-client-plugin.html"><span class="doc">S3Client Plugin</span></a></p></td>
-<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
-<td><p>Choreonoid core</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../plugins/s3-sample1-plugin.html"><span class="doc">S3Sample1 Plugin</span></a></p></td>
-<td><p>BUILD_S3_CLIENT_PLUGIN</p></td>
-<td><p>S3Client</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="additional-requirements">
-<h2>Additional requirements<a class="headerlink" href="#additional-requirements" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-number">Table 9 </span><span class="caption-text">Libraries and runtime requirements</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 31.0%" />
-<col style="width: 69.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Feature</p></th>
-<th class="head"><p>Requirement</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>VFX</p></td>
-<td><p>Enable BUILD_GL_VISION_SIMULATOR_PLUGIN.</p></td>
-</tr>
-<tr class="row-odd"><td><p>PHITS</p></td>
-<td><p>For the Tank examples, enable BUILD_GL_VISION_SIMULATOR_PLUGIN and BUILD_PHITS_SAMPLES. External calculations require a separate runtime.</p></td>
-</tr>
-<tr class="row-even"><td><p>QAD</p></td>
-<td><p>Enable ENABLE_QAD and BUILD_QAD_SAMPLES.</p></td>
-</tr>
-<tr class="row-odd"><td><p>JointPlanner</p></td>
-<td><p>Install OMPL and enable BUILD_OMPL_PLUGIN.</p></td>
-</tr>
-<tr class="row-even"><td><p>Netem</p></td>
-<td><p>On Linux, install iproute2, polkit, Python 3 and the Netem helper.</p></td>
-</tr>
-<tr class="row-odd"><td><p>OpenAL</p></td>
-<td><p>Install the OpenAL development libraries on a UNIX-like system.</p></td>
-</tr>
-<tr class="row-even"><td><p>PyTorch</p></td>
-<td><p>Install LibTorch and set PYTORCH_DIR.</p></td>
-</tr>
-<tr class="row-odd"><td><p>SpotRL</p></td>
-<td><p>Enabling BUILD_PYTORCH_PLUGIN also provides the Spot model.</p></td>
-</tr>
-<tr class="row-even"><td><p>OpenXR</p></td>
-<td><p>Use Linux with X11, OpenGL, GLX and OpenXR. The virtual headset also uses Monado.</p></td>
-</tr>
-<tr class="row-odd"><td><p>S3Client</p></td>
-<td><p>Install AWS CLI v2.</p></td>
-</tr>
-<tr class="row-even"><td><p>S3Sample1</p></td>
-<td><p>Provide a separate storage service.</p></td>
-</tr>
-<tr class="row-odd"><td><p>ZBar</p></td>
-<td><p>Install zbarimg on a UNIX-like system.</p></td>
-</tr>
-<tr class="row-even"><td><p>Ally</p></td>
-<td><p>Requires Linux.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="setup-scripts">
 <h2>Setup scripts<a class="headerlink" href="#setup-scripts" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">misc/script/</span></code> directory contains install-openal-dev.sh, install-libtorch.sh, install-openxr-ubuntu.sh, install-aws-cli-v2.sh and install-netem-helper.sh. Check the supported operating system and the changes each script makes. Ask your administrator to install the components you need.</p>
+<p>Run the commands you need from the <code class="docutils literal notranslate"><span class="pre">misc/script/</span></code> directory of the plugin collection.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Setup scripts by feature</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">./install-openal-dev.sh</span></code></p></td>
+<td><p>Install the OpenAL and ALUT development libraries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">./install-opencv-dev.sh</span></code></p></td>
+<td><p>Install the OpenCV development packages for VisualMarker (libopencv-dev and libopencv-contrib-dev).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">./install-libtorch.sh</span></code></p></td>
+<td><p>Set up LibTorch for PyTorch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">./install-aws-cli-v2.sh</span></code></p></td>
+<td><p>Install AWS CLI v2 for S3Client.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">./install-rustfs.sh</span></code></p></td>
+<td><p>Install RustFS as a local storage server for S3Sample1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">./install-netem-helper.sh</span></code></p></td>
+<td><p>Install the helper that Netem uses to change network conditions. This requires administrator privileges.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 
@@ -452,8 +207,6 @@ build/bin/choreonoid<span class="w"> </span>sample/SimpleController/Tank.cnoid
 <li class="toctree-l2"><a class="reference internal" href="#build-settings-for-exercises-and-samples">Build settings for exercises and samples</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#locating-a-plugin">Locating a plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#building-from-source">Building from source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#plugin-settings">Plugin settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#additional-requirements">Additional requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#setup-scripts">Setup scripts</a></li>
 </ul>
 </li>

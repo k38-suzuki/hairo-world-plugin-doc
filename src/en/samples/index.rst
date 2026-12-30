@@ -1,7 +1,7 @@
 Samples
 ==================================================
 
-This chapter covers the examples in the ``sample`` directory. Before building Choreonoid, enable the CMake options for the examples you want to try. See :doc:`/install/index` for the options and dependencies.
+This chapter covers the examples in the ``sample`` directory. Before building Choreonoid, enable the CMake options for the examples you want to try.
 
 .. toctree::
    :maxdepth: 2

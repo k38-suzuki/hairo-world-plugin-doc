@@ -15,7 +15,7 @@ Enabling plugins
 
 When configuring Choreonoid with CMake, leave ``BUILD_HAIRO_WORLD_PLUGIN`` set to **ON**. This is the default.
 
-Some plugins have their own switches. For example, to play sounds with OpenAL, install the OpenAL development library and set ``BUILD_OPEN_AL_PLUGIN`` to **ON** before building. See the plugin tables in :doc:`/install/index` and the individual plugin pages for build options and prerequisites.
+Some plugins have their own switches. For example, to play sounds with OpenAL, install the OpenAL development library and set ``BUILD_OPEN_AL_SAMPLE`` to **ON** before building.
 
 Where Choreonoid looks for plugins
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

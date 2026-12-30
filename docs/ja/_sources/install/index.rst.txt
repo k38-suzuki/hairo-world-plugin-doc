@@ -78,10 +78,14 @@ Makefileが生成されたら、ビルドディレクトリで次のコマンド
      - SpotとSpotArmの操縦例を用意します。
    * - BUILD_KINOVA_SAMPLES
      - Gen2、Gen3、Gen3liteの操縦例を用意します。
-   * - BUILD_CPR_SAMPLES
-     - Clearpath Roboticsのモデルを用意します。
+   * - BUILD_VISUAL_MARKER_PLUGIN
+     - QRコードとArUcoマーカを表示します。OpenCVが必要です。
+   * - BUILD_WRS_SESSION_EXTENSION_PLUGIN
+     - VisualMarkerと併用してセッションにマーカリストを保存します。
+   * - BUILD_PYTHON_EXTENSION_PLUGIN
+     - PythonTankを用意します。ENABLE_PYTHONとnanobindが必要です。
    * - BUILD_NARREC_SAMPLES
-     - NARRECの環境モデルを用意します。
+     - MockupStairsとRobotTestPoolを用意します（初期値はOFF）。
    * - BUILD_SCENE_EFFECTS_PLUGIN
      - WRSの競技パッケージが参照するシーン効果を組み込みます。
    * - BUILD_WRS2018
@@ -90,7 +94,7 @@ Makefileが生成されたら、ビルドディレクトリで次のコマンド
 機能が見つからない場合
 --------------------------
 
-まずメッセージビューで起動時のプラグイン読み込み結果を確認します。たとえば「ボディジェネレータ」は「ツール」にあります。一方、デバイスの調整はボディを右クリックしたときだけ表示されます。目的の機能がないときは下表のビルド設定を確認します。
+まずメッセージビューで起動時のプラグイン読み込み結果を確認します。たとえば「ボディジェネレータ」は「ツール」にあります。一方、デバイスの調整はボディを右クリックしたときだけ表示されます。
 
 ソースから用意する場合
 --------------------------
@@ -105,192 +109,28 @@ Ubuntu で Choreonoid 本体のビルド環境が準備済みの場合の例で�
 
 .. note::
 
-   追加機能は表の変数を -D変数名=ON の形で cmake の設定に加え、ビルドをやり直します。ライブラリがない場合は先に準備します。指定したプラグインだけをビルドすると、モデルやコントローラがまだ作成されていない場合があります。
-
-プラグイン別の設定
-----------------------
-
-.. list-table:: ファイルと画面
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/file-browser-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/system-ui-plugin`
-     - 共通設定
-     - 本体
-   * - :doc:`/plugins/resource-monitor-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/world-edit-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/tpv-camera-plugin`
-     - 共通設定
-     - Body
-
-.. list-table:: ボディと領域
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/body-generator-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/simple-collider-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/cfd-plugin`
-     - 共通設定
-     - Body、SimpleCollider
-   * - :doc:`/plugins/vfx-plugin`
-     - BUILD_GL_VISION_SIMULATOR_PLUGIN
-     - Body、GLVisionSimulator、SimpleCollider
-   * - :doc:`/plugins/netem-plugin`
-     - 共通設定
-     - Body、SimpleCollider
-   * - :doc:`/plugins/openal-plugin`
-     - BUILD_OPEN_AL_PLUGIN
-     - Body、CFD
-
-.. list-table:: 実験と記録
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/task-edit-plugin`
-     - 共通設定
-     - Body、SimpleCollider
-   * - :doc:`/plugins/wrs-util-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/motion-capture-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/motion-log-plugin`
-     - 共通設定
-     - Body
-
-.. list-table:: 入力と制御
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/joystick-adapter-plugin`
-     - 共通設定
-     - Body
-   * - :doc:`/plugins/joystick-action-plugin`
-     - 共通設定
-     - 本体
-   * - :doc:`/plugins/pytorch-plugin`
-     - BUILD_PYTORCH_PLUGIN
-     - Body
-
-.. list-table:: サンプル ― 機体と計測
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/device-tuner-plugin`
-     - BUILD_DEVICE_TUNER_SAMPLE
-     - Body
-   * - :doc:`/plugins/aero-effects-plugin`
-     - BUILD_AERO_EFFECTS_PLUGIN
-     - Body、CFD
-   * - :doc:`/plugins/lift-sample-plugin`
-     - BUILD_LIFT_SAMPLE
-     - Body、CFD
-   * - :doc:`/plugins/unsteady-flow-plugin`
-     - BUILD_UNSTEADY_FLOW_SAMPLE
-     - Body、CFD
-   * - :doc:`/plugins/joint-planner-plugin`
-     - BUILD_JOINT_PLANNER_PLUGIN
-     - Body、OMPL
-   * - :doc:`/plugins/frechet-distance-plugin`
-     - BUILD_FRECHET_DISTANCE_SAMPLE
-     - Body
-   * - :doc:`/plugins/radio-sample-plugin`
-     - BUILD_RADIO_SAMPLE
-     - Body、SimpleCollider
-   * - :doc:`/plugins/phits-plugin`
-     - BUILD_PHITS_PLUGIN
-     - Body
-
-.. list-table:: サンプル ― 周辺機器とサービス
-   :header-rows: 1
-   :widths: 25 31 44
-
-   * - プラグイン
-     - 有効にする項目
-     - 必要な機能
-   * - :doc:`/plugins/ally-plugin`
-     - BUILD_ALLY_PLUGIN
-     - JoystickAdapter
-   * - :doc:`/plugins/openxr-plugin`
-     - BUILD_OPEN_XR_PLUGIN
-     - 本体
-   * - :doc:`/plugins/zbar-plugin`
-     - BUILD_ZBAR_PLUGIN
-     - Body
-   * - :doc:`/plugins/icon-preview-plugin`
-     - BUILD_ICON_PREVIEW_SAMPLE
-     - Body
-   * - :doc:`/plugins/s3-client-plugin`
-     - BUILD_S3_CLIENT_PLUGIN
-     - 本体
-   * - :doc:`/plugins/s3-sample1-plugin`
-     - BUILD_S3_CLIENT_PLUGIN
-     - S3Client
-
-追加で準備するもの
-----------------------
-
-.. list-table:: 外部機能と環境
-   :header-rows: 1
-   :widths: 31 69
-
-   * - 項目
-     - 説明
-   * - VFX
-     - BUILD_GL_VISION_SIMULATOR_PLUGINを有効にします。
-   * - PHITS
-     - Tankの例ではBUILD_GL_VISION_SIMULATOR_PLUGINとBUILD_PHITS_SAMPLESを有効にします。外部計算には別途実行環境が必要です。
-   * - QAD
-     - ENABLE_QADとBUILD_QAD_SAMPLESを有効にします。
-   * - JointPlanner
-     - BUILD_OMPL_PLUGIN と OMPL を用意します。
-   * - Netem
-     - Linux の iproute2、polkit、Python 3、専用ヘルパーを使います。
-   * - OpenAL
-     - UNIX 系で OpenAL の開発用ライブラリを用意します。
-   * - PyTorch
-     - LibTorchを用意し、PYTORCH_DIRを設定します。
-   * - SpotRL
-     - BUILD_PYTORCH_PLUGIN を有効にすると、Spotのモデルも利用できます。
-   * - OpenXR
-     - Linux で X11、OpenGL、GLX、OpenXR。仮想機器では Monado も使用します。
-   * - S3Client
-     - AWS CLI v2をインストールします。
-   * - S3Sample1
-     - 接続先のサービスを別途用意します。
-   * - ZBar
-     - UNIX系の環境でzbarimgを使用します。
-   * - Ally
-     - Linuxで利用できます。
+   追加機能を有効にするには、各プラグインのビルドオプションを ``-D変数名=ON`` の形で cmake の設定に加え、ビルドをやり直します。ライブラリがない場合は先に準備します。指定したプラグインだけをビルドすると、モデルやコントローラがまだ作成されていない場合があります。
 
 準備用のスクリプト
 ----------------------
 
-プラグイン集の ``misc/script/`` に install-openal-dev.sh、install-libtorch.sh、install-openxr-ubuntu.sh、install-aws-cli-v2.sh、install-netem-helper.sh があります。対象 OS と変更内容を確認し、必要なものだけを管理者と準備してください。
+プラグイン集の ``misc/script/`` ディレクトリで、利用する機能に必要なコマンドだけを実行します。
+
+.. list-table:: 機能ごとの準備用スクリプト
+   :header-rows: 1
+   :widths: 38 62
+
+   * - 実行コマンド
+     - 用途
+   * - ``./install-openal-dev.sh``
+     - OpenALとALUTの開発用ライブラリをインストールします。
+   * - ``./install-opencv-dev.sh``
+     - VisualMarker用にOpenCVの開発用パッケージ（libopencv-dev、libopencv-contrib-dev）をインストールします。
+   * - ``./install-libtorch.sh``
+     - PyTorchで使用するLibTorchを準備します。
+   * - ``./install-aws-cli-v2.sh``
+     - S3Clientで使用するAWS CLI v2をインストールします。
+   * - ``./install-rustfs.sh``
+     - S3Sample1のローカル接続先として使うRustFSをインストールします。
+   * - ``./install-netem-helper.sh``
+     - Netemで通信条件を変更するためのヘルパーを管理者権限でインストールします。
