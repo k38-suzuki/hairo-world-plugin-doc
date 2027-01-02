@@ -16,7 +16,7 @@
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
     <link rel="next" title="SimpleColliderプラグイン" href="simple-collider-plugin.html" />
-    <link rel="prev" title="BodyGeneratorプラグイン" href="body-generator-plugin.html" /> 
+    <link rel="prev" title="BodyEditプラグイン" href="body-edit-plugin.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>ナビゲーション</h3>
@@ -28,7 +28,7 @@
           <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
              accesskey="N">次へ</a> |</li>
         <li class="right" >
-          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+          <a href="body-edit-plugin.html" title="BodyEditプラグイン"
              accesskey="P">前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
@@ -46,42 +46,35 @@
 <nav class="contents local" id="id1">
 <p class="topic-title">目次</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#id2" id="id11">WorldEditプラグインの概要</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id12">ボディを一定量ずつ移動する</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id13">WorldEditプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id14">ボディライブラリに登録する</a></p></li>
-<li><p><a class="reference internal" href="#id6" id="id15">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id7">WorldEditプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id8">ワールドにモデルを配置する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id9">アセットビューのタブ</a></p></li>
 </ul>
 </nav>
 <section id="id2">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">WorldEditプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>例えばロボットを床の上で 10 cm ずつ動かし、最後に向きを 90 度変えます。ボディはロボットや床などのモデルを指します。</p>
-<p>本プラグインはBodyプラグインに依存しています。</p>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">WorldEditプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>アセットビューからモデルを配置し、インスペクタビューで姿勢やコントローラを設定します。Bodyプラグインが必要です。</p>
 </section>
 <section id="id3">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">ボディを一定量ずつ移動する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>以下では <strong>Tank.cnoid</strong> を使用します。Tankを前方に10 cm移動させた後、左に90度向きを変えてみましょう。Tankの初期位置は（−2, −0.5, 0.106）[m]で、前方はワールド座標系のX軸の正方向となっています。</p>
-<p>「表示」-「ビューの表示」から「ボディ配置」を開きます。</p>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">ワールドにモデルを配置する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>シミュレーションを停止し、アイテムツリーでTankのみを選択します。</p></li>
-<li><p>座標系を「ワールド座標」、移動量を 0.1 にして「X+」を１回押します。X座標が−2 mから−1.9 mに変わります。</p></li>
-<li><p>回転量を 90 にし「Y+」のうち回転量の行にあるボタンを押します。</p></li>
-<li><p>「ボディ座標」に変え、移動量の「X+」で移動させます。今度はワールド座標系のY座標が−0.5 mから−0.4 mに変わります。</p></li>
+<li><p>Choreonoidのソース直下で <code class="docutils literal notranslate"><span class="pre">build/bin/choreonoid</span> <span class="pre">--world-edit</span> <span class="pre">sample/SimpleController/Tank.cnoid</span></code> を実行します。</p></li>
+<li><p>Worldを選び、「アセット」タブを右クリックして「フォルダを追加」でボディファイルのあるフォルダを選択します。</p></li>
+<li><p>「モデル」で名前を検索し、床の上にモデルをドラッグします。アイテムツリーで追加されたボディを選び、「インスペクタ」で位置・姿勢を確認します。</p></li>
 </ol>
-<figure class="align-center" id="id7">
-<img alt="上の行が位置、下の行が回転の操作です。" src="../_images/BodyLocationView.png" />
-<figcaption>
-<p><span class="caption-number">図 9 </span><span class="caption-text">上の行が位置、下の行が回転の操作です。</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+<figure class="align-center" id="id5">
+<img alt="アセット モデルを検索 → シーン 床にドラッグ → インスペクタ 位置・姿勢を確認" src="../_images/WorldEdit.svg" /><figcaption>
+<p><span class="caption-number">図 11 </span><span class="caption-text">ワールドにモデルを配置する</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="id4">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">WorldEditプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-number">表 9 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">アセットビューのタブ</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 11 </span><span class="caption-text">アセットビューのタブ</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
-<col style="width: 31.0%" />
-<col style="width: 69.0%" />
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>項目</p></th>
@@ -89,79 +82,21 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>ワールド座標</p></td>
-<td><p>地面に固定した軸を使います。</p></td>
+<tr class="row-even"><td><p>モデル</p></td>
+<td><p>ダブルクリックでもワールドに追加できます。</p></td>
 </tr>
-<tr class="row-odd"><td><p>ボディ座標</p></td>
-<td><p>各ボディの向きに従います。向きの異なる複数のボディでは移動方向も異なります。</p></td>
+<tr class="row-odd"><td><p>コントローラ</p></td>
+<td><p>対象ボディを1つ選び、コントローラをダブルクリックして取り付けます。</p></td>
 </tr>
-<tr class="row-even"><td><p>移動量 [m]</p></td>
-<td><p>X、Y、Z の正負方向に１回で進む距離です。</p></td>
+<tr class="row-even"><td><p>プレハブ</p></td>
+<td><p>ボディの右クリックメニューで「プレハブとして保存」を選ぶと、後で配置できます。</p></td>
 </tr>
-<tr class="row-odd"><td><p>回転量 [deg]</p></td>
-<td><p>R は X 軸回り、P は Y 軸回り、Y は Z 軸回りの回転です。</p></td>
-</tr>
-</tbody>
-</table>
-<table class="docutils align-default" id="id9">
-<caption><span class="caption-number">表 10 </span><span class="caption-text">ボディ配置ビューの操作ボタン</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
-<colgroup>
-<col style="width: 31.0%" />
-<col style="width: 69.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>ボタン</p></th>
-<th class="head"><p>動作</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>X+／X−</p></td>
-<td><p>選択した座標系のX軸に沿って移動します。</p></td>
-</tr>
-<tr class="row-odd"><td><p>Y+／Y−（移動量の行）</p></td>
-<td><p>Y軸に沿って移動します。</p></td>
-</tr>
-<tr class="row-even"><td><p>Z+／Z−</p></td>
-<td><p>Z軸に沿って移動します。ワールド座標系では上昇、下降に対応します。</p></td>
-</tr>
-<tr class="row-odd"><td><p>R+／R−</p></td>
-<td><p>X軸まわりに回転します。これをロールと呼びます。</p></td>
-</tr>
-<tr class="row-even"><td><p>P+／P−</p></td>
-<td><p>Y軸まわりに回転します。これをピッチと呼びます。</p></td>
-</tr>
-<tr class="row-odd"><td><p>Y+／Y−（回転量の行）</p></td>
-<td><p>Z軸まわりに回転します。これをヨーと呼びます。</p></td>
+<tr class="row-odd"><td><p>ワールド</p></td>
+<td><p>テンプレートをダブルクリックして開きます。</p></td>
 </tr>
 </tbody>
 </table>
-<figure class="align-center" id="id10">
-<img alt="正面がワールドの Y 正方向を向く機体。橙色の矢印が移動方向です。" src="../_images/axes.svg" /><figcaption>
-<p><span class="caption-number">図 10 </span><span class="caption-text">正面がワールドの Y 正方向を向く機体。橙色の矢印が移動方向です。</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
-<div class="admonition note">
-<p class="admonition-title">注釈</p>
-<p>移動量は初期値 1 m、回転量は 10 度で、入力範囲はどちらも 0～9999 です。位置がロックされたボディは移動しません。移動に成功すると初期状態も更新されます。</p>
-</div>
-</section>
-<section id="id5">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">ボディライブラリに登録する</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<p>よく使うボディを登録しておくと、サムネイルを見ながら選んで別のプロジェクトにも読み込めます。</p>
-<ol class="arabic simple">
-<li><p>「表示」-「ビューの表示」-「ボディライブラリ」を開きます。</p></li>
-<li><p>「標準」タブの右側にある「+」を押し、空のフォルダーか、既存のライブラリの <code class="docutils literal notranslate"><span class="pre">index.yaml</span></code> があるフォルダーを指定します。</p></li>
-<li><p>アイテムツリーで <code class="docutils literal notranslate"><span class="pre">.body</span></code> ファイルから読み込んだボディを右クリックし、「ボディライブラリに登録」を選びます。サムネイルは自動で作成されます。</p></li>
-<li><p>ライブラリのボディをダブルクリックし、「ボディ配置」で位置と向きを調整します。</p></li>
-</ol>
-<p>複数のボディをまとめて登録するには、追加したタブを右クリックして「フォルダーを一括登録...」を選択し、ボディファイルのあるフォルダーを指定してください。登録元とライブラリの保存先には、互いに独立したフォルダーを使用します。</p>
-<p>タブの名前は右クリックメニューの「タブ名の変更...」で変更できます。タブの構成はプロジェクトに保存されます。別のプロジェクトで同じライブラリを使うには、「+」でそのライブラリのフォルダーを開いてください。</p>
-<p>ライブラリは元のボディファイルを参照します。登録後もファイルを元の場所に残してください。</p>
-</section>
-<section id="id6">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>移動と回転の両方に Y があります。横に動かしたい場合は移動量の行を使います。意図せず複数台が動いたら、選択数を１に戻します。</p>
-<p>関連項目　<a class="reference internal" href="body-generator-plugin.html"><span class="doc">BodyGeneratorプラグイン</span></a> ・ <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCameraプラグイン</span></a></p>
+<p>関連項目　<a class="reference internal" href="body-edit-plugin.html"><span class="doc">BodyEditプラグイン</span></a></p>
 </section>
 </section>
 
@@ -227,7 +162,7 @@
           <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
              >次へ</a> |</li>
         <li class="right" >
-          <a href="body-generator-plugin.html" title="BodyGeneratorプラグイン"
+          <a href="body-edit-plugin.html" title="BodyEditプラグイン"
              >前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>

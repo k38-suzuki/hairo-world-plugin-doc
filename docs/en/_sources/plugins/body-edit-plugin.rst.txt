@@ -1,6 +1,6 @@
-.. index:: BodyGenerator, Creating terrain, pipes and tracked robots
+.. index:: BodyEdit, Creating terrain, pipes and tracked robots
 
-BodyGenerator Plugin
+BodyEdit Plugin
 =======================
 
 .. contents:: Contents
@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Open Tools - Body Generator. Use the list on t
 
    Stair dimensions and step count
 
-.. list-table:: File commands and staircase dimensions
+File commands and staircase settings in the Body Generator dialog
+--------------------------------------------------------------------------------------------
+
+.. list-table:: File commands and staircase settings in the Body Generator dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -59,8 +62,8 @@ This example uses **Tank.cnoid**. Open Tools - Body Generator. Use the list on t
    * - Number of steps
      - Enter 1 to 9999.
 
-Straight and bent pipes
---------------------------
+Straight and bent pipe dimensions in Body Generator
+--------------------------------------------------------------------------------------------
 
 .. figure:: images/gen0.png
    :align: center
@@ -68,7 +71,7 @@ Straight and bent pipes
 
    Enter the inner and outer diameters of the pipe
 
-.. list-table:: Pipe dimensions
+.. list-table:: Pipe dimensions in the Body Generator dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -101,8 +104,8 @@ Straight and bent pipes
 
    Bend radius and pipe diameter are independent
 
-Slopes, grating and uneven terrain
--------------------------------------
+Terrain shapes in Body Generator
+--------------------------------------------------------------------------------------------
 
 .. figure:: images/gen2.png
    :align: center
@@ -110,7 +113,7 @@ Slopes, grating and uneven terrain
 
    Slope width, height and length
 
-.. list-table:: Terrain parameters
+.. list-table:: Terrain parameters in the Body Generator dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -159,8 +162,8 @@ Slopes, grating and uneven terrain
    0,1,2,0
    0,0,0,0
 
-Tracked robots
------------------
+Chassis and track settings in Body Generator
+--------------------------------------------------------------------------------------------
 
 .. figure:: images/gen6.png
    :align: center
@@ -168,7 +171,7 @@ Tracked robots
 
    Chassis and left and right track settings
 
-.. list-table:: Chassis and tracks
+.. list-table:: Chassis and tracks in the Body Generator dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -225,12 +228,12 @@ Tracked robots
    * - Split threshold
      - Condition for separating merged parts.
    * - Import
-     - Reads generator settings from YAML.
+     - Reads generator settings from YAML. Builds without AGX support ignore the Enable AGX setting.
    * - Export
-     - Writes settings to YAML. Save the body file separately.
+     - Saves the generator settings to YAML, including AGX track settings such as node thickness and width. Save the body file separately.
 
-Calculating link inertia
----------------------------
+Calculating inertia in the Link inertia dialog
+--------------------------------------------------------------------------------------------
 
 .. figure:: images/inertia.png
    :align: center
@@ -242,10 +245,10 @@ Calculating link inertia
 #. Select a link and enter a positive mass. Check each collision shape and dimension. Add material and subtract cavities.
 #. Click Calculate to inspect volume, density, center of mass and inertia tensor. Use Copy to retrieve the result.
 
-Converting a body file
--------------------------
+Choosing a body file version in the Convert Format dialog
+--------------------------------------------------------------------------------------------
 
-Right-click the body and choose Convert Format. Check the targets and destination version, 1.0 or 2.0. Leave overwrite off for the first conversion. The Message View reports converted, unchanged and failed files. Use a single UTF-8 document. Inspect the original for duplicate keys or entries the destination format cannot retain.
+Select a body loaded from a body or YAML file and choose Filters - Convert body file format. Check the targets and destination version, 1.0 or 2.0. Leave overwrite off for the first conversion. The Message View reports converted, unchanged and failed files. Use a single UTF-8 document. Inspect the original for duplicate keys or entries the destination format cannot retain.
 
 Choosing dimensions
 ----------------------
@@ -319,11 +322,68 @@ Choosing dimensions
 
    The inertia tool uses box, sphere and cylinder collision shapes. A link with only visual geometry cannot be calculated. When preserving the original, converting robot.body to version 2 produces robotv2.body.
 
-Operating notes
-------------------
+Moving a body in fixed increments
+------------------------------------
 
-Reload the saved body to see changes. If the object is missing, check visibility, viewpoint and units.
+This example uses **Tank.cnoid**. Tank starts at (−2, −0.5, 0.106) m facing positive world X. Move it forward 10 cm and turn left 90 degrees. Open View - Show View - Body Location.
 
+#. Stop the simulation and select only Tank in the item tree.
+#. Set Coordinate System to World and Translation Step to 0.1. Press X+ once. X changes from −2 to −1.9 m.
+#. Set Rotation Step to 90 and press Y+ in the rotation row.
+#. Switch to Body and press X+ in the translation row. The world Y coordinate now changes from −0.5 to −0.4 m.
+
+.. figure:: images/BodyLocationView.png
+   :align: center
+   :alt: Translation controls above the rotation controls
+
+   Translation controls above the rotation controls
+
+Coordinate system and step sizes in the Body Location view
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Coordinate system and step sizes in the Body Location view
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
+   * - World
+     - Uses axes fixed to the ground.
+   * - Body
+     - Uses the orientation of each body. Bodies facing different directions move in different directions.
+   * - Translation Step [m]
+     - Distance per click along the positive or negative X, Y or Z axis.
+   * - Rotation Step [deg]
+     - Angle per click about X for roll, Y for pitch or Z for yaw.
+
+.. list-table:: Body Location buttons
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Button
+     - Action
+   * - X+ / X−
+     - Translate along X in the selected frame.
+   * - Y+ / Y− (translation)
+     - Translate along Y.
+   * - Z+ / Z−
+     - Translate along Z. In world coordinates this moves the body up or down.
+   * - R+ / R−
+     - Roll about X.
+   * - P+ / P−
+     - Pitch about Y.
+   * - Y+ / Y− (rotation)
+     - Yaw about Z.
+
+.. figure:: images/axes.svg
+   :align: center
+   :alt: A vehicle facing positive world Y. Orange arrows show the direction of motion.
+
+   A vehicle facing positive world Y. Orange arrows show the direction of motion.
+
+.. note::
+
+   The default translation is 1 m and rotation is 10 degrees. Both accept 0–9999. Locked bodies stay in place. A successful move also updates the initial state.
 
 .. seealso::
 

@@ -36,7 +36,7 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
 .. toctree::
    :maxdepth: 1
 
-   body-generator-plugin
+   body-edit-plugin
    world-edit-plugin
    simple-collider-plugin
    task-edit-plugin

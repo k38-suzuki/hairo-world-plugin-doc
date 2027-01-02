@@ -81,4 +81,4 @@ Check the filter and path if the list is empty. Reopen moved projects and bookma
 
 .. seealso::
 
-   :doc:`/plugins/system-ui-plugin`, :doc:`/plugins/body-generator-plugin`
+   :doc:`/plugins/system-ui-plugin`, :doc:`/plugins/body-edit-plugin`

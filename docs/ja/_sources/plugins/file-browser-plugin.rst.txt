@@ -83,4 +83,4 @@ FileBrowserプラグインの設定
 
 空の一覧では絞り込みとパスの両方を確認します。移動済みのプロジェクトは新しい場所から開いて登録し直します。未保存のプロジェクトには移動先がありません。
 
-関連項目　:doc:`/plugins/system-ui-plugin` ・ :doc:`/plugins/body-generator-plugin`
+関連項目　:doc:`/plugins/system-ui-plugin` ・ :doc:`/plugins/body-edit-plugin`

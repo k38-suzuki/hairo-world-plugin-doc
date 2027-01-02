@@ -36,7 +36,7 @@ Create models of stairs and pipes and place them in a robot’s work area. For a
 .. toctree::
    :maxdepth: 1
 
-   body-generator-plugin
+   body-edit-plugin
    world-edit-plugin
    simple-collider-plugin
    task-edit-plugin

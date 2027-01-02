@@ -15,7 +15,7 @@ HAIROWorldプラグインは、日本原子力研究開発機構（JAEA）が東
    * - 作業
      - 使用する機能
    * - 試験場所を作成する
-     - :doc:`/plugins/body-generator-plugin` で階段や配管を作り、 :doc:`/plugins/world-edit-plugin` で配置します。
+     - :doc:`/plugins/body-edit-plugin` で階段や配管を作り、 :doc:`/plugins/world-edit-plugin` で配置します。
    * - 水中や空中を移動する
      - :doc:`/plugins/cfd-plugin` で水中ロボットの推進器や飛行ロボットのロータに働く力を計算します。
    * - 映像に変化を加える
@@ -30,4 +30,4 @@ HAIROWorldプラグインは、日本原子力研究開発機構（JAEA）が東
 
 「廃炉」の読みをローマ字で表したHAIROと、プログラミングの最初の例によく使われるHello Worldを組み合わせた名称です。廃炉に関わるロボット技術やシミュレーションの研究を始めるきっかけとなるように、という意味が込められています。
 
-本書では、通常のプラグイン18件とサンプル14件を扱います。初めて利用する場合は :doc:`/install/index` を参照してください。飛行の例は :doc:`/simulation/drone-tutorial/index` で説明します。
+本書では、通常のプラグイン19件とサンプル15件を扱います。初めて利用する場合は :doc:`/install/index` を参照してください。飛行の例は :doc:`/simulation/drone-tutorial/index` で説明します。

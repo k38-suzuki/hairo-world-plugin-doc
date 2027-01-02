@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>BodyGenerator Plugin &#8212; HAIROWorld Development Documentation</title>
+    <title>BodyEdit Plugin &#8212; HAIROWorld Development Documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
     <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
     <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
@@ -31,7 +31,7 @@
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">BodyGenerator Plugin</a></li> 
+        <li class="nav-item nav-item-this"><a href="">BodyEdit Plugin</a></li> 
       </ul>
     </div>  
 
@@ -40,29 +40,31 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <section id="bodygenerator-plugin">
-<span id="index-0"></span><h1>BodyGenerator Plugin<a class="headerlink" href="#bodygenerator-plugin" title="Link to this heading">¶</a></h1>
+  <section id="bodyedit-plugin">
+<span id="index-0"></span><h1>BodyEdit Plugin<a class="headerlink" href="#bodyedit-plugin" title="Link to this heading">¶</a></h1>
 <nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview" id="id14">Overview</a></p></li>
-<li><p><a class="reference internal" href="#creating-terrain-pipes-and-tracked-robots" id="id15">Creating terrain, pipes and tracked robots</a></p></li>
-<li><p><a class="reference internal" href="#straight-and-bent-pipes" id="id16">Straight and bent pipes</a></p></li>
-<li><p><a class="reference internal" href="#slopes-grating-and-uneven-terrain" id="id17">Slopes, grating and uneven terrain</a></p></li>
-<li><p><a class="reference internal" href="#tracked-robots" id="id18">Tracked robots</a></p></li>
-<li><p><a class="reference internal" href="#calculating-link-inertia" id="id19">Calculating link inertia</a></p></li>
-<li><p><a class="reference internal" href="#converting-a-body-file" id="id20">Converting a body file</a></p></li>
-<li><p><a class="reference internal" href="#choosing-dimensions" id="id21">Choosing dimensions</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id22">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id18">Overview</a></p></li>
+<li><p><a class="reference internal" href="#creating-terrain-pipes-and-tracked-robots" id="id19">Creating terrain, pipes and tracked robots</a></p></li>
+<li><p><a class="reference internal" href="#file-commands-and-staircase-settings-in-the-body-generator-dialog" id="id20">File commands and staircase settings in the Body Generator dialog</a></p></li>
+<li><p><a class="reference internal" href="#straight-and-bent-pipe-dimensions-in-body-generator" id="id21">Straight and bent pipe dimensions in Body Generator</a></p></li>
+<li><p><a class="reference internal" href="#terrain-shapes-in-body-generator" id="id22">Terrain shapes in Body Generator</a></p></li>
+<li><p><a class="reference internal" href="#chassis-and-track-settings-in-body-generator" id="id23">Chassis and track settings in Body Generator</a></p></li>
+<li><p><a class="reference internal" href="#calculating-inertia-in-the-link-inertia-dialog" id="id24">Calculating inertia in the Link inertia dialog</a></p></li>
+<li><p><a class="reference internal" href="#choosing-a-body-file-version-in-the-convert-format-dialog" id="id25">Choosing a body file version in the Convert Format dialog</a></p></li>
+<li><p><a class="reference internal" href="#choosing-dimensions" id="id26">Choosing dimensions</a></p></li>
+<li><p><a class="reference internal" href="#moving-a-body-in-fixed-increments" id="id27">Moving a body in fixed increments</a></p></li>
+<li><p><a class="reference internal" href="#coordinate-system-and-step-sizes-in-the-body-location-view" id="id28">Coordinate system and step sizes in the Body Location view</a></p></li>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>The Body Generator creates body files from dimensions. A staircase makes it easy to compare the numbers you enter with the resulting scene.</p>
 <p>Required plugins include Body.</p>
 </section>
 <section id="creating-terrain-pipes-and-tracked-robots">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">Creating terrain, pipes and tracked robots</a><a class="headerlink" href="#creating-terrain-pipes-and-tracked-robots" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Creating terrain, pipes and tracked robots</a><a class="headerlink" href="#creating-terrain-pipes-and-tracked-robots" title="Link to this heading">¶</a></h2>
 <p>This example uses <strong>Tank.cnoid</strong>. Open Tools - Body Generator. Use the list on the left to select a shape. Add the resulting staircase to the same World as Tank to compare their sizes.</p>
 <ol class="arabic simple">
 <li><p>Select Stairs and click New to restore the defaults.</p></li>
@@ -76,8 +78,11 @@
 <p><span class="caption-number">Fig. 1 </span><span class="caption-text">Stair dimensions and step count</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="file-commands-and-staircase-settings-in-the-body-generator-dialog">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">File commands and staircase settings in the Body Generator dialog</a><a class="headerlink" href="#file-commands-and-staircase-settings-in-the-body-generator-dialog" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 4 </span><span class="caption-text">File commands and staircase dimensions</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">File commands and staircase settings in the Body Generator dialog</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -124,8 +129,8 @@
 </tbody>
 </table>
 </section>
-<section id="straight-and-bent-pipes">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">Straight and bent pipes</a><a class="headerlink" href="#straight-and-bent-pipes" title="Link to this heading">¶</a></h2>
+<section id="straight-and-bent-pipe-dimensions-in-body-generator">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Straight and bent pipe dimensions in Body Generator</a><a class="headerlink" href="#straight-and-bent-pipe-dimensions-in-body-generator" title="Link to this heading">¶</a></h2>
 <figure class="align-center" id="id3">
 <img alt="Enter the inner and outer diameters of the pipe" src="../_images/gen0.png" />
 <figcaption>
@@ -133,7 +138,7 @@
 </figcaption>
 </figure>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 5 </span><span class="caption-text">Pipe dimensions</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 5 </span><span class="caption-text">Pipe dimensions in the Body Generator dialog</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -183,8 +188,8 @@
 </figcaption>
 </figure>
 </section>
-<section id="slopes-grating-and-uneven-terrain">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">Slopes, grating and uneven terrain</a><a class="headerlink" href="#slopes-grating-and-uneven-terrain" title="Link to this heading">¶</a></h2>
+<section id="terrain-shapes-in-body-generator">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Terrain shapes in Body Generator</a><a class="headerlink" href="#terrain-shapes-in-body-generator" title="Link to this heading">¶</a></h2>
 <figure class="align-center" id="id6">
 <img alt="Slope width, height and length" src="../_images/gen2.png" />
 <figcaption>
@@ -192,7 +197,7 @@
 </figcaption>
 </figure>
 <table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Table 6 </span><span class="caption-text">Terrain parameters</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 6 </span><span class="caption-text">Terrain parameters in the Body Generator dialog</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -259,8 +264,8 @@
 </pre></div>
 </div>
 </section>
-<section id="tracked-robots">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">Tracked robots</a><a class="headerlink" href="#tracked-robots" title="Link to this heading">¶</a></h2>
+<section id="chassis-and-track-settings-in-body-generator">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">Chassis and track settings in Body Generator</a><a class="headerlink" href="#chassis-and-track-settings-in-body-generator" title="Link to this heading">¶</a></h2>
 <figure class="align-center" id="id10">
 <img alt="Chassis and left and right track settings" src="../_images/gen6.png" />
 <figcaption>
@@ -268,7 +273,7 @@
 </figcaption>
 </figure>
 <table class="docutils align-default" id="id11">
-<caption><span class="caption-number">Table 7 </span><span class="caption-text">Chassis and tracks</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 7 </span><span class="caption-text">Chassis and tracks in the Body Generator dialog</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -355,16 +360,16 @@
 <td><p>Condition for separating merged parts.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Import</p></td>
-<td><p>Reads generator settings from YAML.</p></td>
+<td><p>Reads generator settings from YAML. Builds without AGX support ignore the Enable AGX setting.</p></td>
 </tr>
 <tr class="row-even"><td><p>Export</p></td>
-<td><p>Writes settings to YAML. Save the body file separately.</p></td>
+<td><p>Saves the generator settings to YAML, including AGX track settings such as node thickness and width. Save the body file separately.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="calculating-link-inertia">
-<h2><a class="toc-backref" href="#id19" role="doc-backlink">Calculating link inertia</a><a class="headerlink" href="#calculating-link-inertia" title="Link to this heading">¶</a></h2>
+<section id="calculating-inertia-in-the-link-inertia-dialog">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">Calculating inertia in the Link inertia dialog</a><a class="headerlink" href="#calculating-inertia-in-the-link-inertia-dialog" title="Link to this heading">¶</a></h2>
 <figure class="align-center" id="id12">
 <img alt="Mass properties calculated from collision geometry" src="../_images/inertia.png" />
 <figcaption>
@@ -377,12 +382,12 @@
 <li><p>Click Calculate to inspect volume, density, center of mass and inertia tensor. Use Copy to retrieve the result.</p></li>
 </ol>
 </section>
-<section id="converting-a-body-file">
-<h2><a class="toc-backref" href="#id20" role="doc-backlink">Converting a body file</a><a class="headerlink" href="#converting-a-body-file" title="Link to this heading">¶</a></h2>
-<p>Right-click the body and choose Convert Format. Check the targets and destination version, 1.0 or 2.0. Leave overwrite off for the first conversion. The Message View reports converted, unchanged and failed files. Use a single UTF-8 document. Inspect the original for duplicate keys or entries the destination format cannot retain.</p>
+<section id="choosing-a-body-file-version-in-the-convert-format-dialog">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">Choosing a body file version in the Convert Format dialog</a><a class="headerlink" href="#choosing-a-body-file-version-in-the-convert-format-dialog" title="Link to this heading">¶</a></h2>
+<p>Select a body loaded from a body or YAML file and choose Filters - Convert body file format. Check the targets and destination version, 1.0 or 2.0. Leave overwrite off for the first conversion. The Message View reports converted, unchanged and failed files. Use a single UTF-8 document. Inspect the original for duplicate keys or entries the destination format cannot retain.</p>
 </section>
 <section id="choosing-dimensions">
-<h2><a class="toc-backref" href="#id21" role="doc-backlink">Choosing dimensions</a><a class="headerlink" href="#choosing-dimensions" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">Choosing dimensions</a><a class="headerlink" href="#choosing-dimensions" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id13">
 <caption><span class="caption-number">Table 8 </span><span class="caption-text">Defaults and accepted ranges</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
 <colgroup>
@@ -480,9 +485,91 @@
 <p>The inertia tool uses box, sphere and cylinder collision shapes. A link with only visual geometry cannot be calculated. When preserving the original, converting robot.body to version 2 produces robotv2.body.</p>
 </div>
 </section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id22" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>Reload the saved body to see changes. If the object is missing, check visibility, viewpoint and units.</p>
+<section id="moving-a-body-in-fixed-increments">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">Moving a body in fixed increments</a><a class="headerlink" href="#moving-a-body-in-fixed-increments" title="Link to this heading">¶</a></h2>
+<p>This example uses <strong>Tank.cnoid</strong>. Tank starts at (−2, −0.5, 0.106) m facing positive world X. Move it forward 10 cm and turn left 90 degrees. Open View - Show View - Body Location.</p>
+<ol class="arabic simple">
+<li><p>Stop the simulation and select only Tank in the item tree.</p></li>
+<li><p>Set Coordinate System to World and Translation Step to 0.1. Press X+ once. X changes from −2 to −1.9 m.</p></li>
+<li><p>Set Rotation Step to 90 and press Y+ in the rotation row.</p></li>
+<li><p>Switch to Body and press X+ in the translation row. The world Y coordinate now changes from −0.5 to −0.4 m.</p></li>
+</ol>
+<figure class="align-center" id="id14">
+<img alt="Translation controls above the rotation controls" src="../_images/BodyLocationView.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Translation controls above the rotation controls</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="coordinate-system-and-step-sizes-in-the-body-location-view">
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">Coordinate system and step sizes in the Body Location view</a><a class="headerlink" href="#coordinate-system-and-step-sizes-in-the-body-location-view" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">Table 9 </span><span class="caption-text">Coordinate system and step sizes in the Body Location view</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>World</p></td>
+<td><p>Uses axes fixed to the ground.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Body</p></td>
+<td><p>Uses the orientation of each body. Bodies facing different directions move in different directions.</p></td>
+</tr>
+<tr class="row-even"><td><p>Translation Step [m]</p></td>
+<td><p>Distance per click along the positive or negative X, Y or Z axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rotation Step [deg]</p></td>
+<td><p>Angle per click about X for roll, Y for pitch or Z for yaw.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">Table 10 </span><span class="caption-text">Body Location buttons</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Button</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>X+ / X−</p></td>
+<td><p>Translate along X in the selected frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y+ / Y− (translation)</p></td>
+<td><p>Translate along Y.</p></td>
+</tr>
+<tr class="row-even"><td><p>Z+ / Z−</p></td>
+<td><p>Translate along Z. In world coordinates this moves the body up or down.</p></td>
+</tr>
+<tr class="row-odd"><td><p>R+ / R−</p></td>
+<td><p>Roll about X.</p></td>
+</tr>
+<tr class="row-even"><td><p>P+ / P−</p></td>
+<td><p>Pitch about Y.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y+ / Y− (rotation)</p></td>
+<td><p>Yaw about Z.</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id17">
+<img alt="A vehicle facing positive world Y. Orange arrows show the direction of motion." src="../_images/axes.svg" /><figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">A vehicle facing positive world Y. Orange arrows show the direction of motion.</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default translation is 1 m and rotation is 10 degrees. Both accept 0–9999. Locked bodies stay in place. A successful move also updates the initial state.</p>
+</div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEdit Plugin</span></a>, <a class="reference internal" href="motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a></p>
@@ -496,7 +583,7 @@
         </div>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
-        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/body-generator-plugin.html" hreflang="ja">日本語</a></h3>
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/body-edit-plugin.html" hreflang="ja">日本語</a></h3>
 <h3><a href="../index.html">Table of Contents</a></h3>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
@@ -556,7 +643,7 @@
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">BodyGenerator Plugin</a></li> 
+        <li class="nav-item nav-item-this"><a href="">BodyEdit Plugin</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
