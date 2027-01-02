@@ -12,12 +12,19 @@ Overview
 
 S3 stores files as objects in containers called buckets. S3Client provides listing, upload and download operations for other plugins.
 
-Set ``BUILD_S3_CLIENT_PLUGIN=ON`` when building Choreonoid.
+Set ``BUILD_S3_CLIENT_SAMPLES=ON`` when building Choreonoid.
 
 Preparing file transfers
 ---------------------------
 
 Use the interface of a client such as :doc:`/plugins/s3-sample1-plugin`. S3Client has no separate connection dialog.
+
+If AWS CLI v2 is missing on Linux (x86_64 or aarch64), install it for your user account with the supplied script. Install curl or wget and unzip, then run these commands from the root of the plugin collection.
+
+.. code-block:: bash
+
+   bash misc/script/install-aws-cli-v2.sh
+   export PATH="$HOME/.local/bin:$PATH"
 
 #. Ask the administrator for the bucket name and connection details. For the local example, check the endpoint used by S3Sample1.
 #. Run ``aws --version`` in a terminal to verify that AWS CLI v2 is available.
@@ -29,7 +36,10 @@ Use the interface of a client such as :doc:`/plugins/s3-sample1-plugin`. S3Clien
 
    Selecting a file and checking the bucket
 
-.. list-table:: Connection and transfer settings
+S3 client connection and authentication settings
+--------------------------------------------------------------------------------------------
+
+.. list-table:: S3 client connection and authentication settings
    :header-rows: 1
    :widths: 31 69
 
@@ -49,12 +59,6 @@ Use the interface of a client such as :doc:`/plugins/s3-sample1-plugin`. S3Clien
      - Maximum upload size is 5 GiB per file.
    * - Concurrent operations
      - Wait for each operation to finish before starting another.
-
-Operating notes
-------------------
-
-If the CLI is missing, check PATH in the launch environment and .local/bin in your home directory. For retrieval failures, check endpoint, bucket, permissions and available local space.
-
 
 .. seealso::
 

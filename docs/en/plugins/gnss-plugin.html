@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>GNSS Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="IntervalTimer Plugin" href="interval-timer-plugin.html" />
+    <link rel="prev" title="AnalogMeter Plugin" href="analog-meter-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="interval-timer-plugin.html" title="IntervalTimer Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="analog-meter-plugin.html" title="AnalogMeter Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" accesskey="U">Samples</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">GNSS Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="gnss-plugin">
+<span id="index-0"></span><h1>GNSS Plugin<a class="headerlink" href="#gnss-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#check-tank-position-and-velocity" id="id4">Check Tank position and velocity</a></p></li>
+<li><p><a class="reference internal" href="#gnsssimulatoritem-defaults" id="id5">GNSSSimulatorItem defaults</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Simulate satellite positioning as a vehicle moves. Requires the Body plugin. Build with <code class="docutils literal notranslate"><span class="pre">BUILD_GNSS_SAMPLE=ON</span></code>. The default is OFF.</p>
+</section>
+<section id="check-tank-position-and-velocity">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Check Tank position and velocity</a><a class="headerlink" href="#check-tank-position-and-velocity" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">sample/GNSS/project/GNSSTank.cnoid</span></code> in the plugin collection.</p></li>
+<li><p>Start the simulation. Tank drives forward, turns and moves forward again automatically.</p></li>
+<li><p>Check the Message View for latitude, longitude, altitude and east, north and up velocities.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="1–4 s Forward → 4–6 s Turn → 6–9 s Forward" src="../_images/GNSS.svg" /><figcaption>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Check Tank position and velocity</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="gnsssimulatoritem-defaults">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">GNSSSimulatorItem defaults</a><a class="headerlink" href="#gnsssimulatoritem-defaults" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 60 </span><span class="caption-text">GNSSSimulatorItem defaults</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Origin latitude, longitude and altitude</p></td>
+<td><p>The world origin is 37° N, 141° E at 0 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p>North angle</p></td>
+<td><p>At 0°, X points east and Y points north.</p></td>
+</tr>
+<tr class="row-even"><td><p>Fix mode and satellites</p></td>
+<td><p>Standalone with 12 satellites. No fix omits position and velocity from the output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Position noise</p></td>
+<td><p>Off. When enabled, Standalone, RTK float and RTK fixed scale the standard deviations by 1, 0.1 and 0.01 respectively.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/gnss-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Plugins</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">Samples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="analog-meter-plugin.html">AnalogMeter Plugin</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">GNSS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interval-timer-plugin.html">IntervalTimer Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTuner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffects Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSample Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unsteady-flow-plugin.html">UnsteadyFlow Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joint-planner-plugin.html">JointPlanner Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frechet-distance-plugin.html">FrechetDistance Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="radio-sample-plugin.html">RadioSample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="phits-plugin.html">PHITS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ally-plugin.html">Ally Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openxr-plugin.html">OpenXR Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icon-preview-plugin.html">IconPreview Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-client-plugin.html">S3Client Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s3-sample1-plugin.html">S3Sample1 Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html#robot-and-environment-samples">Robot and environment samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="interval-timer-plugin.html" title="IntervalTimer Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="analog-meter-plugin.html" title="AnalogMeter Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../samples/index.html" >Samples</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">GNSS Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

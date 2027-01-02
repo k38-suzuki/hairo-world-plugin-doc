@@ -46,35 +46,39 @@
 <nav class="contents local" id="id1">
 <p class="topic-title">目次</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#id2" id="id8">S3Clientプラグインの概要</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id9">ファイル転送の準備をする</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id10">S3Clientプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id11">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id6">S3Clientプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id7">ファイル転送の準備をする</a></p></li>
+<li><p><a class="reference internal" href="#s3" id="id8">S3クライアントの接続先と認証の設定</a></p></li>
 </ul>
 </nav>
 <section id="id2">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">S3Clientプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">S3Clientプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>S3 はファイルを「バケット」という保存場所に置く仕組みです。S3Client は他のプラグインからの一覧取得、アップロード、ダウンロードを担当します。</p>
-<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_S3_CLIENT_PLUGIN=ON</span></code> を指定しておきます。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_S3_CLIENT_SAMPLES=ON</span></code> を指定しておきます。</p>
 </section>
 <section id="id3">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">ファイル転送の準備をする</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">ファイル転送の準備をする</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>専用の接続設定画面はありません。操作の入口は S3Sample1 など、この機能を利用するプラグインです。</p>
+<p>AWS CLI v2 が未導入の場合、Linux（x86_64、aarch64）では付属のスクリプトでインストールできます。curl または wget と unzip を用意し、プラグイン集のルートディレクトリで次のコマンドを実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>misc/script/install-aws-cli-v2.sh
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
 <ol class="arabic simple">
 <li><p>管理者に利用先のバケット名と接続方法を確認します。ローカルの例を試す場合は S3Sample1 の接続先を確認します。</p></li>
-<li><p>端末で aws --version を実行し、AWS CLI v2 が使えることを確認します。</p></li>
+<li><p>端末で <code class="docutils literal notranslate"><span class="pre">aws</span> <span class="pre">--version</span></code> を実行し、AWS CLI v2 が使えることを確認します。</p></li>
 <li><p>利用側の画面で一覧を取得します。初めは公開可能な小さな試験ファイルだけで入出力を確認します。</p></li>
 </ol>
-<figure class="align-center" id="id6">
+<figure class="align-center" id="id4">
 <img alt="ファイル転送の準備をする際の手順" src="../_images/S3Client-flow.svg" /><figcaption>
-<p><span class="caption-number">図 52 </span><span class="caption-text">ファイル転送の準備をする際の手順</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+<p><span class="caption-number">図 56 </span><span class="caption-text">ファイル転送の準備をする際の手順</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="id4">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">S3Clientプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-number">表 76 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<section id="s3">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">S3クライアントの接続先と認証の設定</a><a class="headerlink" href="#s3" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 80 </span><span class="caption-text">S3クライアントの接続先と認証の設定</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -108,10 +112,6 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="id5">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<p>CLI が見つからない場合は起動環境の PATH とホームの .local/bin を確認します。取得に失敗するときは接続先、バケット名、許可範囲、保存先の空き容量を確認します。</p>
 <p>関連項目　<a class="reference internal" href="s3-sample1-plugin.html"><span class="doc">S3Sample1プラグイン</span></a></p>
 </section>
 </section>
@@ -131,6 +131,9 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">プラグイン</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">サンプル</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="analog-meter-plugin.html">AnalogMeterプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnss-plugin.html">GNSSプラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interval-timer-plugin.html">IntervalTimerプラグイン</a></li>
 <li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTunerプラグイン</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffectsプラグイン</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSampleプラグイン</a></li>

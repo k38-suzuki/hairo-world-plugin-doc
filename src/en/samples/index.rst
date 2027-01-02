@@ -6,6 +6,9 @@ This chapter covers the examples in the ``sample`` directory. Before building Ch
 .. toctree::
    :maxdepth: 2
 
+   /plugins/analog-meter-plugin
+   /plugins/gnss-plugin
+   /plugins/interval-timer-plugin
    /plugins/device-tuner-plugin
    /plugins/aero-effects-plugin
    /plugins/lift-sample-plugin

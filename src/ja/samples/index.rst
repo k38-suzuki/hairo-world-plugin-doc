@@ -6,6 +6,9 @@
 .. toctree::
    :maxdepth: 2
 
+   /plugins/analog-meter-plugin
+   /plugins/gnss-plugin
+   /plugins/interval-timer-plugin
    /plugins/device-tuner-plugin
    /plugins/aero-effects-plugin
    /plugins/lift-sample-plugin

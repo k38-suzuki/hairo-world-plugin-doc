@@ -14,7 +14,7 @@
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="DeviceTuner Plugin" href="../plugins/device-tuner-plugin.html" />
+    <link rel="next" title="AnalogMeter Plugin" href="../plugins/analog-meter-plugin.html" />
     <link rel="prev" title="FileBrowser Plugin" href="../plugins/file-browser-plugin.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -24,7 +24,7 @@
           <a href="../genindex.html" title="General Index"
              accesskey="I">index</a></li>
         <li class="right" >
-          <a href="../plugins/device-tuner-plugin.html" title="DeviceTuner Plugin"
+          <a href="../plugins/analog-meter-plugin.html" title="AnalogMeter Plugin"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="../plugins/file-browser-plugin.html" title="FileBrowser Plugin"
@@ -44,6 +44,24 @@
 <p>This chapter covers the examples in the <code class="docutils literal notranslate"><span class="pre">sample</span></code> directory. Before building Choreonoid, enable the CMake options for the examples you want to try.</p>
 <div class="toctree-wrapper compound">
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/analog-meter-plugin.html">AnalogMeter Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/analog-meter-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/analog-meter-plugin.html#run-the-pressure-gauge">Run the pressure gauge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/analog-meter-plugin.html#analogmeter-settings-in-pressuregauge-body">AnalogMeter settings in PressureGauge.body</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/gnss-plugin.html">GNSS Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/gnss-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/gnss-plugin.html#check-tank-position-and-velocity">Check Tank position and velocity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/gnss-plugin.html#gnsssimulatoritem-defaults">GNSSSimulatorItem defaults</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/interval-timer-plugin.html">IntervalTimer Plugin</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/interval-timer-plugin.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/interval-timer-plugin.html#set-the-delay-before-starting">Set the delay before starting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/interval-timer-plugin.html#interval-timer-menu-settings">Interval Timer menu settings</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTuner Plugin</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html#adjusting-cameras-and-lights">Adjusting cameras and lights</a></li>
@@ -120,13 +138,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../plugins/s3-client-plugin.html">S3Client Plugin</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#preparing-file-transfers">Preparing file transfers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#operating-notes">Operating notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-client-plugin.html#s3-client-connection-and-authentication-settings">S3 client connection and authentication settings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../plugins/s3-sample1-plugin.html">S3Sample1 Plugin</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#transferring-a-file-to-and-from-local-storage">Transferring a file to and from local storage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#operating-notes">Operating notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/s3-sample1-plugin.html#fixed-s3sample1-endpoint-and-file-transfers-from-the-tools-menu">Fixed S3Sample1 endpoint and file transfers from the Tools menu</a></li>
 </ul>
 </li>
 </ul>
@@ -159,6 +177,9 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">Plugins</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Samples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/analog-meter-plugin.html">AnalogMeter Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/gnss-plugin.html">GNSS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../plugins/interval-timer-plugin.html">IntervalTimer Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/device-tuner-plugin.html">DeviceTuner Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/aero-effects-plugin.html">AeroEffects Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../plugins/lift-sample-plugin.html">LiftSample Plugin</a></li>
@@ -208,7 +229,7 @@
           <a href="../genindex.html" title="General Index"
              >index</a></li>
         <li class="right" >
-          <a href="../plugins/device-tuner-plugin.html" title="DeviceTuner Plugin"
+          <a href="../plugins/analog-meter-plugin.html" title="AnalogMeter Plugin"
              >next</a> |</li>
         <li class="right" >
           <a href="../plugins/file-browser-plugin.html" title="FileBrowser Plugin"

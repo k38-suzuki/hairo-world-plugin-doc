@@ -47,17 +47,22 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
 <li><p><a class="reference internal" href="#preparing-file-transfers" id="id4">Preparing file transfers</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id5">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#s3-client-connection-and-authentication-settings" id="id5">S3 client connection and authentication settings</a></p></li>
 </ul>
 </nav>
 <section id="overview">
 <h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>S3 stores files as objects in containers called buckets. S3Client provides listing, upload and download operations for other plugins.</p>
-<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_S3_CLIENT_PLUGIN=ON</span></code> when building Choreonoid.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_S3_CLIENT_SAMPLES=ON</span></code> when building Choreonoid.</p>
 </section>
 <section id="preparing-file-transfers">
 <h2><a class="toc-backref" href="#id4" role="doc-backlink">Preparing file transfers</a><a class="headerlink" href="#preparing-file-transfers" title="Link to this heading">¶</a></h2>
 <p>Use the interface of a client such as <a class="reference internal" href="s3-sample1-plugin.html"><span class="doc">S3Sample1 Plugin</span></a>. S3Client has no separate connection dialog.</p>
+<p>If AWS CLI v2 is missing on Linux (x86_64 or aarch64), install it for your user account with the supplied script. Install curl or wget and unzip, then run these commands from the root of the plugin collection.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>misc/script/install-aws-cli-v2.sh
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
 <ol class="arabic simple">
 <li><p>Ask the administrator for the bucket name and connection details. For the local example, check the endpoint used by S3Sample1.</p></li>
 <li><p>Run <code class="docutils literal notranslate"><span class="pre">aws</span> <span class="pre">--version</span></code> in a terminal to verify that AWS CLI v2 is available.</p></li>
@@ -65,11 +70,14 @@
 </ol>
 <figure class="align-center" id="id1">
 <img alt="Selecting a file and checking the bucket" src="../_images/S3Client-flow.svg" /><figcaption>
-<p><span class="caption-number">Fig. 52 </span><span class="caption-text">Selecting a file and checking the bucket</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 56 </span><span class="caption-text">Selecting a file and checking the bucket</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="s3-client-connection-and-authentication-settings">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">S3 client connection and authentication settings</a><a class="headerlink" href="#s3-client-connection-and-authentication-settings" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 76 </span><span class="caption-text">Connection and transfer settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 80 </span><span class="caption-text">S3 client connection and authentication settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -103,10 +111,6 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>If the CLI is missing, check PATH in the launch environment and .local/bin in your home directory. For retrieval failures, check endpoint, bucket, permissions and available local space.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="s3-sample1-plugin.html"><span class="doc">S3Sample1 Plugin</span></a></p>
@@ -129,6 +133,9 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="index.html">Plugins</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../samples/index.html">Samples</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="analog-meter-plugin.html">AnalogMeter Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gnss-plugin.html">GNSS Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interval-timer-plugin.html">IntervalTimer Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="device-tuner-plugin.html">DeviceTuner Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="aero-effects-plugin.html">AeroEffects Plugin</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lift-sample-plugin.html">LiftSample Plugin</a></li>

@@ -66,6 +66,7 @@ Assign actions to gamepad buttons or use a trained model to control a robot.
 
    joystick-adapter-plugin
    joystick-action-plugin
+   python-extension-plugin
    pytorch-plugin
 
 Recording, replay and evaluation

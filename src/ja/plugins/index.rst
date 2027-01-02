@@ -66,6 +66,7 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
 
    joystick-adapter-plugin
    joystick-action-plugin
+   python-extension-plugin
    pytorch-plugin
 
 動作の記録・再生と評価
