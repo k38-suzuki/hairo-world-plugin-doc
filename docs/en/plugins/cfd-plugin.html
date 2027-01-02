@@ -85,7 +85,7 @@
 <figure class="align-center" id="id1">
 <img alt="Fluid properties for a single region" src="../_images/CFD.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 20 </span><span class="caption-text">Fluid properties for a single region</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 19 </span><span class="caption-text">Fluid properties for a single region</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -93,7 +93,7 @@
 <h2><a class="toc-backref" href="#id11" role="doc-backlink">Fluid properties of the MultiCollider item</a><a class="headerlink" href="#fluid-properties-of-the-multicollider-item" title="Link to this heading">¶</a></h2>
 <p>Select CFDCollider in the item tree. In the Property View, set the surrounding fluid density, viscosity, steady flow and flow visibility. You can also right-click the item and choose CFD to edit the first three values. Reset and OK are buttons in this dialog.</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 20 </span><span class="caption-text">CFD MultiCollider item properties</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 21 </span><span class="caption-text">CFD MultiCollider item properties</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -127,7 +127,7 @@
 <section id="buttons-in-the-cfd-configuration-dialog">
 <h3><a class="toc-backref" href="#id12" role="doc-backlink">Buttons in the CFD Configuration dialog</a><a class="headerlink" href="#buttons-in-the-cfd-configuration-dialog" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 21 </span><span class="caption-text">CFD Configuration dialog buttons</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 22 </span><span class="caption-text">CFD Configuration dialog buttons</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -163,7 +163,7 @@
 <h2><a class="toc-backref" href="#id14" role="doc-backlink">Link settings in the body file for buoyancy and drag</a><a class="headerlink" href="#link-settings-in-the-body-file-for-buoyancy-and-drag" title="Link to this heading">¶</a></h2>
 <p>In the body file’s <code class="docutils literal notranslate"><span class="pre">links</span></code> list, add these fields alongside <code class="docutils literal notranslate"><span class="pre">mass</span></code> on each affected link. Here <code class="docutils literal notranslate"><span class="pre">density</span></code> is the mean density of that link in kg/m³. Buoyancy is calculated when both the link density and the surrounding fluid density set on the MultiCollider item are positive.</p>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 22 </span><span class="caption-text">Buoyancy and drag fields for each link</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 23 </span><span class="caption-text">Buoyancy and drag fields for each link</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -199,7 +199,7 @@
 <span id="device-common-fields"></span><h3><a class="toc-backref" href="#id16" role="doc-backlink">Device identification and mounting settings</a><a class="headerlink" href="#device-identification-and-mounting-settings" title="Link to this heading">¶</a></h3>
 <p>Load the plugin that provides the device before opening the body file. Add one node per device to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> list of the link that carries it.</p>
 <table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Table 23 </span><span class="caption-text">Device identification and placement</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 24 </span><span class="caption-text">Device identification and placement</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -232,7 +232,7 @@
 <span id="device-thruster"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id17" role="doc-backlink">Thruster device settings</a><a class="headerlink" href="#thruster-device-settings" title="Link to this heading">¶</a></h3>
 <p>Defines an underwater thruster. Positive thrust acts along the local positive X axis. Thrust applies when the link origin is inside a fluid region with a density of at least 500 kg/m³.</p>
 <table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Table 24 </span><span class="caption-text">Thruster device fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 25 </span><span class="caption-text">Thruster device fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -274,7 +274,7 @@
 <span id="device-rotor"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id18" role="doc-backlink">Rotor device settings</a><a class="headerlink" href="#rotor-device-settings" title="Link to this heading">¶</a></h3>
 <p>Defines a rotor for flight. Positive thrust acts along the local positive Z axis. Thrust applies when the link origin is inside a fluid region with a density of below 500 kg/m³.</p>
 <table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Table 25 </span><span class="caption-text">Rotor device fields</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 26 </span><span class="caption-text">Rotor device fields</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -331,7 +331,7 @@
 <span id="device-batterydevice"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">BatteryDevice device settings</a><a class="headerlink" href="#batterydevice-device-settings" title="Link to this heading">¶</a></h3>
 <p>Tracks remaining charge from current and elapsed time.</p>
 <table class="docutils align-default" id="id8">
-<caption><span class="caption-number">Table 26 </span><span class="caption-text">BatteryDevice device fields</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 27 </span><span class="caption-text">BatteryDevice device fields</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
