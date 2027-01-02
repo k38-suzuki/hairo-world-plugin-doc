@@ -46,20 +46,19 @@
 <nav class="contents local" id="id1">
 <p class="topic-title">目次</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#id2" id="id9">ResourceMonitorプラグインの概要</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id10">計算負荷とメモリを監視する</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id11">ResourceMonitorプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#csv" id="id12">CSV で比較する</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id13">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id8">ResourceMonitorプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">計算負荷とメモリを監視する</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">リソースモニタダイアログの表示と設定</a></p></li>
+<li><p><a class="reference internal" href="#csv" id="id11">CSV で比較する</a></p></li>
 </ul>
 </nav>
 <section id="id2">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">ResourceMonitorプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">ResourceMonitorプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>カメラを増やしたときの負荷を調べます。メモリが上限に達したところで一時停止することもできます。</p>
 <p>本プラグインはBodyプラグインに依存しています。</p>
 </section>
 <section id="id3">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">計算負荷とメモリを監視する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">計算負荷とメモリを監視する</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>以下では <strong>Tank.cnoid</strong> を使用します。シミュレーションを開始する前と、Tankを走行させている間とで、CPU使用率やメモリ使用量がどのように変化するかを調べてみましょう。</p>
 <p>「ツール」-「リソースモニタ」を選択します。</p>
 <ol class="arabic simple">
@@ -68,17 +67,17 @@
 <li><p>上限を使う場合は現在の使用量より大きい値を GiB で指定し、一時停止にチェックを入れます。</p></li>
 <li><p>「CSV記録を停止」を押します。カメラ台数だけを変え、同じ時間の記録を比較します。</p></li>
 </ol>
-<figure class="align-center" id="id6">
+<figure class="align-center" id="id5">
 <img alt="実行前の表示。GPUの値を取得できないときは横線になります。" src="../_images/monitor.png" />
 <figcaption>
-<p><span class="caption-number">図 37 </span><span class="caption-text">実行前の表示。GPUの値を取得できないときは横線になります。</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+<p><span class="caption-number">図 37 </span><span class="caption-text">実行前の表示。GPUの値を取得できないときは横線になります。</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="id4">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">ResourceMonitorプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-number">表 51 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">リソースモニタダイアログの表示と設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 52 </span><span class="caption-text">リソースモニタダイアログの表示と設定</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -117,9 +116,9 @@
 </table>
 </section>
 <section id="csv">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">CSV で比較する</a><a class="headerlink" href="#csv" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-number">表 52 </span><span class="caption-text">保存する９列</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">CSV で比較する</a><a class="headerlink" href="#csv" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 53 </span><span class="caption-text">保存する９列</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -161,12 +160,8 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">注釈</p>
-<p>約１秒ごとに更新します。監視中はダイアログを表示したままにします。上限で停止した後は値を引き上げるか 0 にしてから再開します。</p>
+<p>約１秒ごとに更新します。ダイアログを非表示にすると計測が止まります。監視中は表示したままにしてください。上限で停止した後は値を引き上げるか 0 にしてから再開します。</p>
 </div>
-</section>
-<section id="id5">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<p>横線は 0 を意味しません。記録できなければ保存先への書き込み権限と空き容量を確認します。上限は GPU メモリには適用されません。</p>
 <p>関連項目　<a class="reference internal" href="motion-capture-plugin.html"><span class="doc">MotionCaptureプラグイン</span></a> ・ <a class="reference internal" href="vfx-plugin.html"><span class="doc">VFXプラグイン</span></a></p>
 </section>
 </section>

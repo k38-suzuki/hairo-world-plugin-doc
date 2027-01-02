@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Tank carries Kinect, Theta and a light named L
 
    Device Tuner in the body context menu
 
-.. list-table:: Device settings
+Camera and light settings in the Device Tuner dialog
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Switching devices on and off in the Device Tuner dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -38,6 +41,18 @@ This example uses **Tank.cnoid**. Tank carries Kinect, Theta and a light named L
      - Description
    * - Enabled
      - Switches the device on or off. Also available for range sensors.
+
+Light device color, intensity and direction
+--------------------------------------------------------------------------------------------
+
+Select a point light or spotlight in the Device Tuner dialog. Direction, beam width, cutoff angle and exponent appear only for spotlights.
+
+.. list-table:: Light device color, intensity and direction
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Red, green, blue
      - Light color. Each component ranges from 0 to 1. Use 1 for all three to obtain white.
    * - Intensity
@@ -56,18 +71,24 @@ This example uses **Tank.cnoid**. Tank carries Kinect, Theta and a light named L
      - Outer limit of the beam, from 0 to 180 degrees.
    * - Exponent
      - Falloff outside the central beam, from 0 to 1000000.
+
+Camera device field of view and clipping distances
+--------------------------------------------------------------------------------------------
+
+Select a camera with a normal lens in the Device Tuner dialog. For fisheye cameras and range sensors, only Enabled is available.
+
+.. list-table:: Camera device field of view and clipping distances
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Field of view
      - 0.01–179.99 degrees. A larger value shows more of the scene at a given distance.
    * - Near clip distance
      - 0.0001–100000 m. Objects closer than this are omitted.
    * - Far clip distance
      - 0.001–1000000 m. Objects farther away are omitted. Set this above the near distance.
-
-Operating notes
-------------------
-
-Select another body if there are no supported devices. Stop if editing is disabled. Some paused changes take effect when you resume, as indicated by the message. The original model file remains unchanged.
-
 
 .. seealso::
 

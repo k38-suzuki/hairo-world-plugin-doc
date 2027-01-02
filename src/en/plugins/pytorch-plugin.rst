@@ -12,7 +12,7 @@ Overview
 
 The plugin passes the robot state to a trained model and returns control values. The supplied SpotRL project demonstrates this process.
 
-Set ``BUILD_PYTORCH_PLUGIN=ON`` when building Choreonoid. Required plugins include Body.
+Set ``BUILD_PYTORCH_SAMPLE=ON`` when building Choreonoid.
 
 Running a trained policy
 ---------------------------
@@ -21,7 +21,7 @@ Build with PYTORCH_DIR pointing to LibTorch. The controller uses the plugin with
 
 .. code-block:: text
 
-   sample/SpotRL/sample/SpotRL.cnoid
+   sample/PyTorch/project/SpotRL.cnoid
 
 #. Use a trusted model. Check that the Spot model and SpotPolicyController are installed.
 #. Open SpotRL.cnoid and inspect the controller options under the robot.
@@ -33,7 +33,10 @@ Build with PYTORCH_DIR pointing to LibTorch. The controller uses the plugin with
 
    From observations to control output
 
-.. list-table:: Model requirements
+Model file, inputs and outputs of SpotPolicyController
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Model file, inputs and outputs of SpotPolicyController
    :header-rows: 1
    :widths: 31 69
 
@@ -47,12 +50,6 @@ Build with PYTORCH_DIR pointing to LibTorch. The controller uses the plugin with
      - CPU float32 array of shape [1, input count]. The controller determines the order and number of observations.
    * - Output
      - CPU float32 vector or single-row array. Check the element count and that all values are finite.
-
-Operating notes
-------------------
-
-For loading errors, check the TorchScript format and path. For size errors, check that the policy matches the robot.
-
 
 .. seealso::
 

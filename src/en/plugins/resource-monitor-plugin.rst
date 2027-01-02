@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Choose Tools - Resource Monitor to compare the
 
    Idle display with dashes for unavailable GPU readings
 
-.. list-table:: Monitor fields
+Readings and settings in the Resource Monitor dialog
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Readings and settings in the Resource Monitor dialog
    :header-rows: 1
    :widths: 31 69
 
@@ -83,13 +86,7 @@ Comparing CSV files
 
 .. note::
 
-   Keep the dialog open while monitoring. Values update about once per second. After a pause at the limit, raise it or set it to zero before resuming.
-
-Operating notes
-------------------
-
-A dash indicates missing data. Check write permissions and free space if recording fails. The limit applies to process memory and excludes GPU memory.
-
+   Measurement stops when the dialog is hidden. Keep it open while monitoring. Values update about once per second. After a pause at the limit, raise it or set it to zero before resuming.
 
 .. seealso::
 

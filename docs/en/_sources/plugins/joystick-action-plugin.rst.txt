@@ -27,7 +27,10 @@ Consult the robot controls and open Joystick Tester. This plugin has no separate
 
    How the controller interprets an input
 
-.. list-table:: Input actions
+Input handling classes for controllers
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Input handling classes for controllers
    :header-rows: 1
    :widths: 31 69
 
@@ -47,12 +50,6 @@ Consult the robot controls and open Joystick Tester. This plugin has no separate
    :alt: From top to bottom, held input, press events and a successful long press
 
    From top to bottom, held input, press events and a successful long press
-
-Operating notes
-------------------
-
-Check the controller instructions for supported actions. Installing the plugin alone leaves existing button assignments unchanged.
-
 
 .. seealso::
 

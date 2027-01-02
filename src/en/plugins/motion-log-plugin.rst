@@ -32,7 +32,10 @@ This example uses **Tank.cnoid**. Use :doc:`/plugins/motion-capture-plugin` to r
 
    A new row appears after saving a motion
 
-.. list-table:: Replay settings
+Motion Replay dialog settings
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Motion Replay dialog settings
    :header-rows: 1
    :widths: 31 69
 
@@ -63,7 +66,7 @@ This example uses **Tank.cnoid**. The floor belongs to Labo1. The tracks on Tank
 
    Two contact episodes in six frames
 
-.. list-table:: Contact records
+.. list-table:: Context menu commands and output for CollisionSeqItem and BodyContactPointLogItem
    :header-rows: 1
    :widths: 31 69
 
@@ -75,13 +78,6 @@ This example uses **Tank.cnoid**. The floor belongs to Labo1. The tracks on Tank
      - Produces one column per link with 1 for contact and 0 for no contact.
    * - ContactState
      - A temporary sequence with the start time and frame rate of the log. Save it if needed.
-
-Operating notes
-----------------------------
-
-Check the sequence type and parent item. Replay requires the root pose in addition to any joint angles. Check references after moving files.
-
-Finish recording before extracting a nonempty log. Displaying contact points alone does not create a log. Record again with the same model if frames are missing or the link structure changed.
 
 .. seealso::
 

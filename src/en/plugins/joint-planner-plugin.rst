@@ -12,7 +12,7 @@ Overview
 
 JointPlanner searches for a motion between two poses that avoids obstacles.
 
-Set ``BUILD_JOINT_PLANNER_PLUGIN=ON`` when building Choreonoid. Required plugins include Body, OMPL.
+Set ``BUILD_JOINT_PLANNER_SAMPLE=ON`` and ``BUILD_OMPL_PLUGIN=ON`` when building Choreonoid. Required plugins include Body, OMPL.
 
 Planning a path for a robot arm
 ----------------------------------
@@ -21,7 +21,7 @@ Use the PA10 arm project below with OMPL. Add a JointMotionPlanItem under the ro
 
 .. code-block:: text
 
-   sample/JointPlanner/PA10ObstacleAvoidance.cnoid
+   sample/JointPlanner/project/PA10ObstacleAvoidance.cnoid
 
 #. Move the joints to the initial pose and choose Teach start pose.
 #. Set a different pose and choose Teach goal pose. Use the two Show commands to verify the poses.
@@ -35,7 +35,10 @@ Use the PA10 arm project below with OMPL. Add a JointMotionPlanItem under the ro
 
    Planning with intermediate poses
 
-.. list-table:: Planning commands
+JointMotionPlanItem context menu
+--------------------------------------------------------------------------------------------
+
+.. list-table:: JointMotionPlanItem context menu
    :header-rows: 1
    :widths: 31 69
 
@@ -51,12 +54,6 @@ Use the PA10 arm project below with OMPL. Add a JointMotionPlanItem under the ro
      - Checks for direct connections and searches for detours where collisions occur.
    * - Preview
      - Plays the checked motion in the scene without sending commands to hardware.
-
-Operating notes
-------------------
-
-If a stored pose intersects an obstacle, correct it and teach it again. Replan after changing a pose or modifying the scene during planning.
-
 
 .. seealso::
 

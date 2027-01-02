@@ -10,7 +10,7 @@ JoystickAdapter Plugin
 Overview
 ------------
 
-Check the input received by the computer and choose how the gamepad controls the simulation.
+Test gamepad input and start or stop a simulation. You can also control a robot with the keyboard or mouse and record and replay the inputs.
 
 Required plugins include Body.
 
@@ -20,7 +20,7 @@ Starting and stopping with a gamepad
 This example uses **Tank.cnoid**. The left stick drives Tank and the right stick turns the turret. First test the simulation controls.
 
 #. Connect the gamepad and select it in Tools - Joystick Tester. Move each axis and press and release each button.
-#. Open the Simulation view. Its left button corresponds to SELECT and the right to START. Set Options - Joystick to Off and try the regular toolbar first.
+#. Open the Simulation State view. Its left button corresponds to SELECT and the right to START. Set Options - Joystick to Off and try the regular toolbar first.
 #. Select Full Control. Press START while stopped, again during the run and once more to resume.
 #. Press SELECT to stop. Check the available actions in the view.
 
@@ -32,11 +32,16 @@ This example uses **Tank.cnoid**. The left stick drives Tank and the right stick
 
 .. figure:: images/SimulationStateView.png
    :align: center
-   :alt: Simulation view with gamepad control off
+   :alt: Simulation State view with gamepad control off
 
-   Simulation view with gamepad control off
+   Simulation State view with gamepad control off
 
-.. list-table:: Control modes
+Gamepad control modes in Joystick options
+--------------------------------------------------------------------------------------------
+
+Select a mode under Options - Joystick. Use the Joystick Tester dialog to check inputs and the Simulation State view to operate the on-screen buttons.
+
+.. list-table:: Gamepad control modes in Joystick options
    :header-rows: 1
    :widths: 31 69
 
@@ -50,18 +55,28 @@ This example uses **Tank.cnoid**. The left stick drives Tank and the right stick
      - START toggles pause and resume. SELECT stops the run.
    * - Start / Stop Only
      - START toggles start and stop. Save your work first because SELECT closes the main window.
-   * - Supported / unsupported
-     - Indicates whether a mapping exists for the device.
 
-Additional virtual joystick keys
------------------------------------
+Controlling a robot with the Virtual Joystick dialog
+--------------------------------------------------------------------------------------------
 
-.. list-table:: Keyboard assignments
+Choose Tools - Virtual Joystick. This opens a dialog separate from the standard Virtual Joystick view. For a controller that uses the default joystick, open the dialog before starting the simulation.
+
+With the dialog active, hold E. The E button lights up and the left stick moves up. Holding the on-screen button with the mouse gives the same input. Release the key or button, or switch windows, to clear the input.
+
+.. list-table:: Key assignments in the Virtual Joystick dialog
    :header-rows: 1
    :widths: 31 69
 
    * - Keys
      - Input
+   * - Arrow keys
+     - Directional pad
+   * - A / B / X / Y
+     - Matching face buttons
+   * - E / D / S / F
+     - Left stick up, down, left and right
+   * - I / K / J / L
+     - Right stick up, down, left and right
    * - Q / P
      - Left and right triggers
    * - W / O
@@ -73,11 +88,32 @@ Additional virtual joystick keys
    * - Space
      - Logo button
 
-Operating notes
-------------------
+Recording and replaying controls with JoystickLogFileItem
+--------------------------------------------------------------------------------------------
 
-Check the connection and access permissions. The default device for starting is /dev/input/js0. If the tester responds but the robot stays still, check the controller and its input device in the project.
+#. Create one JoystickLogFileItem directly under the world or the simulator.
+#. In the Property View, set Mode to Record and enter a new file name such as ``drive.yaml`` in a writable directory under Log file.
+#. If using the Virtual Joystick dialog, open it now. Start the simulation, drive for a few seconds and stop. Look for the JoystickSeq child item and check the saved path in the Message View.
+#. Switch Mode to Playback and select the saved file under Log file. Start the simulation from the initial pose. The axis and button inputs are replayed at their recorded times.
 
+.. list-table:: JoystickLogFileItem properties
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Property
+     - Description
+   * - Mode
+     - Select Record (default) or Playback.
+   * - Log file
+     - YAML file to write or read. Leave it blank (default) to record only to JoystickSeq. You can save the sequence later.
+   * - Actual log file
+     - Shows the path in use, including any time stamp.
+   * - Input device
+     - For recording, select Automatic (default), Virtual Joystick or a connected device. The first two use the dialog if it is open at the start of the run.
+   * - Time-stamp suffix
+     - Adds the recording start date and time to the file name. Off by default. Enable it for repeated runs.
+   * - Recording frame rate
+     - Samples per second, limited to the simulation step frequency. Zero (default) records every step.
 
 .. seealso::
 

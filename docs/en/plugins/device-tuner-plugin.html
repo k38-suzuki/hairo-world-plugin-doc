@@ -45,18 +45,20 @@
 <nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
-<li><p><a class="reference internal" href="#adjusting-cameras-and-lights" id="id4">Adjusting cameras and lights</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id5">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
+<li><p><a class="reference internal" href="#adjusting-cameras-and-lights" id="id6">Adjusting cameras and lights</a></p></li>
+<li><p><a class="reference internal" href="#camera-and-light-settings-in-the-device-tuner-dialog" id="id7">Camera and light settings in the Device Tuner dialog</a></p></li>
+<li><p><a class="reference internal" href="#light-device-color-intensity-and-direction" id="id8">Light device color, intensity and direction</a></p></li>
+<li><p><a class="reference internal" href="#camera-device-field-of-view-and-clipping-distances" id="id9">Camera device field of view and clipping distances</a></p></li>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>Change the field of view and illumination while the model is open.</p>
 <p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_DEVICE_TUNER_SAMPLE=ON</span></code> when building Choreonoid. Required plugins include Body.</p>
 </section>
 <section id="adjusting-cameras-and-lights">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Adjusting cameras and lights</a><a class="headerlink" href="#adjusting-cameras-and-lights" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Adjusting cameras and lights</a><a class="headerlink" href="#adjusting-cameras-and-lights" title="Link to this heading">¶</a></h2>
 <p>This example uses <strong>Tank.cnoid</strong>. Tank carries Kinect, Theta and a light named Light. Add a GL Vision Simulator under AISTSimulator to generate images.</p>
 <ol class="arabic simple">
 <li><p>Stop the simulation. Right-click Tank, choose Device Tuner and select Kinect.</p></li>
@@ -67,11 +69,14 @@
 <figure class="align-center" id="id1">
 <img alt="Device Tuner in the body context menu" src="../_images/tunerchoices.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Device Tuner in the body context menu</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Device Tuner in the body context menu</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="camera-and-light-settings-in-the-device-tuner-dialog">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Camera and light settings in the Device Tuner dialog</a><a class="headerlink" href="#camera-and-light-settings-in-the-device-tuner-dialog" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 53 </span><span class="caption-text">Device settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 57 </span><span class="caption-text">Switching devices on and off in the Device Tuner dialog</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -85,33 +90,69 @@
 <tr class="row-even"><td><p>Enabled</p></td>
 <td><p>Switches the device on or off. Also available for range sensors.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Red, green, blue</p></td>
+</tbody>
+</table>
+</section>
+<section id="light-device-color-intensity-and-direction">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Light device color, intensity and direction</a><a class="headerlink" href="#light-device-color-intensity-and-direction" title="Link to this heading">¶</a></h2>
+<p>Select a point light or spotlight in the Device Tuner dialog. Direction, beam width, cutoff angle and exponent appear only for spotlights.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 58 </span><span class="caption-text">Light device color, intensity and direction</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Red, green, blue</p></td>
 <td><p>Light color. Each component ranges from 0 to 1. Use 1 for all three to obtain white.</p></td>
 </tr>
-<tr class="row-even"><td><p>Intensity</p></td>
+<tr class="row-odd"><td><p>Intensity</p></td>
 <td><p>Light output, from 0 to 1000000.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Constant attenuation</p></td>
+<tr class="row-even"><td><p>Constant attenuation</p></td>
 <td><p>Distance-independent term, from 0 to 1000000.</p></td>
 </tr>
-<tr class="row-even"><td><p>Linear attenuation</p></td>
+<tr class="row-odd"><td><p>Linear attenuation</p></td>
 <td><p>Coefficient of distance, from 0 to 1000000 [1/m].</p></td>
 </tr>
-<tr class="row-odd"><td><p>Quadratic attenuation</p></td>
+<tr class="row-even"><td><p>Quadratic attenuation</p></td>
 <td><p>Coefficient of squared distance, from 0 to 1000000 [1/m^2].</p></td>
 </tr>
-<tr class="row-even"><td><p>Direction X, Y, Z</p></td>
+<tr class="row-odd"><td><p>Direction X, Y, Z</p></td>
 <td><p>Spotlight direction. Each component ranges from −1 to 1. At least one must be nonzero.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Beam width</p></td>
+<tr class="row-even"><td><p>Beam width</p></td>
 <td><p>Angle of the region of constant intensity, from 0 to 180 degrees.</p></td>
 </tr>
-<tr class="row-even"><td><p>Cutoff angle</p></td>
+<tr class="row-odd"><td><p>Cutoff angle</p></td>
 <td><p>Outer limit of the beam, from 0 to 180 degrees.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Exponent</p></td>
+<tr class="row-even"><td><p>Exponent</p></td>
 <td><p>Falloff outside the central beam, from 0 to 1000000.</p></td>
 </tr>
+</tbody>
+</table>
+</section>
+<section id="camera-device-field-of-view-and-clipping-distances">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Camera device field of view and clipping distances</a><a class="headerlink" href="#camera-device-field-of-view-and-clipping-distances" title="Link to this heading">¶</a></h2>
+<p>Select a camera with a normal lens in the Device Tuner dialog. For fisheye cameras and range sensors, only Enabled is available.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 59 </span><span class="caption-text">Camera device field of view and clipping distances</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
 <tr class="row-even"><td><p>Field of view</p></td>
 <td><p>0.01–179.99 degrees. A larger value shows more of the scene at a given distance.</p></td>
 </tr>
@@ -123,10 +164,6 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>Select another body if there are no supported devices. Stop if editing is disabled. Some paused changes take effect when you resume, as indicated by the message. The original model file remains unchanged.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="vfx-plugin.html"><span class="doc">VFX Plugin</span></a>, <a class="reference internal" href="tpv-camera-plugin.html"><span class="doc">TPVCamera Plugin</span></a></p>

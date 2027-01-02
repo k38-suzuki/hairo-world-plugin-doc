@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Attach the camera to Tank.
 
    Follow settings for one synchronized camera
 
-.. list-table:: Camera settings
+TPV settings dialog for the BodySyncCamera item
+--------------------------------------------------------------------------------------------
+
+.. list-table:: TPV settings dialog for the BodySyncCamera item
    :header-rows: 1
    :widths: 31 69
 
@@ -52,18 +55,6 @@ This example uses **Tank.cnoid**. Attach the camera to Tank.
      - 15–110. Larger values show more at the same distance.
    * - Recenter
      - Resets the orbit angle to zero.
-
-Operating notes
-------------------
-
-If Show TPV is disabled, leave the settings dialog open and move the camera under the body you want to follow in the item tree.
-
-The observer camera in the Scene View is independent of the sensor image in the Image View.
-
-.. note::
-
-   Defaults are 1 m distance, 15 degrees elevation, 0 degrees orbit and 45 degrees field of view. TPV and smooth following start off. Foreground hiding starts on.
-
 
 .. seealso::
 
