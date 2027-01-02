@@ -47,33 +47,42 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview" id="id8">Overview</a></p></li>
 <li><p><a class="reference internal" href="#viewing-cross-sections-of-a-dose-distribution" id="id9">Viewing cross sections of a dose distribution</a></p></li>
-<li><p><a class="reference internal" href="#dose-meters-and-gamma-cameras" id="id10">Dose meters and gamma cameras</a></p>
+<li><p><a class="reference internal" href="#dose-distribution-item-settings" id="id10">Dose distribution item settings</a></p>
 <ul>
-<li><p><a class="reference internal" href="#dosemeter-node" id="id11">DoseMeter node</a></p></li>
-<li><p><a class="reference internal" href="#fields-common-to-gamma-cameras" id="id12">Fields common to gamma cameras</a></p></li>
-<li><p><a class="reference internal" href="#pinholecamera-node" id="id13">PinholeCamera node</a></p></li>
-<li><p><a class="reference internal" href="#comptoncamera-node" id="id14">ComptonCamera node</a></p></li>
+<li><p><a class="reference internal" href="#choosing-a-sample" id="id11">Choosing a sample</a></p></li>
+<li><p><a class="reference internal" href="#phits-settings-dialog-of-the-dose-distribution-item" id="id12">PHITS settings dialog of the dose distribution item</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#operating-notes" id="id15">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#dose-distribution-item-in-the-property-view" id="id13">Dose distribution item in the Property View</a></p></li>
+<li><p><a class="reference internal" href="#dose-meters-and-gamma-cameras" id="id14">Dose meters and gamma cameras</a></p>
+<ul>
+<li><p><a class="reference internal" href="#energy-filter-of-the-gamma-image-visualization-item" id="id15">Energy filter of the gamma image visualization item</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#dosimeter-and-gamma-camera-device-settings-in-the-body-file" id="id16">Dosimeter and gamma camera device settings in the body file</a></p>
+<ul>
+<li><p><a class="reference internal" href="#dosemeter-device-settings" id="id17">DoseMeter device settings</a></p></li>
+<li><p><a class="reference internal" href="#fields-common-to-gamma-camera-devices" id="id18">Fields common to gamma camera devices</a></p></li>
+<li><p><a class="reference internal" href="#pinholecamera-device-settings" id="id19">PinholeCamera device settings</a></p></li>
+<li><p><a class="reference internal" href="#comptoncamera-device-settings" id="id20">ComptonCamera device settings</a></p></li>
+</ul>
+</li>
 </ul>
 </nav>
 <section id="overview">
 <h2><a class="toc-backref" href="#id8" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>Use a color map to examine results on a plane. You can open a saved distribution or run an external calculation.</p>
-<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_PLUGIN=ON</span></code> when building Choreonoid. The plugin requires a UNIX-like system and the Body plugin.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> when building Choreonoid. Required plugins include Body. A UNIX-like system is required.</p>
 </section>
 <section id="viewing-cross-sections-of-a-dose-distribution">
 <h2><a class="toc-backref" href="#id9" role="doc-backlink">Viewing cross sections of a dose distribution</a><a class="headerlink" href="#viewing-cross-sections-of-a-dose-distribution" title="Link to this heading">¶</a></h2>
-<p>This example uses a Tank equipped with radiation instruments. Enable GLVisionSimulator for the camera and <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> for the supplied model and controller.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Phits/sample/phits/sample/Tank-phits.cnoid
+<p>Start with the box shield example. After building the plugin, open the following project in the plugin collection. It loads a precomputed distribution from <code class="docutils literal notranslate"><span class="pre">sample/PHITS/test/BoxShield.gbin</span></code> without running an external program.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/PHITS/project/QAD/BoxShield.cnoid
 </pre></div>
 </div>
-<p>The projects <code class="docutils literal notranslate"><span class="pre">Tank-phits.cnoid</span></code>, <code class="docutils literal notranslate"><span class="pre">Tank-phits2.cnoid</span></code>, <code class="docutils literal notranslate"><span class="pre">Tank-phits3.cnoid</span></code> and the QAD example <code class="docutils literal notranslate"><span class="pre">qad1.cnoid</span></code> have no precomputed distribution. Load or calculate a matching distribution before measuring dose.</p>
-<p>To try a precomputed distribution, build with <code class="docutils literal notranslate"><span class="pre">ENABLE_QAD=ON</span></code> and <code class="docutils literal notranslate"><span class="pre">BUILD_QAD_SAMPLES=ON</span></code>. Open one of the projects from <code class="docutils literal notranslate"><span class="pre">qad2-1.cnoid</span></code> through <code class="docutils literal notranslate"><span class="pre">qad2-7.cnoid</span></code> in <code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/qad/sample/</span></code>.</p>
 <ol class="arabic simple">
 <li><p>If a distribution is already loaded, check the dose distribution item to display it. To use your own .gbin file, open it with the dose distribution loader.</p></li>
-<li><p>Right-click it and open PHITS settings. Select XY and change the position to compare sections.</p></li>
+<li><p>Right-click it and choose <strong>Configuration of PHITS</strong>. Select XY and change the position to compare sections.</p></li>
 <li><p>Switch from linear to logarithmic colors while keeping the same section.</p></li>
 <li><p>For a new calculation, use a project with source and material definitions. Set the ranges below, right-click the item and choose PHITS - Start. Wait for completion or select Stop to interrupt.</p></li>
 </ol>
@@ -82,8 +91,22 @@
 <p><span class="caption-number">Fig. 48 </span><span class="caption-text">Opening or calculating a distribution and selecting a section</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="dose-distribution-item-settings">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Dose distribution item settings</a><a class="headerlink" href="#dose-distribution-item-settings" title="Link to this heading">¶</a></h2>
+<section id="choosing-a-sample">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Choosing a sample</a><a class="headerlink" href="#choosing-a-sample" title="Link to this heading">¶</a></h3>
+<p>Under <code class="docutils literal notranslate"><span class="pre">sample/PHITS/</span></code>, <code class="docutils literal notranslate"><span class="pre">model/</span></code> contains the models, <code class="docutils literal notranslate"><span class="pre">project/</span></code> the projects and <code class="docutils literal notranslate"><span class="pre">test/</span></code> the precomputed distributions. Append <code class="docutils literal notranslate"><span class="pre">.cnoid</span></code> to the project names below.</p>
+<ul class="simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">project/QAD/</span></code>, compare the shield shapes in <code class="docutils literal notranslate"><span class="pre">BoxShield</span></code> and <code class="docutils literal notranslate"><span class="pre">CylinderShield</span></code>. Each has a <code class="docutils literal notranslate"><span class="pre">-Translated</span></code> variant for position and a <code class="docutils literal notranslate"><span class="pre">-Rotated</span></code> variant for orientation. These six projects and <code class="docutils literal notranslate"><span class="pre">BoxShield-MultipleSources</span></code> include precomputed distributions. <code class="docutils literal notranslate"><span class="pre">MultipleSources</span></code> has no saved distribution.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">project/PHITS/</span></code>, Tank carries a dose meter and cameras. Use <code class="docutils literal notranslate"><span class="pre">Tank-SingleSource</span></code> for one source, <code class="docutils literal notranslate"><span class="pre">Tank-MultipleSources</span></code> for several sources and <code class="docutils literal notranslate"><span class="pre">Tank-MixedSources</span></code> for a source containing multiple nuclides. The cameras require <code class="docutils literal notranslate"><span class="pre">BUILD_GL_VISION_SIMULATOR_PLUGIN=ON</span></code>.</p></li>
+</ul>
+<p>For the three Tank projects and <code class="docutils literal notranslate"><span class="pre">MultipleSources</span></code>, load a distribution matching the source and shield arrangement or calculate it before measuring dose.</p>
+</section>
+<section id="phits-settings-dialog-of-the-dose-distribution-item">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">PHITS settings dialog of the dose distribution item</a><a class="headerlink" href="#phits-settings-dialog-of-the-dose-distribution-item" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 67 </span><span class="caption-text">Calculation and display settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 67 </span><span class="caption-text">Calculation and section display in the PHITS settings dialog</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -95,7 +118,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Code</p></td>
-<td><p>Select PHITS or, when available, QAD. Install the external runtime separately.</p></td>
+<td><p>Select PHITS or QAD. Install the corresponding program before starting a calculation.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Histories (maxcas)</p></td>
 <td><p>Histories per batch, at least 1. Initial value 1000.</p></td>
@@ -127,31 +150,17 @@
 <tr class="row-even"><td><p>Position</p></td>
 <td><p>Set Z for XY, X for YZ or Y for ZX.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Message output</p></td>
+<tr class="row-odd"><td><p>Put messages</p></td>
 <td><p>Displays external calculation progress in the Message View.</p></td>
-</tr>
-<tr class="row-even"><td><p>Color scale</p></td>
-<td><p>Linear shows differences in value. Logarithmic helps compare orders of magnitude.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Default nuclide table</p></td>
-<td><p>File defining radioactive nuclides.</p></td>
-</tr>
-<tr class="row-even"><td><p>Element table</p></td>
-<td><p>File defining the elements in the materials.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="dose-meters-and-gamma-cameras">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">Dose meters and gamma cameras</a><a class="headerlink" href="#dose-meters-and-gamma-cameras" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Add a DoseSimulator item under the simulator. Check the color scale and default shielding table.</p></li>
-<li><p>Move a vehicle with a DoseMeter through the distribution and observe the display.</p></li>
-<li><p>Add a GammaImager item under the body with a gamma camera. Select its gamma image visualization child and check histories, batches and message output.</p></li>
-<li><p>Right-click the visualization item and choose PHITS - Start. Select this item specifically to compute the camera image instead of the entire distribution.</p></li>
-</ol>
+</section>
+<section id="dose-distribution-item-in-the-property-view">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Dose distribution item in the Property View</a><a class="headerlink" href="#dose-distribution-item-in-the-property-view" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 68 </span><span class="caption-text">Definition files</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 68 </span><span class="caption-text">Dose distribution item in the Property View</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -162,30 +171,50 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Default nuclide table</p></td>
-<td><p>Nuclide definitions for the gamma imager.</p></td>
+<tr class="row-even"><td><p>ColorScale</p></td>
+<td><p>Linear shows differences in value. Logarithmic helps compare orders of magnitude.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Element table</p></td>
-<td><p>Element definition file.</p></td>
+<tr class="row-odd"><td><p>Default nuclide table</p></td>
+<td><p>File defining radioactive nuclides.</p></td>
 </tr>
-<tr class="row-even"><td><p>Energy filter</p></td>
-<td><p>File defining the energy range of interest.</p></td>
+<tr class="row-even"><td><p>Default element table</p></td>
+<td><p>File defining the elements in the materials.</p></td>
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Tank uses GLVisionSimulatorItem for its cameras. The context menu does not provide an energy filter editor.</p>
-</div>
+</section>
+<section id="dose-meters-and-gamma-cameras">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">Dose meters and gamma cameras</a><a class="headerlink" href="#dose-meters-and-gamma-cameras" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Add a DoseSimulator item under the simulator. Check ColorScale and Default shield table.</p></li>
+<li><p>Move a vehicle with a DoseMeter through the distribution and observe the display.</p></li>
+<li><p>Add a GammaImager item under the body with a gamma camera. Select its gamma image visualization child and check histories, batches and message output.</p></li>
+<li><p>Right-click the visualization item and choose PHITS - Start. Select this item specifically to compute the camera image instead of the entire distribution.</p></li>
+</ol>
+<p>The default definitions are in <code class="docutils literal notranslate"><span class="pre">sample/PHITS/share/default/</span></code> in the plugin collection. The plugin uses <code class="docutils literal notranslate"><span class="pre">nuclides.yaml</span></code> for nuclides, <code class="docutils literal notranslate"><span class="pre">elements.yaml</span></code> for elements and <code class="docutils literal notranslate"><span class="pre">shields.yaml</span></code> for shields. The build places these files in <code class="docutils literal notranslate"><span class="pre">default/</span></code> under the shared data directory.</p>
+<section id="energy-filter-of-the-gamma-image-visualization-item">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Energy filter of the gamma image visualization item</a><a class="headerlink" href="#energy-filter-of-the-gamma-image-visualization-item" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Select the gamma image visualization item for the pinhole camera. In the Property View, set <strong>Energy channels</strong>. The default is 60 equal intervals from 0 to 3 MeV.</p></li>
+<li><p>Choose <strong>PHITS</strong> - <strong>Start</strong> from the context menu. If you change the channel count after calculating an image, run the calculation again.</p></li>
+<li><p>When the image data has at least two channels, use <strong>Energy filter</strong> to select the channels to display.</p></li>
+</ol>
+<p><strong>All energies</strong> uses every channel. For <strong>Energy range</strong>, enter <strong>Minimum energy</strong> and <strong>Maximum energy</strong> in MeV. The image includes each channel that overlaps the specified range.</p>
+<p>Select a nuclide to include the channels containing its emission energies. Select a numerical energy band to display just that channel. Other nuclides in the same channel also contribute to the image. Save the project to keep the settings.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The example illustrates simulation controls. Do not use its colors or numerical results to assess safety at a real work site.</p>
 </div>
-<section id="dosemeter-node">
-<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id11" role="doc-backlink">DoseMeter node</a><a class="headerlink" href="#dosemeter-node" title="Link to this heading">¶</a></h3>
+</section>
+</section>
+<section id="dosimeter-and-gamma-camera-device-settings-in-the-body-file">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">Dosimeter and gamma camera device settings in the body file</a><a class="headerlink" href="#dosimeter-and-gamma-camera-device-settings-in-the-body-file" title="Link to this heading">¶</a></h2>
+<p>In the body file’s <code class="docutils literal notranslate"><span class="pre">links</span></code> list, add one node per device to the mounting link’s <code class="docutils literal notranslate"><span class="pre">elements</span></code> list.</p>
+<section id="dosemeter-device-settings">
+<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id17" role="doc-backlink">DoseMeter device settings</a><a class="headerlink" href="#dosemeter-device-settings" title="Link to this heading">¶</a></h3>
 <p>Places a dosimeter on the robot within a simulated dose distribution.</p>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 69 </span><span class="caption-text">DoseMeter fields</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 69 </span><span class="caption-text">DoseMeter device fields</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -200,28 +229,37 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">DoseMeter</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
-<td><p>Shows or hides the dosimeter. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+<td><p>Enables measurement by default (<code class="docutils literal notranslate"><span class="pre">true</span></code>). With <code class="docutils literal notranslate"><span class="pre">false</span></code>, the dose rate is zero and the accumulated dose stays constant.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows the meter symbol while measuring. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>. On the supplied Tank, <code class="docutils literal notranslate"><span class="pre">DoseMeter_PNS</span></code> and <code class="docutils literal notranslate"><span class="pre">DoseMeter_PWS</span></code> set this to <code class="docutils literal notranslate"><span class="pre">false</span></code> to measure with the symbol hidden.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
 <td><p>RGB display colour. Defaults to white, <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span> <span class="pre">]</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
-<td><p>Name of the shielding material. Empty by default.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>Enter the shielding material’s <code class="docutils literal notranslate"><span class="pre">name</span></code> exactly as it appears in the shielding table, including case. Empty by default.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
 <td><p>Shield thickness. Defaults to 0. To enable shielding, specify a material and a positive thickness.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
 <td><p>Initial accumulated dose. Defaults to 0.</p></td>
 </tr>
 </tbody>
 </table>
+<p>If shielding is enabled and the material is missing from the table or the shielding data cannot be loaded, the Message view reports an error and dose calculation does not start. Check the material name and table path, then restart the simulation.</p>
+<p>When you reload a dose distribution during simulation, the result depends on which data failed to load.</p>
+<ul class="simple">
+<li><p>If the distribution file fails to load, dose calculation continues with the previous distribution. Check the file and reload it.</p></li>
+<li><p>If the new distribution loads but the shielding data fails to load, the dose rate and accumulated dose stop updating. The displayed values are the last readings before the failure. Check the shielding table and reload the distribution.</p></li>
+</ul>
 </section>
-<section id="fields-common-to-gamma-cameras">
-<h3><a class="toc-backref" href="#id12" role="doc-backlink">Fields common to gamma cameras</a><a class="headerlink" href="#fields-common-to-gamma-cameras" title="Link to this heading">¶</a></h3>
+<section id="fields-common-to-gamma-camera-devices">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Fields common to gamma camera devices</a><a class="headerlink" href="#fields-common-to-gamma-camera-devices" title="Link to this heading">¶</a></h3>
 <p>For PinholeCamera and ComptonCamera, set the size of the optical image separately from the grid used for the radiation distribution.</p>
 <table class="docutils align-default" id="id5">
-<caption><span class="caption-number">Table 70 </span><span class="caption-text">Gamma camera fields</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 70 </span><span class="caption-text">Gamma camera device fields</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -273,7 +311,7 @@
 </tr>
 </tbody>
 </table>
-<p>The pinhole camera in <code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/phits/model/Tank.body</span></code> uses a 640 × 480 image and a 10 × 10 radiation grid. The following excerpt shows the relevant settings.</p>
+<p>The pinhole camera in <code class="docutils literal notranslate"><span class="pre">sample/PHITS/model/tank/Tank.body</span></code> uses a 640 × 480 image and a 10 × 10 radiation grid. The following excerpt shows the relevant settings.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">elements</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
@@ -286,11 +324,11 @@
 </pre></div>
 </div>
 </section>
-<section id="pinholecamera-node">
-<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">PinholeCamera node</a><a class="headerlink" href="#pinholecamera-node" title="Link to this heading">¶</a></h3>
+<section id="pinholecamera-device-settings">
+<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">PinholeCamera device settings</a><a class="headerlink" href="#pinholecamera-device-settings" title="Link to this heading">¶</a></h3>
 <p>Defines a camera that uses radiation passing through a small opening in a shield.</p>
 <table class="docutils align-default" id="id6">
-<caption><span class="caption-number">Table 71 </span><span class="caption-text">PinholeCamera fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 71 </span><span class="caption-text">PinholeCamera device fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -314,11 +352,11 @@
 </table>
 <p>The loader also reads <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">GammaCamera</span></code> as a pinhole camera.</p>
 </section>
-<section id="comptoncamera-node">
-<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id14" role="doc-backlink">ComptonCamera node</a><a class="headerlink" href="#comptoncamera-node" title="Link to this heading">¶</a></h3>
+<section id="comptoncamera-device-settings">
+<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id20" role="doc-backlink">ComptonCamera device settings</a><a class="headerlink" href="#comptoncamera-device-settings" title="Link to this heading">¶</a></h3>
 <p>Defines a Compton camera with a scatterer and an absorber.</p>
 <table class="docutils align-default" id="id7">
-<caption><span class="caption-number">Table 72 </span><span class="caption-text">ComptonCamera fields</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 72 </span><span class="caption-text">ComptonCamera device fields</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -349,15 +387,11 @@
 </tr>
 </tbody>
 </table>
-</section>
-</section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>If GammaData is missing, check that the distribution was loaded in the same world. External calculations require phits.sh or QAD-CGGP2R. The QAD option appears when PATH includes QADGP2R.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="vfx-plugin.html"><span class="doc">VFX Plugin</span></a>, <a class="reference internal" href="resource-monitor-plugin.html"><span class="doc">ResourceMonitor Plugin</span></a></p>
 </div>
+</section>
 </section>
 </section>
 

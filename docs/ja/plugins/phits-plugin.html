@@ -46,49 +46,68 @@
 <nav class="contents local" id="id1">
 <p class="topic-title">目次</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#id2" id="id15">PHITSプラグインの概要</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id16">線量分布を断面で見る</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id17">PHITSプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id18">線量計とガンマカメラ</a></p>
+<li><p><a class="reference internal" href="#id2" id="id19">PHITSプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id20">線量分布を断面で見る</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id21">線量分布アイテムの設定</a></p>
 <ul>
-<li><p><a class="reference internal" href="#dosemeter" id="id19">DoseMeterノード</a></p></li>
-<li><p><a class="reference internal" href="#id6" id="id20">ガンマカメラに共通のフィールド</a></p></li>
-<li><p><a class="reference internal" href="#pinholecamera" id="id21">PinholeCameraノード</a></p></li>
-<li><p><a class="reference internal" href="#comptoncamera" id="id22">ComptonCameraノード</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id22">サンプルの選び方</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id23">線量分布アイテムの「PHITSの設定」ダイアログ</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#id7" id="id23">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id7" id="id24">線量分布アイテムのプロパティビューでの設定</a></p></li>
+<li><p><a class="reference internal" href="#id8" id="id25">線量計とガンマカメラ</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id9" id="id26">ガンマ画像可視化アイテムのエネルギーフィルタ</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#id10" id="id27">ボディファイルのデバイス設定（線量計とガンマカメラ）</a></p>
+<ul>
+<li><p><a class="reference internal" href="#dosemeter" id="id28">デバイス「DoseMeter」の設定</a></p></li>
+<li><p><a class="reference internal" href="#id11" id="id29">ガンマカメラデバイスの共通設定</a></p></li>
+<li><p><a class="reference internal" href="#pinholecamera" id="id30">デバイス「PinholeCamera」の設定</a></p></li>
+<li><p><a class="reference internal" href="#comptoncamera" id="id31">デバイス「ComptonCamera」の設定</a></p></li>
+</ul>
+</li>
 </ul>
 </nav>
 <section id="id2">
-<h2><a class="toc-backref" href="#id15" role="doc-backlink">PHITSプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">PHITSプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>空間の計算結果を色分けして調べます。保存済みの分布を表示する作業と、外部プログラムで分布を計算する作業を分けて説明します。</p>
-<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_PLUGIN=ON</span></code> を指定しておきます。UNIX系の環境とBodyプラグインが必要です。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> を指定しておきます。本プラグインはBodyプラグインに依存しています。UNIX系の環境が必要です。</p>
 </section>
 <section id="id3">
-<h2><a class="toc-backref" href="#id16" role="doc-backlink">線量分布を断面で見る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>この例では放射線計測用の機器を搭載したTankを使用します。カメラにはGLVisionSimulatorが必要です。付属モデルとコントローラには <code class="docutils literal notranslate"><span class="pre">BUILD_PHITS_SAMPLES=ON</span></code> を指定し、ビルド後に以下のプロジェクトを開きます。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Phits/sample/phits/sample/Tank-phits.cnoid
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">線量分布を断面で見る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>まず、直方体の遮蔽体を配置した例を使います。ビルド後にプラグイン集の次のプロジェクトを開くと、計算済みの線量分布（<code class="docutils literal notranslate"><span class="pre">sample/PHITS/test/BoxShield.gbin</span></code>）が読み込まれます。外部計算プログラムは必要ありません。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/PHITS/project/QAD/BoxShield.cnoid
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Tank-phits.cnoid</span></code> 、<code class="docutils literal notranslate"><span class="pre">Tank-phits2.cnoid</span></code> 、<code class="docutils literal notranslate"><span class="pre">Tank-phits3.cnoid</span></code> とQADの <code class="docutils literal notranslate"><span class="pre">qad1.cnoid</span></code> には計算済みの線量分布がありません。線量を測定する前に、対応する分布を読み込むか計算してください。</p>
-<p>計算済みの分布で試すには、<code class="docutils literal notranslate"><span class="pre">ENABLE_QAD=ON</span></code> と <code class="docutils literal notranslate"><span class="pre">BUILD_QAD_SAMPLES=ON</span></code> を指定してビルドし、<code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/qad/sample/</span></code> の <code class="docutils literal notranslate"><span class="pre">qad2-1.cnoid</span></code> ～ <code class="docutils literal notranslate"><span class="pre">qad2-7.cnoid</span></code> のいずれかを開きます。</p>
 <ol class="arabic simple">
 <li><p>分布を読み込み済みの場合は、線量分布アイテムにチェックを入れます。手元の .gbin を使う場合は「線量分布」で開きます。</p></li>
 <li><p>線量分布アイテムを右クリックし「PHITSの設定」を開きます。平面を XY にし、位置を変えて断面を見比べます。</p></li>
 <li><p>カラースケールを線形にしてから対数へ切り替え、同じ断面の見え方を確認します。</p></li>
 <li><p>新たに計算する場合は、線源や材料の定義が揃ったプロジェクトを開き、下記の範囲を設定します。右クリックの「PHITS」-「開始」で実行し、終了の表示を待ちます。中断する場合は「停止」を選びます。</p></li>
 </ol>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id12">
 <img alt="線量分布を断面で見る際の手順" src="../_images/PHITS-flow.svg" /><figcaption>
-<p><span class="caption-number">図 48 </span><span class="caption-text">線量分布を断面で見る際の手順</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+<p><span class="caption-number">図 48 </span><span class="caption-text">線量分布を断面で見る際の手順</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
 <section id="id4">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">PHITSプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id9">
-<caption><span class="caption-number">表 67 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">線量分布アイテムの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">サンプルの選び方</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">sample/PHITS/</span></code> の下に、モデル（<code class="docutils literal notranslate"><span class="pre">model/</span></code>）、プロジェクト（<code class="docutils literal notranslate"><span class="pre">project/</span></code>）、計算済みの分布（<code class="docutils literal notranslate"><span class="pre">test/</span></code>）があります。以下のプロジェクト名には拡張子 <code class="docutils literal notranslate"><span class="pre">.cnoid</span></code> を付けてください。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">project/QAD/</span></code> では、<code class="docutils literal notranslate"><span class="pre">BoxShield</span></code> と <code class="docutils literal notranslate"><span class="pre">CylinderShield</span></code> で遮蔽体の形状を比較します。それぞれに位置を変えた <code class="docutils literal notranslate"><span class="pre">-Translated</span></code> と向きを変えた <code class="docutils literal notranslate"><span class="pre">-Rotated</span></code> があります。この6例と <code class="docutils literal notranslate"><span class="pre">BoxShield-MultipleSources</span></code> は計算済みです。<code class="docutils literal notranslate"><span class="pre">MultipleSources</span></code> には分布が付属しません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">project/PHITS/</span></code> では、線量計とカメラを搭載したTankを使います。<code class="docutils literal notranslate"><span class="pre">Tank-SingleSource</span></code> は単一の線源、<code class="docutils literal notranslate"><span class="pre">Tank-MultipleSources</span></code> は複数の線源、<code class="docutils literal notranslate"><span class="pre">Tank-MixedSources</span></code> は複数の核種を含む線源を使う例です。カメラには <code class="docutils literal notranslate"><span class="pre">BUILD_GL_VISION_SIMULATOR_PLUGIN=ON</span></code> が必要です。</p></li>
+</ul>
+<p>Tankの3例と <code class="docutils literal notranslate"><span class="pre">MultipleSources</span></code> では、測定前に線源と遮蔽体の配置に合った分布を読み込むか、新たに計算します。</p>
+</section>
+<section id="id6">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">線量分布アイテムの「PHITSの設定」ダイアログ</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 67 </span><span class="caption-text">線量分布アイテムの計算条件と断面表示</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -100,7 +119,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>コード</p></td>
-<td><p>PHITS または対応環境での QAD。外部実行環境は別途必要です。</p></td>
+<td><p>PHITS または QAD を選びます。計算には選択したコードの実行環境が必要です。</p></td>
 </tr>
 <tr class="row-odd"><td><p>ヒストリ（maxcas）</p></td>
 <td><p>１バッチに含める履歴数です。1 以上で、設定画面の作成時は 1000 です。</p></td>
@@ -135,28 +154,14 @@
 <tr class="row-odd"><td><p>メッセージの出力</p></td>
 <td><p>外部計算の経過をメッセージビューで確認します。</p></td>
 </tr>
-<tr class="row-even"><td><p>カラースケール</p></td>
-<td><p>線形は値の差を、対数は桁の異なる分布を見比べるときに使います。</p></td>
-</tr>
-<tr class="row-odd"><td><p>デフォルト核種テーブル</p></td>
-<td><p>放射性核種の定義ファイルを指定します。</p></td>
-</tr>
-<tr class="row-even"><td><p>元素テーブル</p></td>
-<td><p>材料を構成する元素の定義ファイルを指定します。</p></td>
-</tr>
 </tbody>
 </table>
 </section>
-<section id="id5">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">線量計とガンマカメラ</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>シミュレータの下に線量シミュレータアイテムを置きます。カラースケールとデフォルト遮蔽体テーブルを確認します。</p></li>
-<li><p>DoseMeter を持つ機体を分布の範囲内で動かし、表示が変化するかを確かめます。</p></li>
-<li><p>ガンマカメラを持つボディの下にガンマイメージャアイテムを置きます。その子のガンマ画像可視化アイテムを選び、ヒストリ、バッチ、メッセージの出力を確認します。</p></li>
-<li><p>対象の可視化アイテムを右クリックし「PHITS」-「開始」を選びます。線量分布全体の計算と対象を取り違えないようにします。</p></li>
-</ol>
-<table class="docutils align-default" id="id10">
-<caption><span class="caption-number">表 68 </span><span class="caption-text">定義ファイル</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+</section>
+<section id="id7">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">線量分布アイテムのプロパティビューでの設定</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 68 </span><span class="caption-text">線量分布アイテムのプロパティビューでの設定</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -167,30 +172,50 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>デフォルト核種テーブル</p></td>
-<td><p>ガンマイメージャで使用する核種の定義ファイルです。</p></td>
+<tr class="row-even"><td><p>カラースケール</p></td>
+<td><p>線形は値の差を、対数は桁の異なる分布を見比べるときに使います。</p></td>
 </tr>
-<tr class="row-odd"><td><p>元素テーブル</p></td>
-<td><p>元素の定義ファイルです。</p></td>
+<tr class="row-odd"><td><p>デフォルト核種テーブル</p></td>
+<td><p>放射性核種の定義ファイルを指定します。</p></td>
 </tr>
-<tr class="row-even"><td><p>エナジーフィルタ</p></td>
-<td><p>対象とするエネルギーの範囲を定義したファイルです。</p></td>
+<tr class="row-even"><td><p>デフォルト元素テーブル</p></td>
+<td><p>材料を構成する元素の定義ファイルを指定します。</p></td>
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">注釈</p>
-<p>Tankのカメラには GLVisionSimulatorItem を使用します。エナジーフィルタは右クリックメニューからは編集できません。</p>
-</div>
+</section>
+<section id="id8">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">線量計とガンマカメラ</a><a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>シミュレータの下に線量シミュレータアイテムを置きます。カラースケールとデフォルト遮蔽体テーブルを確認します。</p></li>
+<li><p>DoseMeter を持つ機体を分布の範囲内で動かし、表示が変化するかを確かめます。</p></li>
+<li><p>ガンマカメラを持つボディの下にガンマイメージャアイテムを置きます。その子のガンマ画像可視化アイテムを選び、ヒストリ、バッチ、メッセージの出力を確認します。</p></li>
+<li><p>対象の可視化アイテムを右クリックし「PHITS」-「開始」を選びます。線量分布全体の計算と対象を取り違えないようにします。</p></li>
+</ol>
+<p>標準の定義ファイルは、プラグイン集の <code class="docutils literal notranslate"><span class="pre">sample/PHITS/share/default/</span></code> にあります。核種には <code class="docutils literal notranslate"><span class="pre">nuclides.yaml</span></code>、元素には <code class="docutils literal notranslate"><span class="pre">elements.yaml</span></code>、遮蔽体には <code class="docutils literal notranslate"><span class="pre">shields.yaml</span></code> を使用します。ビルド後は共有ディレクトリの <code class="docutils literal notranslate"><span class="pre">default/</span></code> に配置されます。</p>
+<section id="id9">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">ガンマ画像可視化アイテムのエネルギーフィルタ</a><a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>ピンホールカメラのガンマ画像可視化アイテムを選び、プロパティビューで「エネルギーチャンネル数」を設定します。初期値は60で、0～3 MeVを等分します。</p></li>
+<li><p>右クリックメニューの「PHITS」-「開始」で計算します。計算後にチャンネル数を変更した場合は再計算します。</p></li>
+<li><p>画像のデータが2チャンネル以上のとき、「エネルギーフィルタ」で表示する範囲を選びます。</p></li>
+</ol>
+<p>「全エネルギー」では全チャンネルを使用します。「エネルギー範囲」では「最小エネルギー」と「最大エネルギー」を MeV で指定します。指定範囲と重なるチャンネルが対象です。</p>
+<p>核種名を選ぶと、その核種の放出エネルギーを含むチャンネルを使用します。数値で表示されたエネルギー帯を選ぶと、その1チャンネルだけを使用します。同じチャンネルに含まれる別の核種の寄与も表示されます。設定を残すにはプロジェクトを保存します。</p>
 <div class="admonition warning">
 <p class="admonition-title">警告</p>
 <p>ここではシミュレーションの画面操作を扱います。図の色やサンプルの数値を、実際の作業場所の安全判定に使わないでください。</p>
 </div>
+</section>
+</section>
+<section id="id10">
+<h2><a class="toc-backref" href="#id27" role="doc-backlink">ボディファイルのデバイス設定（線量計とガンマカメラ）</a><a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p>ボディファイルの <code class="docutils literal notranslate"><span class="pre">links</span></code> で、取り付け先リンクの <code class="docutils literal notranslate"><span class="pre">elements</span></code> にデバイスごとに一つのノードを追加します。</p>
 <section id="dosemeter">
-<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id19" role="doc-backlink">DoseMeterノード</a><a class="headerlink" href="#dosemeter" title="Link to this heading">¶</a></h3>
+<span id="device-dosemeter"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id28" role="doc-backlink">デバイス「DoseMeter」の設定</a><a class="headerlink" href="#dosemeter" title="Link to this heading">¶</a></h3>
 <p>線量分布の中で、機体に取り付けた線量計の位置を指定します。</p>
-<table class="docutils align-default" id="id11">
-<caption><span class="caption-number">表 69 </span><span class="caption-text">DoseMeterノードのフィールド</span><a class="headerlink" href="#id11" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-number">表 69 </span><span class="caption-text">デバイス「DoseMeter」のフィールド</span><a class="headerlink" href="#id15" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -205,28 +230,37 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">DoseMeter</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
-<td><p>線量計の表示を切り替えます。初期値は <code class="docutils literal notranslate"><span class="pre">false</span></code> です。</p></td>
+<td><p>線量の計測を有効にします。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。<code class="docutils literal notranslate"><span class="pre">false</span></code> にすると線量率は 0 になり、積算線量は増えません。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>計測中に線量計の記号を表示します。初期値は <code class="docutils literal notranslate"><span class="pre">true</span></code> です。付属のTankの <code class="docutils literal notranslate"><span class="pre">DoseMeter_PNS</span></code> と <code class="docutils literal notranslate"><span class="pre">DoseMeter_PWS</span></code> では <code class="docutils literal notranslate"><span class="pre">false</span></code> にして、記号を表示せずに計測します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
 <td><p>表示色を RGB で指定します。初期値は白 <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span> <span class="pre">]</span></code> です。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
-<td><p>遮蔽材の名前です。初期値は空文字列です。</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>遮蔽体テーブルの <code class="docutils literal notranslate"><span class="pre">name</span></code> と同じ名前を大文字と小文字を区別して指定します。初期値は空文字列です。</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
 <td><p>遮蔽材の厚さです。初期値は 0 です。材質を指定し、厚さを正の値にすると遮蔽が有効になります。</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset_dose</span></code></p></td>
 <td><p>積算線量の初期値です。初期値は 0 です。</p></td>
 </tr>
 </tbody>
 </table>
+<p>遮蔽を有効にしたときに材質がテーブルにない場合や、遮蔽データを読み込めない場合は、メッセージビューにエラーが表示され、線量計算は始まりません。材質名とテーブルのパスを確認してから、シミュレーションを開始し直してください。</p>
+<p>実行中に線量分布を再読み込みした場合は、読み込みに失敗したデータによって動作が異なります。</p>
+<ul class="simple">
+<li><p>線量分布ファイルの読み込みに失敗した場合は、それまでの分布で線量計算を続けます。ファイルを確認して再読み込みしてください。</p></li>
+<li><p>新しい分布を読み込んだ後に遮蔽データの読み込みに失敗した場合は、線量率と積算線量の更新が止まります。表示値は停止直前の値です。遮蔽体テーブルを確認し、線量分布を再読み込みしてください。</p></li>
+</ul>
 </section>
-<section id="id6">
-<h3><a class="toc-backref" href="#id20" role="doc-backlink">ガンマカメラに共通のフィールド</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">ガンマカメラデバイスの共通設定</a><a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <p>PinholeCamera と ComptonCamera では、通常のカメラ画像の大きさと放射線の分布を計算するための分割数を別々に指定します。</p>
-<table class="docutils align-default" id="id12">
-<caption><span class="caption-number">表 70 </span><span class="caption-text">ガンマカメラのフィールド</span><a class="headerlink" href="#id12" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-number">表 70 </span><span class="caption-text">ガンマカメラデバイスの共通フィールド</span><a class="headerlink" href="#id16" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -278,7 +312,7 @@
 </tr>
 </tbody>
 </table>
-<p>例えば、付属の <code class="docutils literal notranslate"><span class="pre">sample/Phits/sample/phits/model/Tank.body</span></code> のピンホールカメラでは、画像は横640画素、縦480画素で、放射線分布は横10、縦10に分割しています。以下は設定の一部です。</p>
+<p>例えば、付属の <code class="docutils literal notranslate"><span class="pre">sample/PHITS/model/tank/Tank.body</span></code> のピンホールカメラでは、画像は横640画素、縦480画素で、放射線分布は横10、縦10に分割しています。以下は設定の一部です。</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">elements</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PinholeCamera</span>
@@ -292,10 +326,10 @@
 </div>
 </section>
 <section id="pinholecamera">
-<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id21" role="doc-backlink">PinholeCameraノード</a><a class="headerlink" href="#pinholecamera" title="Link to this heading">¶</a></h3>
+<span id="device-pinholecamera"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id30" role="doc-backlink">デバイス「PinholeCamera」の設定</a><a class="headerlink" href="#pinholecamera" title="Link to this heading">¶</a></h3>
 <p>遮蔽体の小さな穴を通る放射線を利用するカメラを定義します。</p>
-<table class="docutils align-default" id="id13">
-<caption><span class="caption-number">表 71 </span><span class="caption-text">PinholeCameraノードのフィールド</span><a class="headerlink" href="#id13" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-number">表 71 </span><span class="caption-text">デバイス「PinholeCamera」のフィールド</span><a class="headerlink" href="#id17" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -320,10 +354,10 @@
 <p><code class="docutils literal notranslate"><span class="pre">type</span></code> に <code class="docutils literal notranslate"><span class="pre">GammaCamera</span></code> を指定した場合も、ピンホールカメラとして読み込まれます。</p>
 </section>
 <section id="comptoncamera">
-<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id22" role="doc-backlink">ComptonCameraノード</a><a class="headerlink" href="#comptoncamera" title="Link to this heading">¶</a></h3>
+<span id="device-comptoncamera"></span><span id="index-3"></span><h3><a class="toc-backref" href="#id31" role="doc-backlink">デバイス「ComptonCamera」の設定</a><a class="headerlink" href="#comptoncamera" title="Link to this heading">¶</a></h3>
 <p>散乱体と吸収体を用いるコンプトンカメラを定義します。</p>
-<table class="docutils align-default" id="id14">
-<caption><span class="caption-number">表 72 </span><span class="caption-text">ComptonCameraノードのフィールド</span><a class="headerlink" href="#id14" title="Link to this table">¶</a></caption>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-number">表 72 </span><span class="caption-text">デバイス「ComptonCamera」のフィールド</span><a class="headerlink" href="#id18" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -354,12 +388,8 @@
 </tr>
 </tbody>
 </table>
-</section>
-</section>
-<section id="id7">
-<h2><a class="toc-backref" href="#id23" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>「GammaData が見つかりません」と表示されたら、同じワールドに分布データを読み込んだか確認します。外部計算には phits.sh または QAD-CGGP2R の実行環境が必要です。QAD の選択肢は PATH に QADGP2R が含まれる場合に表示されます。</p>
 <p>関連項目　<a class="reference internal" href="vfx-plugin.html"><span class="doc">VFXプラグイン</span></a> ・ <a class="reference internal" href="resource-monitor-plugin.html"><span class="doc">ResourceMonitorプラグイン</span></a></p>
+</section>
 </section>
 </section>
 
