@@ -31,7 +31,7 @@ Check the Message view at startup. If a plugin is missing, look for its file in 
 Models and work environments
 ------------------------------------------------------------
 
-Create models of stairs and pipes and place them in a robot’s work area. For a competition, set up checkpoints and scores or load the course and robots for a particular mission.
+Create models of stairs and pipes and place them in a robot’s work area. For a competition, manage session timing and scores or load the course and robots for a particular mission.
 
 .. toctree::
    :maxdepth: 1
@@ -40,7 +40,9 @@ Create models of stairs and pipes and place them in a robot’s work area. For a
    world-edit-plugin
    display-plugin
    simple-collider-plugin
-   task-edit-plugin
+   visual-marker-plugin
+   wrs-session-plugin
+   wrs-session-extension-plugin
    wrs-util-plugin
 
 Simulation plugins

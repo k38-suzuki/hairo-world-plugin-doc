@@ -15,7 +15,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="CFD Plugin" href="cfd-plugin.html" />
-    <link rel="prev" title="TaskEdit Plugin" href="task-edit-plugin.html" /> 
+    <link rel="prev" title="WRSSessionExtension Plugin" href="wrs-session-extension-plugin.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
@@ -27,7 +27,7 @@
           <a href="cfd-plugin.html" title="CFD Plugin"
              accesskey="N">next</a> |</li>
         <li class="right" >
-          <a href="task-edit-plugin.html" title="TaskEdit Plugin"
+          <a href="wrs-session-extension-plugin.html" title="WRSSessionExtension Plugin"
              accesskey="P">previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
@@ -46,41 +46,35 @@
 <p class="topic-title">Contents</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
-<li><p><a class="reference internal" href="#recording-a-world-log" id="id6">Recording a world log</a></p></li>
-<li><p><a class="reference internal" href="#assembling-a-mission" id="id7">Assembling a mission</a></p></li>
-<li><p><a class="reference internal" href="#editing-a-mission" id="id8">Editing a mission</a></p></li>
-<li><p><a class="reference internal" href="#structure-of-wrs2018-yaml" id="id9">Structure of wrs2018.yaml</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id10">Operating notes</a></p></li>
-<li><p><a class="reference internal" href="#selecting-a-mission-at-startup" id="id11">Selecting a mission at startup</a></p></li>
+<li><p><a class="reference internal" href="#assembling-a-mission" id="id6">Assembling a mission</a></p></li>
+<li><p><a class="reference internal" href="#selecting-projects-in-the-mission-editor-dialog" id="id7">Selecting projects in the Mission Editor dialog</a></p></li>
+<li><p><a class="reference internal" href="#mission-commands-on-the-wrsutil-toolbar" id="id8">Mission commands on the WRSUtil toolbar</a></p></li>
+<li><p><a class="reference internal" href="#example-mission-file-for-wrs2018" id="id9">Example mission file for WRS2018</a></p></li>
+<li><p><a class="reference internal" href="#selecting-a-mission-at-startup" id="id10">Selecting a mission at startup</a></p></li>
 </ul>
 </nav>
 <section id="overview">
 <h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>Combine arena, robot and simulator projects to repeat experiments and replay their results.</p>
+<p>Combine arena, robot and simulator projects and save the mission definition in YAML. See <a class="reference internal" href="wrs-session-plugin.html"><span class="doc">WRSSession Plugin</span></a> for timing and log recording.</p>
 <p>Required plugins include Body.</p>
 </section>
-<section id="recording-a-world-log">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Recording a world log</a><a class="headerlink" href="#recording-a-world-log" title="Link to this heading">¶</a></h2>
-<p>This example uses <strong>Tank.cnoid</strong>. Under Options - World Log File, enable Auto Save. Select AISTSimulator and drive Tank. Stop to open the save dialog.</p>
-</section>
 <section id="assembling-a-mission">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Assembling a mission</a><a class="headerlink" href="#assembling-a-mission" title="Link to this heading">¶</a></h2>
-<p>Show the WRSUtil bar from View - Show Toolbar.</p>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Assembling a mission</a><a class="headerlink" href="#assembling-a-mission" title="Link to this heading">¶</a></h2>
+<p>Show the WRSUtilBar from View - Show Toolbar.</p>
 <ol class="arabic simple">
 <li><p>Save your work and select a YAML file with Load a mission file. This example also requires the WRS2018 project files.</p></li>
 <li><p>Select T1 under Select a mission and click Build the selected mission.</p></li>
 <li><p>Check that World contains the arena, robot and simulator. If you edit the file outside Choreonoid, click Reload the mission file before building again.</p></li>
-<li><p>Enable Auto Save, run briefly and check the save dialog after stopping.</p></li>
 </ol>
 <figure class="align-center" id="id1">
-<img alt="From a mission file to a replayable log" src="../_images/WRSUtil-flow.svg" /><figcaption>
-<p><span class="caption-number">Fig. 19 </span><span class="caption-text">From a mission file to a replayable log</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<img alt="Load a mission file → Select a mission → Build the mission" src="../_images/WRSUtil-flow.svg" /><figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">Assembling a mission</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="editing-a-mission">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">Editing a mission</a><a class="headerlink" href="#editing-a-mission" title="Link to this heading">¶</a></h2>
-<p>Click Edit a mission on the WRSUtil bar to open the Mission Editor.</p>
+<section id="selecting-projects-in-the-mission-editor-dialog">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Selecting projects in the Mission Editor dialog</a><a class="headerlink" href="#selecting-projects-in-the-mission-editor-dialog" title="Link to this heading">¶</a></h2>
+<p>Choose <strong>Tools</strong> - <strong>Mission Editor</strong>.</p>
 <ol class="arabic simple">
 <li><p>Click New, then Browse and select the <strong>project</strong> folder containing your project files.</p></li>
 <li><p>Enter a mission name in Name. Under Task, Robot and Simulator, select a project and click the adjacent + button to add it to the list. To specify a view layout, select a project under View.</p></li>
@@ -88,8 +82,11 @@
 <li><p>Click Save to save the mission file.</p></li>
 </ol>
 <p>The editor lists projects from the <strong>tasks</strong>, <strong>robots</strong>, <strong>simulators</strong> and <strong>views</strong> subfolders in the corresponding fields. If a subfolder is absent, that field lists projects directly under <strong>project</strong>. Click Refresh after adding files.</p>
+</section>
+<section id="mission-commands-on-the-wrsutil-toolbar">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Mission commands on the WRSUtil toolbar</a><a class="headerlink" href="#mission-commands-on-the-wrsutil-toolbar" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 17 </span><span class="caption-text">Toolbar and logging options</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 18 </span><span class="caption-text">Mission commands on the WRSUtil toolbar</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -109,23 +106,11 @@
 <tr class="row-even"><td><p>Build the selected mission</p></td>
 <td><p>Load the projects for the selected mission.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Auto Save</p></td>
-<td><p>Finds a world log or creates a recording item at 50 frames per second. Opens the save dialog at the end.</p></td>
-</tr>
-<tr class="row-even"><td><p>Time Stamp</p></td>
-<td><p>Adds the time to the log name to distinguish runs.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Toggle live playback</p></td>
-<td><p>Follows a log while it is being written. The startup option is <code class="docutils literal notranslate"><span class="pre">--start-live</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p>Save project as log playback archive</p></td>
-<td><p>Select a log with the save button and create an archive for replay.</p></td>
-</tr>
 </tbody>
 </table>
 </section>
-<section id="structure-of-wrs2018-yaml">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">Structure of wrs2018.yaml</a><a class="headerlink" href="#structure-of-wrs2018-yaml" title="Link to this heading">¶</a></h2>
+<section id="example-mission-file-for-wrs2018">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Example mission file for WRS2018</a><a class="headerlink" href="#example-mission-file-for-wrs2018" title="Link to this heading">¶</a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WRSUtil</span>
 <span class="nt">format_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
 <span class="nt">share_subdirectory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WRS2018</span>
@@ -145,7 +130,7 @@
 </pre></div>
 </div>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 18 </span><span class="caption-text">Mission file entries</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 19 </span><span class="caption-text">Mission file entries</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -207,7 +192,7 @@
 </tbody>
 </table>
 <table class="docutils align-default" id="id4">
-<caption><span class="caption-number">Table 19 </span><span class="caption-text">Placing multiple robots</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 20 </span><span class="caption-text">Placing multiple robots</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -233,16 +218,12 @@
 </tbody>
 </table>
 </section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>Check duplicate names, project locations and the robot’s SimpleController. The supplied YAML references competition projects that must be installed separately.</p>
-</section>
 <section id="selecting-a-mission-at-startup">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">Selecting a mission at startup</a><a class="headerlink" href="#selecting-a-mission-at-startup" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Selecting a mission at startup</a><a class="headerlink" href="#selecting-a-mission-at-startup" title="Link to this heading">¶</a></h2>
 <p>Set format to WRSUtil when passing a mission file as a startup argument. Specify the registered mission name after <code class="docutils literal notranslate"><span class="pre">--wrs-util</span></code>.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="task-edit-plugin.html"><span class="doc">TaskEdit Plugin</span></a>, <a class="reference internal" href="motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a></p>
+<p><a class="reference internal" href="wrs-session-plugin.html"><span class="doc">WRSSession Plugin</span></a>, <a class="reference internal" href="motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a></p>
 </div>
 <p>For examples of loading competition courses, see <a class="reference internal" href="../world-robot-summit/pre-competition.html"><span class="doc">World Robot Summit 2025 Pre-Competition</span></a> and <a class="reference internal" href="../world-robot-summit/wrs-2025.html"><span class="doc">World Robot Summit 2025</span></a>.</p>
 </section>
@@ -309,7 +290,7 @@
           <a href="cfd-plugin.html" title="CFD Plugin"
              >next</a> |</li>
         <li class="right" >
-          <a href="task-edit-plugin.html" title="TaskEdit Plugin"
+          <a href="wrs-session-extension-plugin.html" title="WRSSessionExtension Plugin"
              >previous</a> |</li>
         <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>

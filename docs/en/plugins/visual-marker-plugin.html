@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>VisualMarker Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="WRSSession Plugin" href="wrs-session-plugin.html" />
+    <link rel="prev" title="SimpleCollider Plugin" href="simple-collider-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="wrs-session-plugin.html" title="WRSSession Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleCollider Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VisualMarker Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="visualmarker-plugin">
+<span id="index-0"></span><h1>VisualMarker Plugin<a class="headerlink" href="#visualmarker-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#displaying-a-qr-code-on-a-body" id="id4">Displaying a QR code on a body</a></p></li>
+<li><p><a class="reference internal" href="#qrmarker-device-settings" id="id5">QRMarker device settings</a></p></li>
+<li><p><a class="reference internal" href="#generating-and-reading-qr-codes-in-a-controller" id="id6">Generating and reading QR codes in a controller</a></p></li>
+<li><p><a class="reference internal" href="#error-correction-and-arucomarker-settings" id="id7">Error correction and ArUcoMarker settings</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Display a QR code or an ArUco marker on a body link and change its contents during simulation. A controller can also generate a QR code image or read text from a camera image.</p>
+<p>The Body plugin is required. On Ubuntu, run <code class="docutils literal notranslate"><span class="pre">./install-opencv-dev.sh</span></code> in the plugin collection’s <code class="docutils literal notranslate"><span class="pre">misc/script/</span></code> directory. Set <code class="docutils literal notranslate"><span class="pre">BUILD_VISUAL_MARKER_PLUGIN=ON</span></code> when building Choreonoid.</p>
+</section>
+<section id="displaying-a-qr-code-on-a-body">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Displaying a QR code on a body</a><a class="headerlink" href="#displaying-a-qr-code-on-a-body" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Copy a body file and add the device shown below to the link’s <code class="docutils literal notranslate"><span class="pre">elements</span></code> list.</p></li>
+<li><p>Load the copy, check the body in the item tree and look at the front of the marker.</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">text</span></code> to <code class="docutils literal notranslate"><span class="pre">Valve_B</span></code> and reload the file. Check that the pattern changes.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/QRMarker.png"><img alt="Front of the panel displaying the QR code for Valve_A" src="../_images/QRMarker.png" style="width: 280px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Panel displaying Valve_A</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="qrmarker-device-settings">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">QRMarker device settings</a><a class="headerlink" href="#qrmarker-device-settings" title="Link to this heading">¶</a></h2>
+<p>In the body file (<code class="docutils literal notranslate"><span class="pre">.body</span></code>), add the following entry to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> of the desired link under <code class="docutils literal notranslate"><span class="pre">links</span></code>. The display lies in the device’s XY plane and faces the positive Z direction.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QRMarker</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QR1</span>
+<span class="w">  </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.021</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.35</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">  </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Valve_A&quot;</span>
+<span class="w">  </span><span class="nt">max_text_bytes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 15 </span><span class="caption-text">QRMarker device display settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>Side length of the square in metres, including the margin. Use a positive value.</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p>UTF-8 text to encode.</p></td>
+<td><p>Empty string</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code></p></td>
+<td><p>Maximum text length in bytes. Specify an integer from 1 to 2331 at level M.</p></td>
+<td><p>256</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Set to true to turn the display on or false to turn it off.</p></td>
+<td><p>true</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="generating-and-reading-qr-codes-in-a-controller">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Generating and reading QR codes in a controller</a><a class="headerlink" href="#generating-and-reading-qr-codes-in-a-controller" title="Link to this heading">¶</a></h2>
+<p>Link the controller to <code class="docutils literal notranslate"><span class="pre">CnoidVisualMarkerPlugin</span></code>. In this example, reading the generated image sets <code class="docutils literal notranslate"><span class="pre">text</span></code> to <code class="docutils literal notranslate"><span class="pre">Valve_A</span></code>.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cnoid/QRCode&gt;</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cnoid</span><span class="o">::</span><span class="n">generateQRCode</span><span class="p">(</span><span class="s">&quot;Valve_A&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cnoid</span><span class="o">::</span><span class="n">readQRCode</span><span class="p">(</span><span class="n">image</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>To read camera images, call <code class="docutils literal notranslate"><span class="pre">io-&gt;enableInput(camera)</span></code> during initialization and <code class="docutils literal notranslate"><span class="pre">cnoid::readQRCode(camera-&gt;image())</span></code> in the control loop. If several codes are decoded, the function returns the first string.</p>
+<p>To change the panel, include <code class="docutils literal notranslate"><span class="pre">&lt;cnoid/QRMarker&gt;</span></code> and call <code class="docutils literal notranslate"><span class="pre">setText()</span></code> on the QRMarker device to set the text and <code class="docutils literal notranslate"><span class="pre">on()</span></code> to switch the display on or off. Call <code class="docutils literal notranslate"><span class="pre">notifyStateChange()</span></code> after making the changes.</p>
+</section>
+<section id="error-correction-and-arucomarker-settings">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Error correction and ArUcoMarker settings</a><a class="headerlink" href="#error-correction-and-arucomarker-settings" title="Link to this heading">¶</a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">error_correction_level</span></code> to L, M (default), Q or H. The respective byte limits are 2953, 2331, 1663 and 1273. Keep <code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code> within the selected limit.</p>
+<p>For an ArUco marker, use <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">ArUcoMarker</span></code> and replace the text fields with <code class="docutils literal notranslate"><span class="pre">dictionary</span></code> and <code class="docutils literal notranslate"><span class="pre">marker_id</span></code>. The defaults are <code class="docutils literal notranslate"><span class="pre">DICT_4X4_50</span></code> and 0. This dictionary accepts IDs 0–49. The marker starts on with a side length of 0.2 m.</p>
+<p>Open Tools - Marker Randomizer, choose the world and output directory and click Generate. By default the tool generates eight uppercase letters or digits per QR code and assigns ArUco IDs. Check the mapping in the CSV file. Automatic generation at simulation start is off by default.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/visual-marker-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="wrs-session-plugin.html" title="WRSSession Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleCollider Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VisualMarker Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

@@ -16,7 +16,6 @@ This chapter covers the examples in the ``sample`` directory. Before building Ch
    /plugins/phits-plugin
    /plugins/ally-plugin
    /plugins/openxr-plugin
-   /plugins/zbar-plugin
    /plugins/icon-preview-plugin
    /plugins/s3-client-plugin
    /plugins/s3-sample1-plugin

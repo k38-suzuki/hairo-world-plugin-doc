@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>WRSSessionプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="WRSSessionExtensionプラグイン" href="wrs-session-extension-plugin.html" />
+    <link rel="prev" title="VisualMarkerプラグイン" href="visual-marker-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="wrs-session-extension-plugin.html" title="WRSSessionExtensionプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="visual-marker-plugin.html" title="VisualMarkerプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WRSSessionプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="wrssession">
+<span id="index-0"></span><h1>WRSSessionプラグイン<a class="headerlink" href="#wrssession" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id7">WRSSessionプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#tank" id="id8">Tankでセッションを計時する</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">セッションビューの初期設定</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id10">スコアカウンタアイテムと表示ビュー</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">WRSSessionプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>競技の準備から終了までの時間を管理し、セッション履歴やスコアを保存します。Bodyプラグインが必要です。</p>
+</section>
+<section id="tank">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Tankでセッションを計時する</a><a class="headerlink" href="#tank" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Tank.cnoid</span></code> を開き、停止中のAISTSimulatorを選択します。「表示」-「ビューの表示」で「セッション」を開きます。</p></li>
+<li><p>「シミュレーション時間」を選び、制限時間を30秒、終了予告を5秒に設定します。「開始」を押すとカウントダウン後にシミュレーションが始まります。</p></li>
+<li><p>「一時停止」と「再開」で残り時間を確認します。終了後に「CSV保存」で履歴を保存し、「リセット」で待機に戻ります。</p></li>
+</ol>
+<figure class="align-center" id="id5">
+<img alt="待機 時間を設定 → 開始 カウントダウンと計時 → 終了 履歴をCSV保存" src="../_images/WRSSession.svg" /><figcaption>
+<p><span class="caption-number">図 16 </span><span class="caption-text">Tankでセッションを計時する</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">セッションビューの初期設定</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">表 16 </span><span class="caption-text">セッションビューの初期設定</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>時間の基準</p></td>
+<td><p>初期値はシミュレーション時間です。実時間ではシミュレータを使わずに計時します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>準備時間・カウントダウン</p></td>
+<td><p>0秒と5秒です。準備中やカウントダウン中は「中止」で取り消せます。</p></td>
+</tr>
+<tr class="row-even"><td><p>制限時間・終了予告</p></td>
+<td><p>900秒と60秒です。「-10秒」「+10秒」で制限時間を調整します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>設定</p></td>
+<td><p>自動保存の出力先とファイルベース名、保存対象を選択します。実時間ではセッション履歴を保存できます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">スコアカウンタアイテムと表示ビュー</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>採点機能を持つプロジェクトで、シミュレータの下にスコアカウンタアイテムを1つ置きます。「セッション連動」は初期設定でオフです。セッションの計時に合わせる場合はオンにします。「スコアリスト」でタスクの配点、達成時刻、得点を確認します。変更可能な配点は開始前に編集します。タブのメニューから「スコアをエクスポート」を選ぶと結果を保存できます。</p>
+<p>合計点は「LCDスコア」に表示します。「LCDタイム」のタブの「表示モード」では、シミュレーション残り時間、セッション経過時間、セッション残り時間を選べます。</p>
+<p>通常のシミュレーションのログを保存するには「オプション」-「World Log File」で「自動保存」をオンにします。終了後に保存先を指定します。「タイムスタンプ」をオンにすると実行ごとに名前を区別できます。書き込み中のワールドログを追って再生する起動オプションは <code class="docutils literal notranslate"><span class="pre">--start-live</span></code> です。</p>
+<p>関連項目　<a class="reference internal" href="wrs-session-extension-plugin.html"><span class="doc">WRSSessionExtensionプラグイン</span></a></p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/wrs-session-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="wrs-session-extension-plugin.html" title="WRSSessionExtensionプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="visual-marker-plugin.html" title="VisualMarkerプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">WRSSessionプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

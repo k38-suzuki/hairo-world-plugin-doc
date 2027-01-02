@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>VisualMarkerプラグイン &#8212; HAIROWorld 開発版 ドキュメント</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
+    <script src="../_static/documentation_options.js?v=c033477b"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=4dbe4bdc"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="WRSSessionプラグイン" href="wrs-session-plugin.html" />
+    <link rel="prev" title="SimpleColliderプラグイン" href="simple-collider-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="wrs-session-plugin.html" title="WRSSessionプラグイン"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VisualMarkerプラグイン</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="visualmarker">
+<span id="index-0"></span><h1>VisualMarkerプラグイン<a class="headerlink" href="#visualmarker" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">目次</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2" id="id6">VisualMarkerプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#qr" id="id7">ボディにQRコードを表示する</a></p></li>
+<li><p><a class="reference internal" href="#qrmarker" id="id8">QRMarkerデバイスの設定</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id9">コントローラでQRコードを生成して読み取る</a></p></li>
+<li><p><a class="reference internal" href="#arucomarker" id="id10">誤り訂正とArUcoMarkerの設定</a></p></li>
+</ul>
+</nav>
+<section id="id2">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">VisualMarkerプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>ボディのリンクにQRコードやArUcoマーカを表示し、シミュレーション中に表示内容を切り替えます。コントローラからQRコードの画像を生成したり、カメラ画像から文字列を読み取ったりすることもできます。</p>
+<p>本プラグインはBodyプラグインに依存しています。Ubuntuではプラグイン集の <code class="docutils literal notranslate"><span class="pre">misc/script/</span></code> で <code class="docutils literal notranslate"><span class="pre">./install-opencv-dev.sh</span></code> を実行し、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_VISUAL_MARKER_PLUGIN=ON</span></code> を指定します。</p>
+</section>
+<section id="qr">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">ボディにQRコードを表示する</a><a class="headerlink" href="#qr" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>ボディファイルのコピーを作り、表示するリンクの <code class="docutils literal notranslate"><span class="pre">elements</span></code> に次節のデバイスを追加します。</p></li>
+<li><p>ファイルを読み込み、ボディのチェックをオンにします。表示面を正面から見て、コードが見えることを確認します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">text</span></code> を <code class="docutils literal notranslate"><span class="pre">Valve_B</span></code> に変更し、再読み込みしてパターンの変化を確認します。</p></li>
+</ol>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/QRMarker.png"><img alt="パネルの正面に表示されたValve_AのQRコード" src="../_images/QRMarker.png" style="width: 280px;" /></a>
+<figcaption>
+<p><span class="caption-number">図 15 </span><span class="caption-text">Valve_Aを表示したパネル</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="qrmarker">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">QRMarkerデバイスの設定</a><a class="headerlink" href="#qrmarker" title="Link to this heading">¶</a></h2>
+<p>ボディファイル（<code class="docutils literal notranslate"><span class="pre">.body</span></code>）の <code class="docutils literal notranslate"><span class="pre">links</span></code> で、取り付けるリンクの <code class="docutils literal notranslate"><span class="pre">elements</span></code> に次のように記述します。表示面はデバイスのXY平面で、正面はZ軸の正方向です。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QRMarker</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QR1</span>
+<span class="w">  </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-0.021</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.35</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
+<span class="w">  </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Valve_A&quot;</span>
+<span class="w">  </span><span class="nt">max_text_bytes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
+<span class="w">  </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">表 15 </span><span class="caption-text">QRMarkerデバイスの表示設定</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>初期値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>余白を含む正方形の一辺の長さ（m）。正の値を指定します。</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p>QRコードに変換するUTF-8の文字列です。</p></td>
+<td><p>空文字列</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code></p></td>
+<td><p>文字列の上限（バイト）。初期設定のMでは1～2331の整数を指定します。</p></td>
+<td><p>256</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>trueで点灯し、falseで消灯します。</p></td>
+<td><p>true</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">コントローラでQRコードを生成して読み取る</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>コントローラのリンク先に <code class="docutils literal notranslate"><span class="pre">CnoidVisualMarkerPlugin</span></code> を追加します。次の例では、生成した画像を読み取ると <code class="docutils literal notranslate"><span class="pre">text</span></code> に <code class="docutils literal notranslate"><span class="pre">Valve_A</span></code> が入ります。</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cnoid/QRCode&gt;</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cnoid</span><span class="o">::</span><span class="n">generateQRCode</span><span class="p">(</span><span class="s">&quot;Valve_A&quot;</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cnoid</span><span class="o">::</span><span class="n">readQRCode</span><span class="p">(</span><span class="n">image</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>カメラの画像を使う場合は、初期化時に <code class="docutils literal notranslate"><span class="pre">io-&gt;enableInput(camera)</span></code> を呼び、制御中に <code class="docutils literal notranslate"><span class="pre">cnoid::readQRCode(camera-&gt;image())</span></code> で読み取ります。複数のコードを読み取った場合は最初の文字列を返します。</p>
+<p>パネルの表示を変更するには、<code class="docutils literal notranslate"><span class="pre">&lt;cnoid/QRMarker&gt;</span></code> をインクルードし、QRMarkerデバイスの <code class="docutils literal notranslate"><span class="pre">setText()</span></code> で文字列を、<code class="docutils literal notranslate"><span class="pre">on()</span></code> で点灯状態を設定します。変更後に <code class="docutils literal notranslate"><span class="pre">notifyStateChange()</span></code> を呼びます。</p>
+</section>
+<section id="arucomarker">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">誤り訂正とArUcoMarkerの設定</a><a class="headerlink" href="#arucomarker" title="Link to this heading">¶</a></h2>
+<p>QRMarkerの <code class="docutils literal notranslate"><span class="pre">error_correction_level</span></code> はL、M（初期値）、Q、Hです。文字列の上限は順に2953、2331、1663、1273バイトです。上限に合わせて <code class="docutils literal notranslate"><span class="pre">max_text_bytes</span></code> を指定します。</p>
+<p>ArUcoマーカを表示するには、デバイスの <code class="docutils literal notranslate"><span class="pre">type</span></code> を <code class="docutils literal notranslate"><span class="pre">ArUcoMarker</span></code> にし、文字列の代わりに <code class="docutils literal notranslate"><span class="pre">dictionary</span></code> と <code class="docutils literal notranslate"><span class="pre">marker_id</span></code> を指定します。初期値は <code class="docutils literal notranslate"><span class="pre">DICT_4X4_50</span></code> と0で、この辞書では0～49を使用できます。初期サイズは0.2 m、表示はオンです。</p>
+<p>「ツール」-「マーカランダマイザ」を開き、対象ワールドと出力先を選んで「生成」を押します。QRコードの文字列は初期設定で英大文字と数字の8文字です。ArUcoのIDも生成されます。出力したCSVで対応を確認します。シミュレーション開始時の自動生成は初期設定でオフです。</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../en/plugins/visual-marker-plugin.html" hreflang="en">English</a></h3>
+<h3><a href="../index.html">目次</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">HAIROWorldプラグインについて</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">インストール</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">プラグイン</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#id3">プラグインの基礎</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#id6">モデルと作業環境の作成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id7">シミュレーション用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id8">操作・制御用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id9">動作の記録・再生と評価</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">ドローンチュートリアル</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 プレ大会</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit アーカイブ</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">参考文献</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">更新履歴</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="wrs-session-plugin.html" title="WRSSessionプラグイン"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleColliderプラグイン"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld 開発版 ドキュメント</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >プラグイン</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">VisualMarkerプラグイン</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; 著作権 .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

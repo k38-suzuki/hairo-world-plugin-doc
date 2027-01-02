@@ -10,7 +10,7 @@ SimpleCollider Plugin
 Overview
 ------------
 
-A collider tests whether a point lies inside a shape. A region can award points or enable underwater propulsion without acting as a physical wall.
+A collider tests whether a point lies inside a shape. A region can enable underwater propulsion without acting as a physical wall.
 
 Required plugins include Body.
 
@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Place a box 1 m ahead of Tank along the positi
 
    Properties of a box without an effect
 
-.. list-table:: Region properties
+Shape and position of the MultiCollider item
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Shape and position of the MultiCollider item
    :header-rows: 1
    :widths: 31 69
 
@@ -50,6 +53,10 @@ This example uses **Tank.cnoid**. Place a box 1 m ahead of Tank along the positi
      - Sphere or cylinder radius, 0–999 m.
    * - Height
      - Axial length of a cylinder, 0–999 m.
+   * - Show region
+     - Shows the region shape by default. Hiding it leaves the effect and its indicators, such as flow arrows, active.
+   * - Transparency
+     - Sets the transparency of the region shape from 0 (opaque) to 1 (transparent). The default is 0.8.
    * - Collider color
      - Distinguishes regions visually without changing the effect or strength.
 
@@ -68,21 +75,15 @@ Choosing an effect
      - Origin of each link
    * - VFX
      - VFXVisionSimulatorItem
-     - Origin of the link carrying the camera
+     - Camera position
    * - NEM
      - NetemSimulatorItem
      - Origin of the target body's root link
-   * - :doc:`Radio </plugins/radio-sample-plugin>`
-     - RadioSimulatorItem
-     - Repeater centers and the origin of the target body’s root link
-   * - Checkpoint
-     - PointSimulatorItem
-     - Origin of the selected link
 
 Shape and effect
 -------------------
 
-SimpleColliderItem supplies the basic shape. Normally create a MultiColliderItem. For example, to apply an image effect, move the camera link into the box. Seeing the box through the camera is insufficient.
+SimpleColliderItem supplies the basic shape. Normally create a MultiColliderItem. For example, to apply an image effect, move the robot until the camera itself is inside the box. Seeing the box through the camera is insufficient.
 
 .. figure:: images/origin.svg
    :align: center
@@ -90,12 +91,6 @@ SimpleColliderItem supplies the basic shape. Normally create a MultiColliderItem
 
    Green region, blue body and test point. The origin determines entry.
 
-Operating notes
-------------------
-
-Type specifies the effect and collider type specifies geometry. To change the effect, create the new type and match its pose. Some checkboxes control visibility alone. Remove the region for a comparison run if needed.
-
-
 .. seealso::
 
-   :doc:`/plugins/cfd-plugin`, :doc:`/plugins/task-edit-plugin`, :doc:`/plugins/netem-plugin`, :doc:`/plugins/vfx-plugin`
+   :doc:`/plugins/cfd-plugin`, :doc:`/plugins/wrs-session-plugin`, :doc:`/plugins/netem-plugin`, :doc:`/plugins/vfx-plugin`

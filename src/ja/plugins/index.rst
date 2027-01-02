@@ -31,7 +31,7 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
 モデルと作業環境の作成
 ------------------------------------------------------------
 
-階段や配管等のモデルを作成し、ロボットが走行する環境に配置します。競技コースを作る場合は、通過点や得点を設定したり、ミッションに応じて環境とロボットをまとめて読み込んだりすることもできます。
+階段や配管等のモデルを作成し、ロボットが走行する環境に配置します。競技コースを作る場合は、競技時間や得点を管理したり、ミッションに応じて環境とロボットをまとめて読み込んだりすることもできます。
 
 .. toctree::
    :maxdepth: 1
@@ -40,7 +40,9 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
    world-edit-plugin
    display-plugin
    simple-collider-plugin
-   task-edit-plugin
+   visual-marker-plugin
+   wrs-session-plugin
+   wrs-session-extension-plugin
    wrs-util-plugin
 
 シミュレーション用プラグイン

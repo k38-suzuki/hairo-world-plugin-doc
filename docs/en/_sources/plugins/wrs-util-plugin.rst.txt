@@ -1,4 +1,4 @@
-.. index:: WRSUtil, Recording a world log
+.. index:: WRSUtil, Assembling a mission
 
 WRSUtil Plugin
 =================
@@ -10,35 +10,29 @@ WRSUtil Plugin
 Overview
 ------------
 
-Combine arena, robot and simulator projects to repeat experiments and replay their results.
+Combine arena, robot and simulator projects and save the mission definition in YAML. See :doc:`wrs-session-plugin` for timing and log recording.
 
 Required plugins include Body.
-
-Recording a world log
-------------------------
-
-This example uses **Tank.cnoid**. Under Options - World Log File, enable Auto Save. Select AISTSimulator and drive Tank. Stop to open the save dialog.
 
 Assembling a mission
 -----------------------
 
-Show the WRSUtil bar from View - Show Toolbar.
+Show the WRSUtilBar from View - Show Toolbar.
 
 #. Save your work and select a YAML file with Load a mission file. This example also requires the WRS2018 project files.
 #. Select T1 under Select a mission and click Build the selected mission.
 #. Check that World contains the arena, robot and simulator. If you edit the file outside Choreonoid, click Reload the mission file before building again.
-#. Enable Auto Save, run briefly and check the save dialog after stopping.
 
 .. figure:: images/WRSUtil-flow.svg
    :align: center
-   :alt: From a mission file to a replayable log
+   :alt: Load a mission file → Select a mission → Build the mission
 
-   From a mission file to a replayable log
+   Assembling a mission
 
-Editing a mission
------------------------
+Selecting projects in the Mission Editor dialog
+--------------------------------------------------------------------------------------------
 
-Click Edit a mission on the WRSUtil bar to open the Mission Editor.
+Choose **Tools** - **Mission Editor**.
 
 #. Click New, then Browse and select the **project** folder containing your project files.
 #. Enter a mission name in Name. Under Task, Robot and Simulator, select a project and click the adjacent + button to add it to the list. To specify a view layout, select a project under View.
@@ -47,7 +41,10 @@ Click Edit a mission on the WRSUtil bar to open the Mission Editor.
 
 The editor lists projects from the **tasks**, **robots**, **simulators** and **views** subfolders in the corresponding fields. If a subfolder is absent, that field lists projects directly under **project**. Click Refresh after adding files.
 
-.. list-table:: Toolbar and logging options
+Mission commands on the WRSUtil toolbar
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Mission commands on the WRSUtil toolbar
    :header-rows: 1
    :widths: 31 69
 
@@ -59,17 +56,9 @@ The editor lists projects from the **tasks**, **robots**, **simulators** and **v
      - Reload an edited file.
    * - Build the selected mission
      - Load the projects for the selected mission.
-   * - Auto Save
-     - Finds a world log or creates a recording item at 50 frames per second. Opens the save dialog at the end.
-   * - Time Stamp
-     - Adds the time to the log name to distinguish runs.
-   * - Toggle live playback
-     - Follows a log while it is being written. The startup option is ``--start-live``.
-   * - Save project as log playback archive
-     - Select a log with the save button and create an archive for replay.
 
-Structure of wrs2018.yaml
-----------------------------
+Example mission file for WRS2018
+---------------------------------------
 
 .. code-block:: yaml
 
@@ -144,19 +133,13 @@ Structure of wrs2018.yaml
    * - robot_spacing
      - Specify a positive distance. Default 1.5 m.
 
-Operating notes
-------------------
-
-Check duplicate names, project locations and the robot's SimpleController. The supplied YAML references competition projects that must be installed separately.
-
 Selecting a mission at startup
 ---------------------------------
 
 Set format to WRSUtil when passing a mission file as a startup argument. Specify the registered mission name after ``--wrs-util``.
 
-
 .. seealso::
 
-   :doc:`/plugins/task-edit-plugin`, :doc:`/plugins/motion-log-plugin`
+   :doc:`/plugins/wrs-session-plugin`, :doc:`/plugins/motion-log-plugin`
 
 For examples of loading competition courses, see :doc:`/world-robot-summit/pre-competition` and :doc:`/world-robot-summit/wrs-2025`.

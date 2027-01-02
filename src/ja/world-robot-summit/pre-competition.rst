@@ -121,4 +121,4 @@ Choreonoidの起動
 
    ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2024PRE/registration/registration_20241005.yaml
 
-起動後、WRSUtilバーのコンボボックスでエリアを選択し、「Open Project」ボタンを押します。
+起動後、WRSUtilバーでエリアを選択し、「ミッションの構築」を押します。2024年のプレ大会では「Open Project」と表示されていた操作です。

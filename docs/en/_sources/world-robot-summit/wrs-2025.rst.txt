@@ -9,7 +9,7 @@ This chapter describes automatic course loading and robot placement for the main
 
 .. note::
 
-   In April 2025 the official course is still awaiting release. In the meantime, teams can prepare using the practice course below.
+   These instructions describe the practice course used in April 2025, before the official course was released.
 
 You will need the `WRS-2025 <https://github.com/wrs-frei-simulation/WRS-2025>`__ package. These instructions may change as work on the course progresses.
 
@@ -178,7 +178,7 @@ Look for the following controls in the toolbar area.
 
    Initial appearance of the bar
 
-Click **Open** on the bar.
+Click **Load a mission file** on the WRSUtil bar. The figure below labels this action **Open**.
 
 .. figure:: images/open_icon.png
    :align: center
@@ -208,7 +208,7 @@ The list on the bar now reflects the contents of the file.
 
 The file defines M3, which is now listed and selected. Any additional projects defined in the file can be selected here as well.
 
-Click **Build** to assemble the practice course.
+Click **Build the selected mission** (the **Build** icon below) to assemble the practice course.
 
 .. figure:: images/build_icon.png
    :align: center

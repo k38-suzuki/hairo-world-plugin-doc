@@ -121,4 +121,4 @@ Opening the qualifier and final courses
 
    ros2 run choreonoid_ros choreonoid ~/ros2_ws/src/choreonoid/ext/WRS2024PRE/registration/registration_20241005.yaml
 
-Once Choreonoid starts, pick the area in the WRSUtil bar and click **Open Project**.
+After startup, select the area on the WRSUtil bar and click **Build the selected mission**. The 2024 pre-competition version called this button **Open Project**.
