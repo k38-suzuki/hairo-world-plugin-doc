@@ -331,7 +331,7 @@ RigidBody等の位置と姿勢を個別に変える場合は、そのノード�
 
 推力の向きはリンク座標系の＋Zです。円柱と同じ階層にRotorを追加します。
 
-右前のロータの名前を ``Rotor_FR`` とし、``symbol: false`` で推力方向の記号を非表示にします。推力の範囲や補正値については :ref:`Rotorノード <device-rotor>` を参照してください。
+右前のロータの名前を ``Rotor_FR`` とし、``symbol: false`` で推力方向の記号を非表示にします。推力の範囲や補正値については :ref:`デバイス「Rotor」の設定 <device-rotor>` を参照してください。
 
 .. literalinclude:: src/drone/drone.body
    :language: yaml

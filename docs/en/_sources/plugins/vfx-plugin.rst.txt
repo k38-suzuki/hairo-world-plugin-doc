@@ -12,7 +12,7 @@ Overview
 
 Apply effects at selected locations or times along the same route. Observe the camera output in the Image View. The Scene View continues to show the original scene.
 
-Required plugins include Body, GLVisionSimulator, SimpleCollider.
+Set ``BUILD_GL_VISION_SIMULATOR_PLUGIN=ON`` when building Choreonoid. Required plugins include Body, GLVisionSimulator, SimpleCollider.
 
 Adding noise and distortion to camera images
 -----------------------------------------------
@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Use Tank's Kinect camera. Add a VFX Vision Sim
 
    Adjusting one image parameter at a time
 
-.. list-table:: Image effects
+VFX Configuration dialog for the MultiCollider item
+--------------------------------------------------------------------------------------------
+
+.. list-table:: VFX Configuration dialog for the MultiCollider item
    :header-rows: 1
    :widths: 31 69
 
@@ -44,29 +47,57 @@ This example uses **Tank.cnoid**. Use Tank's Kinect camera. Add a VFX Vision Sim
      - Third hsv component, 0–1. Controls brightness.
    * - Red, green and blue (rgb)
      - Color channel adjustments, each 0–1.
-   * - Distortion (coef_b)
-     - −1 to 0. Try a grid pattern at zero and then a small negative value.
-   * - Magnification (coef_d)
-     - 1–32. The reference value in the dialog is 1.
-   * - Standard deviation (std_dev)
+   * - Coeff B (coef_b)
+     - Distortion coefficient, −1 to 0. Try a grid pattern at zero and then a small negative value.
+   * - Coeff D (coef_d)
+     - Magnification, 1–32. The reference value in the dialog is 1.
+   * - Std Dev (std_dev)
      - Strength of variations across the image, 0–1.
-   * - Salt amount
+   * - Gamma-ray hits per megapixel per frame
+     - Set ``gamma_hits_per_megapixel`` to a nonnegative integer. The default is 0. The value is the mean number of hits per million pixels in one frame.
+   * - Salt Amount
      - Amount of white speckling (salt_amount), 0–1.
-   * - Salt chance
+   * - Salt Chance
      - Probability of adding white noise (salt_chance), 0–1.
-   * - Pepper amount
+   * - Pepper Amount
      - Amount of black speckling (pepper_amount), 0–1.
-   * - Pepper chance
+   * - Pepper Chance
      - Probability of adding black noise (pepper_chance), 0–1.
-   * - Mosaic chance
+   * - Mosaic Chance
      - Probability of mosaic processing (mosaic_chance), 0–1.
-   * - Mosaic size
+   * - Kernel
      - Block size (kernel), 8–64. Larger blocks produce a coarser image.
+
+Event file for the VFX Vision Simulator item
+--------------------------------------------------------------------------------------------
+
+Select the VFX Vision Simulator item. Set Event file in the Property View to the YAML file described below.
+
+.. list-table:: Event file for the VFX Vision Simulator item
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Event file
      - Specify the YAML path on the VFX Vision Simulator. The file loads at startup.
 
-Scheduling effects
----------------------
+Camera device effects in the body file
+--------------------------------------------------------------------------------------------
+
+To apply noise continuously to one camera, add the following fields alongside ``name`` in its body file entry. Save and reload the body, select the camera as a target of the VFX Vision Simulator and start the simulation. No region or event file is required.
+
+.. code-block:: yaml
+
+   apply_camera_effect: true
+   gamma_hits_per_megapixel: 1000
+
+Random bright spots simulate gamma-ray noise in the image. At 640 × 480 pixels, this example produces about 307 hits per frame on average. This effect is independent of any dose distribution.
+
+``apply_camera_effect`` defaults to ``true``. Setting it to ``false`` disables only the camera-specific effects. If a value is out of range, the Message View shows a warning and the simulator ignores the camera-specific settings for that camera.
+
+Event times and target regions in the event file
+--------------------------------------------------------------------------------------------
 
 .. code-block:: yaml
 
@@ -105,7 +136,7 @@ Scheduling effects
 Comparing the two regions
 ----------------------------
 
-Add VFXCollider2 with the dimensions below. The supplied vfx_events.yaml sets a standard deviation of 0.3 in VFXCollider1 for the first five seconds. In the next five seconds it sets a mosaic chance of 0.3 in VFXCollider2. Move the camera link into each region during its own interval.
+Add VFXCollider2 with the dimensions below. The supplied vfx_events.yaml sets a standard deviation of 0.3 in VFXCollider1 for the first five seconds. In the next five seconds it sets a mosaic chance of 0.3 in VFXCollider2. Move the camera into each region during its own interval.
 
 .. figure:: images/eventtime.svg
    :align: center
@@ -130,13 +161,8 @@ Camera positions
      - 0, −0.5, 0.5
      - 1 × 1 × 1
 
-Operating notes
-------------------
-
-Check capitalization, sensor selection and start time. Region membership uses the origin of the link carrying the camera rather than the lens position. Overlapping effects are combined.
-
-Vision simulator settings
-----------------------------
+Common properties of the VFX Vision Simulator item
+--------------------------------------------------------------------------------------------
 
 .. figure:: images/VFXVisionSimulatorItem.png
    :align: center
@@ -184,7 +210,6 @@ For range sensors, a scale factor adjusts the resolution of the image used to ca
      - Selects the sampling level for smoother edges.
    * - Infinite far clip
      - Changes clipping of distant objects.
-
 
 .. seealso::
 

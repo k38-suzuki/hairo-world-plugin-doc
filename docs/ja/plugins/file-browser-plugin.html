@@ -15,7 +15,7 @@
     <script src="../_static/translations.js?v=4dbe4bdc"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
-    <link rel="next" title="デバイスノードのリファレンス" href="../devices/index.html" />
+    <link rel="next" title="サンプル" href="../samples/index.html" />
     <link rel="prev" title="ResourceMonitorプラグイン" href="resource-monitor-plugin.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -25,7 +25,7 @@
           <a href="../genindex.html" title="総合索引"
              accesskey="I">索引</a></li>
         <li class="right" >
-          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+          <a href="../samples/index.html" title="サンプル"
              accesskey="N">次へ</a> |</li>
         <li class="right" >
           <a href="resource-monitor-plugin.html" title="ResourceMonitorプラグイン"
@@ -46,20 +46,21 @@
 <nav class="contents local" id="id1">
 <p class="topic-title">目次</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#id2" id="id10">FileBrowserプラグインの概要</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id11">プロジェクトとファイルを開く</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id12">FileBrowserプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id13">ファイルをドロップする</a></p></li>
-<li><p><a class="reference internal" href="#id6" id="id14">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id12">FileBrowserプラグインの概要</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id13">プロジェクトとファイルを開く</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id14">ファイル探索ビューのフォルダー移動と絞り込み</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id15">「ファイル」メニューのプロジェクト履歴とお気に入り</a></p></li>
+<li><p><a class="reference internal" href="#file-browser" id="id16">「File Browser」オプションでファイルのドロップを有効にする</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id17">保存先を開く</a></p></li>
 </ul>
 </nav>
 <section id="id2">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">FileBrowserプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">FileBrowserプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>作業中のプロジェクトと同じ場所にあるモデルを探します。よく使うフォルダーと、繰り返し開くプロジェクトは別々に登録できます。</p>
 <p>本プラグインはBodyプラグインに依存しています。</p>
 </section>
 <section id="id3">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">プロジェクトとファイルを開く</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">プロジェクトとファイルを開く</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>以下では <strong>Tank.cnoid</strong> を使用します。現在開いているTank.cnoidと同じディレクトリに、どのようなプロジェクトファイルがあるかを調べてみましょう。</p>
 <p>「表示」-「ビューの表示」から「ファイル探索」を開きます。</p>
 <ol class="arabic simple">
@@ -76,9 +77,9 @@
 </figure>
 </section>
 <section id="id4">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">FileBrowserプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">ファイル探索ビューのフォルダー移動と絞り込み</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id8">
-<caption><span class="caption-number">表 40 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">表 53 </span><span class="caption-text">ファイル探索ビューのフォルダー移動と絞り込み</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -110,20 +111,13 @@
 <tr class="row-even"><td><p>ファイルを絞り込む</p></td>
 <td><p>表示だけを絞ります。別のファイルを探すときは欄を空にします。</p></td>
 </tr>
-<tr class="row-odd"><td><p>最近使ったプロジェクト</p></td>
-<td><p>「ファイル」メニューから再度開けます。最大10件です。「履歴を消去」で一覧を空にします。</p></td>
-</tr>
-<tr class="row-even"><td><p>お気に入り</p></td>
-<td><p>「ファイル」から現在のプロジェクトを追加します。個別に読み込みと登録解除ができます。</p></td>
-</tr>
 </tbody>
 </table>
 </section>
 <section id="id5">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">ファイルをドロップする</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
-<p>「オプション」-「Main Window」-「ドロップしたファイルを読み込む」をオンにします。初期設定はオフです。ファイル管理ソフトからウィンドウへファイルをドラッグして読み込むこともできます。対応する点群、シーン、ボディの順で読み込み方法を探します。別のプロジェクトを開く前に、現在の変更を保存します。</p>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">「ファイル」メニューのプロジェクト履歴とお気に入り</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id9">
-<caption><span class="caption-number">表 41 </span><span class="caption-text">読み込み先の違い</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">表 54 </span><span class="caption-text">「ファイル」メニューのプロジェクト履歴とお気に入り</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -134,21 +128,55 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>探索ビューから項目を開く</p></td>
+<tr class="row-even"><td><p>最近使ったプロジェクト</p></td>
+<td><p>「ファイル」メニューから再度開けます。最大10件です。「履歴を消去」で一覧を空にします。</p></td>
+</tr>
+<tr class="row-odd"><td><p>お気に入り</p></td>
+<td><p>「ファイル」から現在のプロジェクトを追加します。個別に読み込みと登録解除ができます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="file-browser">
+<h2><a class="toc-backref" href="#id16" role="doc-backlink">「File Browser」オプションでファイルのドロップを有効にする</a><a class="headerlink" href="#file-browser" title="Link to this heading">¶</a></h2>
+<p>「オプション」-「File Browser」-「ドロップしたファイルを読み込む」をオンにします。初期設定はオフです。ファイル管理ソフトからウィンドウへファイルをドラッグして読み込むこともできます。対応する点群、シーン、ボディの順で読み込み方法を探します。別のプロジェクトを開く前に、現在の変更を保存します。</p>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 55 </span><span class="caption-text">ファイル探索ビューとメインウィンドウへのドロップによる読み込み先の違い</span><a class="headerlink" href="#id10" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ファイル探索ビューから項目を開く</p></td>
 <td><p>通常の項目はツリーの最上位に入り、チェック付きになります。対応しないファイルは OS の関連付けで開きます。</p></td>
 </tr>
 <tr class="row-odd"><td><p>ウィンドウへドロップ</p></td>
 <td><p>選択中のワールド、最初のワールド、最上位の順で追加先を探します。点群は点サイズ 8 で表示します。</p></td>
 </tr>
 <tr class="row-even"><td><p>プロジェクトを開く</p></td>
-<td><p>探索ビューで .cnoid を開くと現在のプロジェクトを閉じる手順に入ります。ドロップ時は現在の構成に読み込みます。</p></td>
+<td><p>ファイル探索ビューで .cnoid を開くと現在のプロジェクトを閉じる手順に入ります。ドロップ時は現在の構成に読み込みます。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id6">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>空の一覧では絞り込みとパスの両方を確認します。移動済みのプロジェクトは新しい場所から開いて登録し直します。未保存のプロジェクトには移動先がありません。</p>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">保存先を開く</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>ボディファイルを読み込みます。例えば、 <a class="reference internal" href="display-plugin.html"><span class="doc">Displayプラグイン</span></a> の手順で <code class="docutils literal notranslate"><span class="pre">Sign.body</span></code> を読み込みます。</p></li>
+<li><p>アイテムツリーでSignを右クリックし、「保存先を開く」を選びます。</p></li>
+<li><p>ファイル管理ソフトで <code class="docutils literal notranslate"><span class="pre">Sign.body</span></code> のあるフォルダーが開きます。</p></li>
+</ol>
+<figure class="align-center" id="id11">
+<img alt="アイテムツリーのSignから「保存先を開く」を選び、Sign.bodyのあるフォルダーを開く" src="../_images/OpenContainingFolder.svg" /><figcaption>
+<p><span class="caption-number">図 39 </span><span class="caption-text">ボディファイルの保存先を開く</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>ファイルパスのないアイテムではこの項目は表示されません。</p>
 <p>関連項目　<a class="reference internal" href="system-ui-plugin.html"><span class="doc">SystemUIプラグイン</span></a> ・ <a class="reference internal" href="body-edit-plugin.html"><span class="doc">BodyEditプラグイン</span></a></p>
 </section>
 </section>
@@ -175,7 +203,6 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプル</a></li>
@@ -212,7 +239,7 @@
           <a href="../genindex.html" title="総合索引"
              >索引</a></li>
         <li class="right" >
-          <a href="../devices/index.html" title="デバイスノードのリファレンス"
+          <a href="../samples/index.html" title="サンプル"
              >次へ</a> |</li>
         <li class="right" >
           <a href="resource-monitor-plugin.html" title="ResourceMonitorプラグイン"

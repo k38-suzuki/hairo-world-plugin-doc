@@ -45,19 +45,20 @@
 <nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview" id="id4">Overview</a></p></li>
-<li><p><a class="reference internal" href="#hearing-collisions-and-distance-warnings" id="id5">Hearing collisions and distance warnings</a></p></li>
-<li><p><a class="reference internal" href="#triggering-a-tone" id="id6">Triggering a tone</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id7">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
+<li><p><a class="reference internal" href="#hearing-collisions-and-distance-warnings" id="id6">Hearing collisions and distance warnings</a></p></li>
+<li><p><a class="reference internal" href="#sound-sources-and-volume-of-the-al-sound-simulator-item" id="id7">Sound sources and volume of the AL Sound Simulator item</a></p></li>
+<li><p><a class="reference internal" href="#warning-tones-of-the-al-sensor-auralizer-item" id="id8">Warning tones of the AL Sensor Auralizer item</a></p></li>
+<li><p><a class="reference internal" href="#playback-properties-of-the-al-tone-item" id="id9">Playback properties of the AL Tone item</a></p></li>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>OpenAL plays collision and rotor sounds, signals simulation events and converts distance to a sequence of beeps.</p>
-<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_PLUGIN=ON</span></code> when building Choreonoid. Required plugins include Body, CFD.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_SAMPLE=ON</span></code> when building Choreonoid. Required plugins include Body, CFD.</p>
 </section>
 <section id="hearing-collisions-and-distance-warnings">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Hearing collisions and distance warnings</a><a class="headerlink" href="#hearing-collisions-and-distance-warnings" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Hearing collisions and distance warnings</a><a class="headerlink" href="#hearing-collisions-and-distance-warnings" title="Link to this heading">¶</a></h2>
 <p>This example uses <strong>Tank.cnoid</strong>. Install OpenAL on a UNIX-like system. Use File - New to create the following items. Rotor sounds require a model with rotors.</p>
 <ol class="arabic simple">
 <li><p>Lower the volume. Create an AL Tone item and select manual playback and a single tone. Try play and stop from its context menu.</p></li>
@@ -67,11 +68,15 @@
 </ol>
 <figure class="align-center" id="id1">
 <img alt="Testing tones, collisions and distance warnings" src="../_images/OpenAL-flow.svg" /><figcaption>
-<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Testing tones, collisions and distance warnings</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">Testing tones, collisions and distance warnings</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="sound-sources-and-volume-of-the-al-sound-simulator-item">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Sound sources and volume of the AL Sound Simulator item</a><a class="headerlink" href="#sound-sources-and-volume-of-the-al-sound-simulator-item" title="Link to this heading">¶</a></h2>
+<p>Select the AL Sound Simulator item in the item tree and edit its properties in the Property View.</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 40 </span><span class="caption-text">Sound and sensor settings</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 47 </span><span class="caption-text">Sound sources and volume of the AL Sound Simulator item</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -97,28 +102,47 @@
 <tr class="row-even"><td><p>Rotor volume</p></td>
 <td><p>Rotor level, 0–100. Default 100.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Target sensor</p></td>
+</tbody>
+</table>
+</section>
+<section id="warning-tones-of-the-al-sensor-auralizer-item">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Warning tones of the AL Sensor Auralizer item</a><a class="headerlink" href="#warning-tones-of-the-al-sensor-auralizer-item" title="Link to this heading">¶</a></h2>
+<p>Select the AL Sensor Auralizer item in the item tree and edit its properties in the Property View.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 48 </span><span class="caption-text">Warning tones of the AL Sensor Auralizer item</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Target sensor</p></td>
 <td><p>Name of the range sensor or range camera on the body.</p></td>
 </tr>
-<tr class="row-even"><td><p>Minimum warning distance</p></td>
+<tr class="row-odd"><td><p>Min warning distance</p></td>
 <td><p>Lower bound, initially 0.1 m.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Maximum warning distance</p></td>
+<tr class="row-even"><td><p>Max warning distance</p></td>
 <td><p>Upper bound, initially 1.0 m. Set above the minimum.</p></td>
 </tr>
-<tr class="row-even"><td><p>Base frequency</p></td>
+<tr class="row-odd"><td><p>Base frequency</p></td>
 <td><p>Pitch of the warning, initially 440 Hz.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Maximum period</p></td>
+<tr class="row-even"><td><p>Max interval</p></td>
 <td><p>Longest interval, initially 0.5 s. The interval shortens as the object approaches.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="triggering-a-tone">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Triggering a tone</a><a class="headerlink" href="#triggering-a-tone" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 41 </span><span class="caption-text">AL Tone properties</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<section id="playback-properties-of-the-al-tone-item">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Playback properties of the AL Tone item</a><a class="headerlink" href="#playback-properties-of-the-al-tone-item" title="Link to this heading">¶</a></h2>
+<p>Select the AL Tone item in the item tree and edit its properties in the Property View.</p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-number">Table 49 </span><span class="caption-text">AL Tone properties</span><a class="headerlink" href="#id4" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -153,7 +177,7 @@
 <tr class="row-odd"><td><p>Repeat count</p></td>
 <td><p>1–999 repetitions.</p></td>
 </tr>
-<tr class="row-even"><td><p>Rest time</p></td>
+<tr class="row-even"><td><p>Repeat gap</p></td>
 <td><p>Wait between repetitions, 0–3600 s.</p></td>
 </tr>
 </tbody>
@@ -162,10 +186,6 @@
 <p class="admonition-title">Note</p>
 <p>Tone frequency ranges from 0.01 to 22049.99 Hz. The minimum warning distance must be nonnegative and below the maximum. The maximum period must be positive. Continuous tones hide unused fields.</p>
 </div>
-</section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>Check the OpenAL output and system volume. For missing warnings, check the target name, parent body and depth image updates.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="cfd-plugin.html"><span class="doc">CFD Plugin</span></a></p>
@@ -195,7 +215,6 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Samples</a></li>

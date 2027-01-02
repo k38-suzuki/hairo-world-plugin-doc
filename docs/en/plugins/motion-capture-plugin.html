@@ -45,21 +45,26 @@
 <nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
-<li><p><a class="reference internal" href="#recording-motion-paths-and-contact" id="id6">Recording motion, paths and contact</a></p></li>
-<li><p><a class="reference internal" href="#choosing-an-output-file" id="id7">Choosing an output file</a></p></li>
-<li><p><a class="reference internal" href="#adding-markers" id="id8">Adding markers</a></p></li>
-<li><p><a class="reference internal" href="#when-markers-are-missing" id="id9">When markers are missing</a></p></li>
-<li><p><a class="reference internal" href="#operating-notes" id="id10">Operating notes</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id7">Overview</a></p></li>
+<li><p><a class="reference internal" href="#recording-motion-paths-and-contact" id="id8">Recording motion, paths and contact</a></p></li>
+<li><p><a class="reference internal" href="#recording-properties-of-the-motioncapture-item" id="id9">Recording properties of the MotionCapture item</a></p></li>
+<li><p><a class="reference internal" href="#choosing-an-output-file" id="id10">Choosing an output file</a></p></li>
+<li><p><a class="reference internal" href="#marker-and-detector-device-settings-in-the-body-file" id="id11">Marker and detector device settings in the body file</a></p>
+<ul>
+<li><p><a class="reference internal" href="#passivemarker-device-settings" id="id12">PassiveMarker device settings</a></p></li>
+<li><p><a class="reference internal" href="#scopedevice-device-settings" id="id13">ScopeDevice device settings</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#when-markers-are-missing" id="id14">When markers are missing</a></p></li>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>Save changes in robot pose for playback or record its path as a series of points for comparison.</p>
 <p>Required plugins include Body.</p>
 </section>
 <section id="recording-motion-paths-and-contact">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Recording motion, paths and contact</a><a class="headerlink" href="#recording-motion-paths-and-contact" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Recording motion, paths and contact</a><a class="headerlink" href="#recording-motion-paths-and-contact" title="Link to this heading">¶</a></h2>
 <p>This example uses <strong>Tank.cnoid</strong>. Record Tank and the path of its root link.</p>
 <ol class="arabic simple">
 <li><p>Expand Simulators and add a MotionCapture item under AISTSimulator. Select it.</p></li>
@@ -70,11 +75,14 @@
 <figure class="align-center" id="id1">
 <img alt="Recording mode, destination and data selection" src="../_images/MotionCaptureItem.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Recording mode, destination and data selection</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Recording mode, destination and data selection</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="recording-properties-of-the-motioncapture-item">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Recording properties of the MotionCapture item</a><a class="headerlink" href="#recording-properties-of-the-motioncapture-item" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 31 </span><span class="caption-text">Recording properties</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 35 </span><span class="caption-text">Recording properties of the MotionCapture item</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -121,19 +129,22 @@
 <tr class="row-odd"><td><p>Device</p></td>
 <td><p>Input device to record. Default /dev/input/js0.</p></td>
 </tr>
-<tr class="row-even"><td><p>Bone color</p></td>
+<tr class="row-even"><td><p>Bone width</p></td>
+<td><p>Width of the lines connecting markers. The default is 2 and the minimum is 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bone color</p></td>
 <td><p>Color of lines connecting markers. Choose red, green, blue, yellow, white or gray.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Topology type</p></td>
+<tr class="row-even"><td><p>Topology type</p></td>
 <td><p>Choose a chain for a single series or a tree for branches.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="choosing-an-output-file">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Choosing an output file</a><a class="headerlink" href="#choosing-an-output-file" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Choosing an output file</a><a class="headerlink" href="#choosing-an-output-file" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-number">Table 32 </span><span class="caption-text">Files produced by enabled recordings</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 36 </span><span class="caption-text">Files produced by enabled recordings</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -164,26 +175,103 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="adding-markers">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">Adding markers</a><a class="headerlink" href="#adding-markers" title="Link to this heading">¶</a></h2>
-<p>Attach a <a class="reference internal" href="../devices/index.html#device-passivemarker"><span class="std std-ref">PassiveMarker</span></a> to the link you want to track. On the observing side, orient the <a class="reference internal" href="../devices/index.html#device-scopedevice"><span class="std std-ref">ScopeDevice</span></a> and adjust its range so that the marker lies inside its field of view.</p>
 <figure class="align-center" id="id4">
 <img alt="Full recording and a four-second tail for a ten-second run" src="../_images/tail.svg" /><figcaption>
-<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Full recording and a four-second tail for a ten-second run</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Full recording and a four-second tail for a ten-second run</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="when-markers-are-missing">
-<h2><a class="toc-backref" href="#id9" role="doc-backlink">When markers are missing</a><a class="headerlink" href="#when-markers-are-missing" title="Link to this heading">¶</a></h2>
-<p>Initially marker detection and motion, trajectory and contact recording are on. Auto save and joystick recording are off. ScopeDevice looks along its local positive X axis. Enable both devices and place the marker close to the observer within its field of view. Remove obstacles, then restore the original setup gradually to distinguish distance, view angle and occlusion.</p>
+<section id="marker-and-detector-device-settings-in-the-body-file">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Marker and detector device settings in the body file</a><a class="headerlink" href="#marker-and-detector-device-settings-in-the-body-file" title="Link to this heading">¶</a></h2>
+<p>Attach a <a class="reference internal" href="#device-passivemarker"><span class="std std-ref">PassiveMarker</span></a> to the link you want to track. On the observing side, orient the <a class="reference internal" href="#device-scopedevice"><span class="std std-ref">ScopeDevice</span></a> and adjust its range so that the marker lies inside its field of view. Add each node to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> list of its link. See <a class="reference internal" href="cfd-plugin.html#device-common-fields"><span class="std std-ref">Device identification and mounting settings</span></a> for the mounting position and orientation.</p>
+<section id="passivemarker-device-settings">
+<span id="device-passivemarker"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink">PassiveMarker device settings</a><a class="headerlink" href="#passivemarker-device-settings" title="Link to this heading">¶</a></h3>
+<p>Places a marker at the point to track.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 37 </span><span class="caption-text">PassiveMarker device fields</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PassiveMarker</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p>Marker radius. Defaults to 0.05 m.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>RGB colour. Defaults to red, <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>Transparency from 0 (opaque, the default) to 1 (transparent).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
+<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id10" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>If no target body is found, copy its exact name from the tree. For long runs, switch to tail mode and disable unwanted recordings to limit memory use.</p>
+<section id="scopedevice-device-settings">
+<span id="device-scopedevice"></span><span id="index-2"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">ScopeDevice device settings</a><a class="headerlink" href="#scopedevice-device-settings" title="Link to this heading">¶</a></h3>
+<p>Defines the viewing volume for marker detection. The device looks along its positive X axis.</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-number">Table 38 </span><span class="caption-text">ScopeDevice device fields</span><a class="headerlink" href="#id6" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 29.0%" />
+<col style="width: 71.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ScopeDevice</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">field_of_view</span></code></p></td>
+<td><p>Horizontal field of view in degrees, greater than 0 and less than 180. Defaults to 65.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">far_distance</span></code></p></td>
+<td><p>Depth along the viewing axis. Use a positive distance. Defaults to 10 m.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aspect_ratio</span></code></p></td>
+<td><p>Width and height of the viewing area as a ratio of two positive numbers. Defaults to <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">16,</span> <span class="pre">9</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">diffuse</span></code></p></td>
+<td><p>RGB diffuse colour of the viewing volume. Defaults to <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ambient_intensity</span></code></p></td>
+<td><p>Ambient reflectance. Defaults to 0.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shininess</span></code></p></td>
+<td><p>Surface shininess. Defaults to 0.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transparency</span></code></p></td>
+<td><p>Transparency from 0 (opaque, the default) to 1 (transparent).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="when-markers-are-missing">
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">When markers are missing</a><a class="headerlink" href="#when-markers-are-missing" title="Link to this heading">¶</a></h2>
+<p>Initially marker detection and motion, trajectory and contact recording are on. Auto save and joystick recording are off. ScopeDevice looks along its local positive X axis. Enable both devices and place the marker close to the observer within its field of view. Remove obstacles, then restore the original setup gradually to distinguish distance, view angle and occlusion.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a>, <a class="reference internal" href="frechet-distance-plugin.html"><span class="doc">FrechetDistance Plugin</span></a></p>
+<p><a class="reference internal" href="motion-log-plugin.html"><span class="doc">MotionLog Plugin</span></a></p>
 </div>
 </section>
 </section>
@@ -210,7 +298,6 @@
 <li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#device-settings">Device settings</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Samples</a></li>

@@ -35,7 +35,10 @@ This example uses **Tank.cnoid**. Save a copy of the project and duplicate the T
 
    Separate settings for incoming and outgoing traffic
 
-.. list-table:: Network settings
+Network interfaces of the NetemSimulator item
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Network interfaces of the NetemSimulator item
    :header-rows: 1
    :widths: 31 69
 
@@ -45,45 +48,65 @@ This example uses **Tank.cnoid**. Save a copy of the project and duplicate the T
      - Dedicated test device. An interface with existing root or ingress traffic control cannot be used.
    * - IFB device
      - Virtual device for incoming traffic.
+
+Destination address for the body and the network test
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Destination address for the body and the network test
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Destination IP address
      - Set destinationIp or use the test dialog. A single IPv4 address is treated as /32. Use up to 15 targets with disjoint address ranges.
-   * - Incoming delay
+
+NEM Configuration dialog for the MultiCollider item
+--------------------------------------------------------------------------------------------
+
+Right-click the NEM MultiCollider item and choose NEM. Enter the values for that region in the NEM Configuration dialog.
+
+.. list-table:: NEM Configuration dialog for the MultiCollider item
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
+   * - Ingress Delay [ms]
      - Delay added to received traffic, 0–100000 ms.
-   * - Outgoing delay
+   * - Egress Delay [ms]
      - Delay added to sent traffic, 0–100000 ms.
-   * - Receive rate
+   * - Ingress Rate [kbit/s]
      - Limit in kbit/s, 0–11000000. Zero removes the limit.
-   * - Transmit rate
+   * - Egress Rate [kbit/s]
      - Limit in kbit/s, 0–11000000. Zero removes the limit.
-   * - Incoming packet loss
+   * - Ingress Loss [%]
      - Percentage of received packets discarded, 0–100%.
-   * - Outgoing packet loss
+   * - Egress Loss [%]
      - Percentage of sent packets discarded, 0–100%.
+
+Test controls in the Network Emulator dialog
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Test controls in the Network Emulator dialog
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Start
      - Applies the test conditions to the device.
    * - Stop
      - Ends the test and removes the conditions.
 
-Body file example
---------------------
+Body-level destination address in the body file
+--------------------------------------------------------------------------------------------
 
 Add the following at the same level as name near the top of the copied Tank.body. Substitute the test peer address. Check that the project references this copy.
 
 .. code-block:: yaml
 
    destinationIp: "192.168.11.101/32"
-
-Operating notes
-------------------
-
-If the authentication prompt is missing, check the helper and authentication agent. Region tests use the root link origin. Avoid overlapping destinations.
-
-.. figure:: images/NetemSimulatorItem.png
-   :align: center
-   :alt: Interface selection depends on the local environment
-
-   Interface selection depends on the local environment
-
 
 .. seealso::
 

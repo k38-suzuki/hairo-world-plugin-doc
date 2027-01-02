@@ -47,12 +47,11 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
 <li><p><a class="reference internal" href="#testing-a-hydrofoil" id="id4">Testing a hydrofoil</a></p></li>
-<li><p><a class="reference internal" href="#liftsample-plugin-settings" id="id5">LiftSample plugin settings</a></p>
+<li><p><a class="reference internal" href="#lift-calculation-by-liftsimulatoritem" id="id5">Lift calculation by LiftSimulatorItem</a></p>
 <ul>
-<li><p><a class="reference internal" href="#wingdevice-node" id="id6">WingDevice node</a></p></li>
+<li><p><a class="reference internal" href="#wingdevice-device-settings" id="id6">WingDevice device settings</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#operating-notes" id="id7">Operating notes</a></p></li>
 </ul>
 </nav>
 <section id="overview">
@@ -63,7 +62,7 @@
 <section id="testing-a-hydrofoil">
 <h2><a class="toc-backref" href="#id4" role="doc-backlink">Testing a hydrofoil</a><a class="headerlink" href="#testing-a-hydrofoil" title="Link to this heading">¶</a></h2>
 <p>Open the following project with a wing-equipped underwater vehicle.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Lift/LiftSample.cnoid
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/Lift/project/LiftSample.cnoid
 </pre></div>
 </div>
 <ol class="arabic simple">
@@ -71,20 +70,21 @@
 <li><p>Start inside the fluid region. Check that joystick axis 1 moves both wings.</p></li>
 <li><p>Move the wings while traveling forward and compare with the stationary case.</p></li>
 </ol>
+<p>The supplied SimpleROV sets <code class="docutils literal notranslate"><span class="pre">show_lift:</span> <span class="pre">true</span></code> on both wings. Change the wing angle while moving forward and watch the cyan arrows. Playing back recorded device states also restores the lift directions.</p>
 <figure class="align-center" id="id1">
 <img alt="How wing motion affects lift" src="../_images/LiftSample-flow.svg" /><figcaption>
-<p><span class="caption-number">Fig. 41 </span><span class="caption-text">How wing motion affects lift</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">How wing motion affects lift</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="liftsample-plugin-settings">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">LiftSample plugin settings</a><a class="headerlink" href="#liftsample-plugin-settings" title="Link to this heading">¶</a></h2>
+<section id="lift-calculation-by-liftsimulatoritem">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Lift calculation by LiftSimulatorItem</a><a class="headerlink" href="#lift-calculation-by-liftsimulatoritem" title="Link to this heading">¶</a></h2>
 <p>LiftSimulatorItem reads the fluid density and the motion of the links carrying the wings.</p>
-<section id="wingdevice-node">
-<span id="device-wingdevice"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id6" role="doc-backlink">WingDevice node</a><a class="headerlink" href="#wingdevice-node" title="Link to this heading">¶</a></h3>
-<p>Attach this device to the link carrying the hydrofoil.</p>
+<section id="wingdevice-device-settings">
+<span id="device-wingdevice"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id6" role="doc-backlink">WingDevice device settings</a><a class="headerlink" href="#wingdevice-device-settings" title="Link to this heading">¶</a></h3>
+<p>In the body file’s <code class="docutils literal notranslate"><span class="pre">links</span></code> list, add the device to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> list of the link carrying the hydrofoil.</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 55 </span><span class="caption-text">WingDevice fields</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 59 </span><span class="caption-text">WingDevice device fields</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 29.0%" />
 <col style="width: 71.0%" />
@@ -102,29 +102,28 @@
 <td><p>Enables the device. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code></p></td>
-<td><p>Shows a symbol in the Scene View. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+<td><p>Displays a translucent red box around the wing. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wingspan</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_lift</span></code></p></td>
+<td><p>Shows the direction of nonzero lift with a cyan arrow, independently of <code class="docutils literal notranslate"><span class="pre">symbol</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wingspan</span></code></p></td>
 <td><p>Distance between wing tips. Defaults to 1 m.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chord_length</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chord_length</span></code></p></td>
 <td><p>Distance from the leading edge to the trailing edge. Defaults to 1 m.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cl</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cl</span></code></p></td>
 <td><p>Lift coefficient. Defaults to 0.</p></td>
 </tr>
 </tbody>
 </table>
 <p>The supplied LiftSimulatorItem calculates wing area by multiplying the X and Y dimensions of the bounding box of the link’s visual shape. It uses a lift coefficient of 0.1 times the angle of attack in degrees.</p>
-</section>
-</section>
-<section id="operating-notes">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Operating notes</a><a class="headerlink" href="#operating-notes" title="Link to this heading">¶</a></h2>
-<p>The vehicle needs forward velocity for this test. Check the CFD region, wing orientation and link names if lift is absent.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="cfd-plugin.html"><span class="doc">CFD Plugin</span></a>, <a class="reference internal" href="joystick-adapter-plugin.html"><span class="doc">JoystickAdapter Plugin</span></a></p>
 </div>
+</section>
 </section>
 </section>
 

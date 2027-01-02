@@ -45,21 +45,22 @@
 <nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#overview" id="id4">Overview</a></p></li>
-<li><p><a class="reference internal" href="#comparing-rotor-forces-near-a-floor-wall-or-ceiling" id="id5">Comparing rotor forces near a floor, wall or ceiling</a></p></li>
-<li><p><a class="reference internal" href="#coefficients-in-the-supplied-model" id="id6">Coefficients in the supplied model</a></p></li>
-<li><p><a class="reference internal" href="#checking-the-result" id="id7">Checking the result</a></p></li>
+<li><p><a class="reference internal" href="#overview" id="id5">Overview</a></p></li>
+<li><p><a class="reference internal" href="#comparing-rotor-forces-near-a-floor-wall-or-ceiling" id="id6">Comparing rotor forces near a floor, wall or ceiling</a></p></li>
+<li><p><a class="reference internal" href="#aeroeffectssimulatoritem-properties" id="id7">AeroEffectsSimulatorItem properties</a></p></li>
+<li><p><a class="reference internal" href="#body-wide-aerodynamic-coefficients" id="id8">Body-wide aerodynamic coefficients</a></p></li>
+<li><p><a class="reference internal" href="#coefficients-in-the-supplied-model" id="id9">Coefficients in the supplied model</a></p></li>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>A nearby surface changes the force on a rotor. Compare runs using the same aircraft, thrust and initial pose.</p>
-<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_AERO_EFFECTS_PLUGIN=ON</span></code> when building Choreonoid. Required plugins include Body, CFD.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BUILD_AERO_EFFECTS_SAMPLES=ON</span></code> when building Choreonoid. Required plugins include Body, CFD.</p>
 </section>
 <section id="comparing-rotor-forces-near-a-floor-wall-or-ceiling">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Comparing rotor forces near a floor, wall or ceiling</a><a class="headerlink" href="#comparing-rotor-forces-near-a-floor-wall-or-ceiling" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Comparing rotor forces near a floor, wall or ceiling</a><a class="headerlink" href="#comparing-rotor-forces-near-a-floor-wall-or-ceiling" title="Link to this heading">¶</a></h2>
 <p>The supplied aircraft and controller require <code class="docutils literal notranslate"><span class="pre">BUILD_DJI_SAMPLE=ON</span></code> (the default). Open the following rotorcraft project. Add an AeroEffectsSimulatorItem to the simulator that runs CFD if it is missing.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/AeroEffects/GroundEffect-05R.cnoid
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample/AeroEffects/project/GroundEffect-05R.cnoid
 </pre></div>
 </div>
 <ol class="arabic simple">
@@ -70,11 +71,15 @@
 </ol>
 <figure class="align-center" id="id1">
 <img alt="Comparing one surface effect at a time" src="../_images/AeroEffects-flow.svg" /><figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Comparing one surface effect at a time</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Comparing one surface effect at a time</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
+</section>
+<section id="aeroeffectssimulatoritem-properties">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">AeroEffectsSimulatorItem properties</a><a class="headerlink" href="#aeroeffectssimulatoritem-properties" title="Link to this heading">¶</a></h2>
+<p>Select AeroEffectsSimulatorItem under the simulator. Use the Property View to enable effects for each surface.</p>
 <table class="docutils align-default" id="id2">
-<caption><span class="caption-number">Table 54 </span><span class="caption-text">Surface effects and body parameters</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">Table 57 </span><span class="caption-text">AeroEffectsSimulatorItem properties</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -94,23 +99,41 @@
 <tr class="row-even"><td><p>Ground effect</p></td>
 <td><p>Enables the effect near the ground. On by default.</p></td>
 </tr>
-<tr class="row-odd"><td><p>aero_effects</p></td>
+</tbody>
+</table>
+</section>
+<section id="body-wide-aerodynamic-coefficients">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Body-wide aerodynamic coefficients</a><a class="headerlink" href="#body-wide-aerodynamic-coefficients" title="Link to this heading">¶</a></h2>
+<p>Put <code class="docutils literal notranslate"><span class="pre">aero_effects</span></code> alongside the top-level <code class="docutils literal notranslate"><span class="pre">name</span></code> in the body file. Set the coefficients under its <code class="docutils literal notranslate"><span class="pre">ceiling</span></code>, <code class="docutils literal notranslate"><span class="pre">wall</span></code> and <code class="docutils literal notranslate"><span class="pre">ground</span></code> entries.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 58 </span><span class="caption-text">Body-wide aerodynamic coefficients</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aero_effects</p></td>
 <td><p>Top-level body file entry with ceiling, wall and ground sections.</p></td>
 </tr>
-<tr class="row-even"><td><p>force_coefficient</p></td>
+<tr class="row-odd"><td><p>force_coefficient</p></td>
 <td><p>Scales the extra force near a surface in proportion to thrust.</p></td>
 </tr>
-<tr class="row-odd"><td><p>decay_coefficient</p></td>
+<tr class="row-even"><td><p>decay_coefficient</p></td>
 <td><p>Controls how the effect decreases with distance measured in rotor radii. Use a nonnegative value. Larger values give faster decay.</p></td>
 </tr>
-<tr class="row-even"><td><p>moment_coefficient</p></td>
+<tr class="row-odd"><td><p>moment_coefficient</p></td>
 <td><p>Scales the turning moment due to the wall.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="coefficients-in-the-supplied-model">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Coefficients in the supplied model</a><a class="headerlink" href="#coefficients-in-the-supplied-model" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Coefficients in the supplied model</a><a class="headerlink" href="#coefficients-in-the-supplied-model" title="Link to this heading">¶</a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">aero_effects</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ceiling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">force_coefficient</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.287</span>
@@ -124,15 +147,11 @@
 <span class="w">    </span><span class="nt">decay_coefficient</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 </pre></div>
 </div>
-<figure class="align-center" id="id3">
+<figure class="align-center" id="id4">
 <img alt="Distance from the rotor to the floor" src="../_images/rotor.svg" /><figcaption>
-<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Distance from the rotor to the floor</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Distance from the rotor to the floor</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-</section>
-<section id="checking-the-result">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Checking the result</a><a class="headerlink" href="#checking-the-result" title="Link to this heading">¶</a></h2>
-<p>Check that the rotor produces thrust inside the CFD region and that its geometry and coefficients loaded successfully. The Message View reports unknown entries or invalid values.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference internal" href="cfd-plugin.html"><span class="doc">CFD Plugin</span></a>, <a class="reference internal" href="unsteady-flow-plugin.html"><span class="doc">UnsteadyFlow Plugin</span></a></p>

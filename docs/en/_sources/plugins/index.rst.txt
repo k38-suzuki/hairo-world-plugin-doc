@@ -38,6 +38,7 @@ Create models of stairs and pipes and place them in a robot’s work area. For a
 
    body-edit-plugin
    world-edit-plugin
+   display-plugin
    simple-collider-plugin
    task-edit-plugin
    wrs-util-plugin
@@ -108,13 +109,3 @@ Use the file browser to find and open projects.
    :maxdepth: 1
 
    file-browser-plugin
-
-Device settings
-------------------------------------------------------------
-
-Specify the position and orientation of devices such as rotors and thrusters in the body file. You can also set thrust limits, battery capacity and other device parameters.
-
-.. toctree::
-   :maxdepth: 1
-
-   /devices/index

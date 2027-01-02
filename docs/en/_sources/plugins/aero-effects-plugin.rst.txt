@@ -12,7 +12,7 @@ Overview
 
 A nearby surface changes the force on a rotor. Compare runs using the same aircraft, thrust and initial pose.
 
-Set ``BUILD_AERO_EFFECTS_PLUGIN=ON`` when building Choreonoid. Required plugins include Body, CFD.
+Set ``BUILD_AERO_EFFECTS_SAMPLES=ON`` when building Choreonoid. Required plugins include Body, CFD.
 
 Comparing rotor forces near a floor, wall or ceiling
 -------------------------------------------------------
@@ -21,7 +21,7 @@ The supplied aircraft and controller require ``BUILD_DJI_SAMPLE=ON`` (the defaul
 
 .. code-block:: text
 
-   sample/AeroEffects/GroundEffect-05R.cnoid
+   sample/AeroEffects/project/GroundEffect-05R.cnoid
 
 #. Check that the floor lies below the rotors in GroundEffect-05R.
 #. Turn off Ground effect, run briefly and record the height at a chosen time.
@@ -34,7 +34,12 @@ The supplied aircraft and controller require ``BUILD_DJI_SAMPLE=ON`` (the defaul
 
    Comparing one surface effect at a time
 
-.. list-table:: Surface effects and body parameters
+AeroEffectsSimulatorItem properties
+--------------------------------------------------------------------------------------------
+
+Select AeroEffectsSimulatorItem under the simulator. Use the Property View to enable effects for each surface.
+
+.. list-table:: AeroEffectsSimulatorItem properties
    :header-rows: 1
    :widths: 31 69
 
@@ -46,6 +51,18 @@ The supplied aircraft and controller require ``BUILD_DJI_SAMPLE=ON`` (the defaul
      - Enables the effect near a wall. On by default.
    * - Ground effect
      - Enables the effect near the ground. On by default.
+
+Body-wide aerodynamic coefficients
+--------------------------------------------------------------------------------------------
+
+Put ``aero_effects`` alongside the top-level ``name`` in the body file. Set the coefficients under its ``ceiling``, ``wall`` and ``ground`` entries.
+
+.. list-table:: Body-wide aerodynamic coefficients
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - aero_effects
      - Top-level body file entry with ceiling, wall and ground sections.
    * - force_coefficient
@@ -77,12 +94,6 @@ Coefficients in the supplied model
    :alt: Distance from the rotor to the floor
 
    Distance from the rotor to the floor
-
-Checking the result
-----------------------
-
-Check that the rotor produces thrust inside the CFD region and that its geometry and coefficients loaded successfully. The Message View reports unknown entries or invalid values.
-
 
 .. seealso::
 

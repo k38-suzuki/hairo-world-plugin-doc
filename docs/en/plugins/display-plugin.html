@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Display Plugin &#8212; HAIROWorld Development Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=601dbdee" />
+    <link rel="stylesheet" type="text/css" href="../_static/guide.css?v=e93d0aac" />
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="SimpleCollider Plugin" href="simple-collider-plugin.html" />
+    <link rel="prev" title="WorldEdit Plugin" href="world-edit-plugin.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleCollider Plugin"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEdit Plugin"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Display Plugin</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="display-plugin">
+<span id="index-0"></span><h1>Display Plugin<a class="headerlink" href="#display-plugin" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview" id="id3">Overview</a></p></li>
+<li><p><a class="reference internal" href="#placing-a-sign" id="id4">Placing a sign</a></p></li>
+<li><p><a class="reference internal" href="#blinking-and-scrolling" id="id5">Blinking and scrolling</a></p></li>
+<li><p><a class="reference internal" href="#display-device-settings-in-the-body-file" id="id6">Display device settings in the body file</a></p>
+<ul>
+<li><p><a class="reference internal" href="#textdisplay-device-settings" id="id7">TextDisplay device settings</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#changing-the-display-from-a-controller" id="id8">Changing the display from a controller</a></p></li>
+</ul>
+</nav>
+<section id="overview">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Attach a text panel to a link in a body model. You can place a sign at a gate or show the operating state of a moving robot. The panel follows the position and orientation of its link.</p>
+<p>Required plugins include Body. Display builds automatically when <code class="docutils literal notranslate"><span class="pre">BUILD_HAIRO_WORLD_PLUGIN</span></code> is <strong>ON</strong>. There is no separate build option.</p>
+<figure class="align-center" id="id1">
+<img alt="A sign showing the gate name, opening status, time and a traffic message" src="../_images/TextDisplay.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">A sign with several TextDisplay devices. The top line uses normal text and the other two use dot matrix characters.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="placing-a-sign">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Placing a sign</a><a class="headerlink" href="#placing-a-sign" title="Link to this heading">¶</a></h2>
+<p>Save the following as <code class="docutils literal notranslate"><span class="pre">Sign.body</span></code>. The center of the panel is 1 m above the ground and its front faces the negative Y direction.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChoreonoidBody</span>
+<span class="nt">format_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Sign</span>
+<span class="nt">links</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Base</span>
+<span class="w">    </span><span class="nt">joint_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fixed</span>
+<span class="w">    </span><span class="nt">elements</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TextDisplay</span>
+<span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Panel</span>
+<span class="w">        </span><span class="nt">translation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">rotation</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">text</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;GATE</span><span class="nv"> </span><span class="s">OPEN&quot;</span>
+<span class="w">        </span><span class="nt">columns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9</span>
+<span class="w">        </span><span class="nt">color</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">display_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dot_matrix</span>
+<span class="w">        </span><span class="nt">display_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">steady</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Select the World item and load <code class="docutils literal notranslate"><span class="pre">Sign.body</span></code> from File - Load - Body.</p></li>
+<li><p>Check Sign in the item tree. View the panel from the negative Y side in the Scene View. You should see “GATE OPEN” in green on a black background.</p></li>
+<li><p>To attach a panel to an existing robot, add just the TextDisplay entry to the link’s <code class="docutils literal notranslate"><span class="pre">elements</span></code> list. Adjust its position and orientation.</p></li>
+</ol>
+</section>
+<section id="blinking-and-scrolling">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Blinking and scrolling</a><a class="headerlink" href="#blinking-and-scrolling" title="Link to this heading">¶</a></h2>
+<p>Stop the simulation and replace <code class="docutils literal notranslate"><span class="pre">display_mode:</span> <span class="pre">steady</span></code> in the example with these two lines. Save and reload the body, add an AIST Simulator under the World item and start the simulation.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">display_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blink</span>
+<span class="nt">blink_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+</pre></div>
+</div>
+<p>The text alternates between visible and hidden every 0.5 seconds. Blinking and scrolling follow simulation time. The display stays still before the simulation starts and while it is paused.</p>
+<p>Now replace those two lines with the following three lines and repeat the procedure.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">display_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scroll</span>
+<span class="nt">scroll_direction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">up</span>
+<span class="nt">scroll_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+</pre></div>
+</div>
+<p>The text moves from bottom to top. Use <code class="docutils literal notranslate"><span class="pre">down</span></code> for top to bottom, or <code class="docutils literal notranslate"><span class="pre">left</span></code> or <code class="docutils literal notranslate"><span class="pre">right</span></code> for horizontal scrolling. The distance per step differs between vertical and horizontal scrolling. See <a class="reference internal" href="#text-display"><span class="std std-ref">TextDisplay device settings</span></a>.</p>
+</section>
+<section id="display-device-settings-in-the-body-file">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Display device settings in the body file</a><a class="headerlink" href="#display-device-settings-in-the-body-file" title="Link to this heading">¶</a></h2>
+<p>Add a node with <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">TextDisplay</span></code> to the <code class="docutils literal notranslate"><span class="pre">elements</span></code> list of the link that carries the panel. See <a class="reference internal" href="cfd-plugin.html#device-common-fields"><span class="std std-ref">Device identification and mounting settings</span></a> for the mounting position and orientation.</p>
+<section id="textdisplay-device-settings">
+<span id="text-display"></span><span id="index-1"></span><h3><a class="toc-backref" href="#id7" role="doc-backlink">TextDisplay device settings</a><a class="headerlink" href="#textdisplay-device-settings" title="Link to this heading">¶</a></h3>
+<p>Mounts a single-line panel on a link. The device origin is at the center of the panel. Its front faces local +Z and its top points toward +Y.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">TextDisplay device fields</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 22.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Switches the text on or off. The panel stays visible.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Up to 64 printable ASCII characters including spaces. Line breaks and Japanese characters are unsupported.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">text_height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td><p>Character height in meters. Must be positive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">columns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Number of columns, an integer from 1 to 64. This and the character height determine the panel width.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span> <span class="pre">]</span></code></p></td>
+<td><p>Text color as red, green and blue components from 0 to 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background_color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0</span> <span class="pre">]</span></code></p></td>
+<td><p>Panel background in the same RGB format.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">display_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">normal</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">normal</span></code> for regular text or <code class="docutils literal notranslate"><span class="pre">dot_matrix</span></code> for a grid of dots.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">steady</span></code></p></td>
+<td><p>Choose <code class="docutils literal notranslate"><span class="pre">steady</span></code>, <code class="docutils literal notranslate"><span class="pre">blink</span></code> or <code class="docutils literal notranslate"><span class="pre">scroll</span></code> for continuous, blinking or scrolling text.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blink_interval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Time in seconds between on and off transitions. Must be positive.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scroll_interval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.2</span></code></p></td>
+<td><p>Time per scroll step in seconds. Must be positive.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scroll_direction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">left</span></code></p></td>
+<td><p>Direction of travel. Choose <code class="docutils literal notranslate"><span class="pre">left</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span></code>, <code class="docutils literal notranslate"><span class="pre">up</span></code> or <code class="docutils literal notranslate"><span class="pre">down</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Steady and blinking modes show only the first <code class="docutils literal notranslate"><span class="pre">columns</span></code> characters. Horizontal scrolling moves one character per step and inserts a panel-width gap before repeating. Vertical scrolling splits the text into lines of up to <code class="docutils literal notranslate"><span class="pre">columns</span></code> characters. Each line takes 32 steps to pass through the panel.</p>
+</section>
+</section>
+<section id="changing-the-display-from-a-controller">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Changing the display from a controller</a><a class="headerlink" href="#changing-the-display-from-a-controller" title="Link to this heading">¶</a></h2>
+<p>Link the controller to <code class="docutils literal notranslate"><span class="pre">CnoidDisplayPlugin</span></code> and include <code class="docutils literal notranslate"><span class="pre">&lt;cnoid/TextDisplay&gt;</span></code>. In a SimpleController, use <code class="docutils literal notranslate"><span class="pre">io-&gt;body()-&gt;findDevice&lt;cnoid::TextDisplay&gt;(&quot;Panel&quot;)</span></code> during initialization and check that the device was found. The following example uses the resulting device pointer, <code class="docutils literal notranslate"><span class="pre">panel</span></code>, to signal that traffic must stop.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="p">(</span><span class="n">panel</span><span class="o">-&gt;</span><span class="n">setText</span><span class="p">(</span><span class="s">&quot;STOP&quot;</span><span class="p">)){</span>
+<span class="w">    </span><span class="n">panel</span><span class="o">-&gt;</span><span class="n">setColor</span><span class="p">(</span><span class="n">cnoid</span><span class="o">::</span><span class="n">Vector3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+<span class="w">    </span><span class="n">panel</span><span class="o">-&gt;</span><span class="n">setMode</span><span class="p">(</span><span class="n">cnoid</span><span class="o">::</span><span class="n">TextDisplay</span><span class="o">::</span><span class="n">Blink</span><span class="p">);</span>
+<span class="w">    </span><span class="n">panel</span><span class="o">-&gt;</span><span class="n">on</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">    </span><span class="n">panel</span><span class="o">-&gt;</span><span class="n">notifyStateChange</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="world-edit-plugin.html"><span class="doc">WorldEdit Plugin</span></a>, <a class="reference internal" href="file-browser-plugin.html"><span class="doc">FileBrowser Plugin</span></a></p>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper"><h3><a href="../../ja/plugins/display-plugin.html" hreflang="ja">日本語</a></h3>
+<h3><a href="../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About HAIROWorld</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Installation</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Plugins</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#plugin-basics">Plugin basics</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#models-and-work-environments">Models and work environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#simulation-plugins">Simulation plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#robot-operation-and-control">Robot operation and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#recording-replay-and-evaluation">Recording, replay and evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#cameras-images-and-sound">Cameras, images and sound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#workspace-and-resource-monitoring">Workspace and resource monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#file-management">File management</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/drone-tutorial/index.html">Drone tutorial</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/pre-competition.html">World Robot Summit 2025 Pre-Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/wrs-2025.html">World Robot Summit 2025</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../world-robot-summit/archives.html">World Robot Summit Archives</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references/index.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../update/index.html">Change history</a></li>
+</ul>
+
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="simple-collider-plugin.html" title="SimpleCollider Plugin"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="world-edit-plugin.html" title="WorldEdit Plugin"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">HAIROWorld Development Documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Plugins</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Display Plugin</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright .
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

@@ -34,7 +34,10 @@ Open the following underwater vehicle project.
 
    One cycle of the additional force
 
-.. list-table:: Flow characteristics
+Unsteady Flow option and its effect on fluid regions
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Unsteady Flow option and its effect on fluid regions
    :header-rows: 1
    :widths: 31 69
 
@@ -56,12 +59,6 @@ Open the following underwater vehicle project.
    :alt: Elapsed time and signed X force in newtons
 
    Elapsed time and signed X force in newtons
-
-Operating notes
-------------------
-
-The added force is nearly zero at 0, 1.5 and 3 seconds. Check that time is advancing and verify the checkbox and region type.
-
 
 .. seealso::
 

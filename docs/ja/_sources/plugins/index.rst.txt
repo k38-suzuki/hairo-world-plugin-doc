@@ -38,6 +38,7 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
 
    body-edit-plugin
    world-edit-plugin
+   display-plugin
    simple-collider-plugin
    task-edit-plugin
    wrs-util-plugin
@@ -108,13 +109,3 @@ Choreonoidは起動時にプラグイン用のディレクトリから各プラ�
    :maxdepth: 1
 
    file-browser-plugin
-
-デバイスの設定
-------------------------------------------------------------
-
-ボディファイルに、ロータやスラスタなどの取り付け位置や向きを記述します。推力の範囲やバッテリーの容量など、機器ごとの設定もここで説明します。
-
-.. toctree::
-   :maxdepth: 1
-
-   /devices/index

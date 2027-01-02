@@ -12,7 +12,7 @@ Overview
 
 OpenAL plays collision and rotor sounds, signals simulation events and converts distance to a sequence of beeps.
 
-Set ``BUILD_OPEN_AL_PLUGIN=ON`` when building Choreonoid. Required plugins include Body, CFD.
+Set ``BUILD_OPEN_AL_SAMPLE=ON`` when building Choreonoid. Required plugins include Body, CFD.
 
 Hearing collisions and distance warnings
 -------------------------------------------
@@ -30,7 +30,12 @@ This example uses **Tank.cnoid**. Install OpenAL on a UNIX-like system. Use File
 
    Testing tones, collisions and distance warnings
 
-.. list-table:: Sound and sensor settings
+Sound sources and volume of the AL Sound Simulator item
+--------------------------------------------------------------------------------------------
+
+Select the AL Sound Simulator item in the item tree and edit its properties in the Property View.
+
+.. list-table:: Sound sources and volume of the AL Sound Simulator item
    :header-rows: 1
    :widths: 31 69
 
@@ -46,19 +51,33 @@ This example uses **Tank.cnoid**. Install OpenAL on a UNIX-like system. Use File
      - Collision level, 0–100. Default 100.
    * - Rotor volume
      - Rotor level, 0–100. Default 100.
+
+Warning tones of the AL Sensor Auralizer item
+--------------------------------------------------------------------------------------------
+
+Select the AL Sensor Auralizer item in the item tree and edit its properties in the Property View.
+
+.. list-table:: Warning tones of the AL Sensor Auralizer item
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Target sensor
      - Name of the range sensor or range camera on the body.
-   * - Minimum warning distance
+   * - Min warning distance
      - Lower bound, initially 0.1 m.
-   * - Maximum warning distance
+   * - Max warning distance
      - Upper bound, initially 1.0 m. Set above the minimum.
    * - Base frequency
      - Pitch of the warning, initially 440 Hz.
-   * - Maximum period
+   * - Max interval
      - Longest interval, initially 0.5 s. The interval shortens as the object approaches.
 
-Triggering a tone
---------------------
+Playback properties of the AL Tone item
+--------------------------------------------------------------------------------------------
+
+Select the AL Tone item in the item tree and edit its properties in the Property View.
 
 .. list-table:: AL Tone properties
    :header-rows: 1
@@ -82,18 +101,12 @@ Triggering a tone
      - 0.001–60 s.
    * - Repeat count
      - 1–999 repetitions.
-   * - Rest time
+   * - Repeat gap
      - Wait between repetitions, 0–3600 s.
 
 .. note::
 
    Tone frequency ranges from 0.01 to 22049.99 Hz. The minimum warning distance must be nonnegative and below the maximum. The maximum period must be positive. Continuous tones hide unused fields.
-
-Operating notes
-------------------
-
-Check the OpenAL output and system volume. For missing warnings, check the target name, parent body and depth image updates.
-
 
 .. seealso::
 

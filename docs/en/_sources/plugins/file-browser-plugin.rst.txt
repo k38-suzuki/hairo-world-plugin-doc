@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Open File Browser from View - Show View.
 
    Navigation buttons, path and filter in the File Browser
 
-.. list-table:: Navigation and bookmarks
+Folder navigation and filtering in the File Browser view
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Folder navigation and filtering in the File Browser view
    :header-rows: 1
    :widths: 31 69
 
@@ -50,17 +53,27 @@ This example uses **Tank.cnoid**. Open File Browser from View - Show View.
      - Jump to a saved location. Removing the bookmark leaves the files intact.
    * - File filter
      - Limits the displayed names. Clear it to see all files.
+
+Recent and favorite projects in the File menu
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Recent and favorite projects in the File menu
+   :header-rows: 1
+   :widths: 31 69
+
+   * - Item
+     - Description
    * - Recent projects
      - Reopen up to ten projects from File. Clear History empties this list.
    * - Favorites
      - Use File to add the current project, reopen a favorite or remove its entry.
 
-Dropping files
------------------
+Enabling drag and drop in File Browser options
+--------------------------------------------------------------------------------------------
 
-Enable Options - Main Window - Load Dropped File. It is off by default. Drag a file from the desktop file manager. Loaders are tried in the order point cloud, scene and body. Save your changes before opening another project.
+Enable Options - File Browser - Load Dropped File. It is off by default. Drag a file from the desktop file manager. Loaders are tried in the order point cloud, scene and body. Save your changes before opening another project.
 
-.. list-table:: Where the file is loaded
+.. list-table:: Loading from the File Browser view or dropping files on the main window
    :header-rows: 1
    :widths: 31 69
 
@@ -73,11 +86,20 @@ Enable Options - Main Window - Load Dropped File. It is off by default. Drag a f
    * - Open a project
      - Opening a .cnoid file in the browser starts closing the current project. Dropping it loads its contents into the current project.
 
-Operating notes
-------------------
+Opening the containing folder
+------------------------------------------------------------
 
-Check the filter and path if the list is empty. Reopen moved projects and bookmark their new locations. An unsaved project has no folder to visit.
+#. Load a body file. For example, load ``Sign.body`` as described in :doc:`/plugins/display-plugin`.
+#. Right-click Sign in the item tree and choose Open Containing Folder.
+#. The file manager opens the folder containing ``Sign.body``.
 
+.. figure:: images/OpenContainingFolder.svg
+   :align: center
+   :alt: Choose Open Containing Folder on Sign to locate Sign.body
+
+   Opening the model folder
+
+The command appears only for items with a file path.
 
 .. seealso::
 

@@ -331,7 +331,7 @@ Front-right rotor
 
 Thrust acts along local +Z. Add a Rotor beside the cylinder in the elements list.
 
-Name the front-right rotor ``Rotor_FR`` and set ``symbol: false`` to hide its thrust direction marker. See the :ref:`Rotor node <device-rotor>` for thrust limits and offsets.
+Name the front-right rotor ``Rotor_FR`` and set ``symbol: false`` to hide its thrust direction marker. See the :ref:`Rotor device settings <device-rotor>` for thrust limits and offsets.
 
 .. literalinclude:: src/drone/drone.body
    :language: yaml

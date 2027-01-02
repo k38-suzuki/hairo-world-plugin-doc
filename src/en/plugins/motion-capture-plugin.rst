@@ -30,7 +30,10 @@ This example uses **Tank.cnoid**. Record Tank and the path of its root link.
 
    Recording mode, destination and data selection
 
-.. list-table:: Recording properties
+Recording properties of the MotionCapture item
+--------------------------------------------------------------------------------------------
+
+.. list-table:: Recording properties of the MotionCapture item
    :header-rows: 1
    :widths: 31 69
 
@@ -60,6 +63,8 @@ This example uses **Tank.cnoid**. Record Tank and the path of its root link.
      - Records stick and button inputs.
    * - Device
      - Input device to record. Default /dev/input/js0.
+   * - Bone width
+     - Width of the lines connecting markers. The default is 2 and the minimum is 1.
    * - Bone color
      - Color of lines connecting markers. Choose red, green, blue, yellow, white or gray.
    * - Topology type
@@ -87,28 +92,84 @@ Choosing an output file
    * - JoystickSeq.yaml
      - Input history when joystick recording is enabled.
 
-Adding markers
------------------
-
-Attach a :ref:`PassiveMarker <device-passivemarker>` to the link you want to track. On the observing side, orient the :ref:`ScopeDevice <device-scopedevice>` and adjust its range so that the marker lies inside its field of view.
-
 .. figure:: images/tail.svg
    :align: center
    :alt: Full recording and a four-second tail for a ten-second run
 
    Full recording and a four-second tail for a ten-second run
 
+Marker and detector device settings in the body file
+--------------------------------------------------------------------------------------------
+
+Attach a :ref:`PassiveMarker <device-passivemarker>` to the link you want to track. On the observing side, orient the :ref:`ScopeDevice <device-scopedevice>` and adjust its range so that the marker lies inside its field of view. Add each node to the ``elements`` list of its link. See :ref:`device-common-fields` for the mounting position and orientation.
+
+.. index:: PassiveMarker
+
+.. _device-passivemarker:
+
+PassiveMarker device settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Places a marker at the point to track.
+
+.. list-table:: PassiveMarker device fields
+   :header-rows: 1
+   :widths: 29 71
+
+   * - Field
+     - Description
+   * - ``type``
+     - ``PassiveMarker``
+   * - ``on``
+     - Enables the device. Defaults to ``true``.
+   * - ``radius``
+     - Marker radius. Defaults to 0.05 m.
+   * - ``color``
+     - RGB colour. Defaults to red, ``[ 1, 0, 0 ]``.
+   * - ``transparency``
+     - Transparency from 0 (opaque, the default) to 1 (transparent).
+   * - ``symbol``
+     - Shows a symbol in the Scene View. Defaults to ``true``.
+
+.. index:: ScopeDevice
+
+.. _device-scopedevice:
+
+ScopeDevice device settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Defines the viewing volume for marker detection. The device looks along its positive X axis.
+
+.. list-table:: ScopeDevice device fields
+   :header-rows: 1
+   :widths: 29 71
+
+   * - Field
+     - Description
+   * - ``type``
+     - ``ScopeDevice``
+   * - ``on``
+     - Enables the device. Defaults to ``true``.
+   * - ``field_of_view``
+     - Horizontal field of view in degrees, greater than 0 and less than 180. Defaults to 65.
+   * - ``far_distance``
+     - Depth along the viewing axis. Use a positive distance. Defaults to 10 m.
+   * - ``aspect_ratio``
+     - Width and height of the viewing area as a ratio of two positive numbers. Defaults to ``[ 16, 9 ]``.
+   * - ``diffuse``
+     - RGB diffuse colour of the viewing volume. Defaults to ``[ 1, 0, 0 ]``.
+   * - ``ambient_intensity``
+     - Ambient reflectance. Defaults to 0.
+   * - ``shininess``
+     - Surface shininess. Defaults to 0.
+   * - ``transparency``
+     - Transparency from 0 (opaque, the default) to 1 (transparent).
+
 When markers are missing
 ---------------------------
 
 Initially marker detection and motion, trajectory and contact recording are on. Auto save and joystick recording are off. ScopeDevice looks along its local positive X axis. Enable both devices and place the marker close to the observer within its field of view. Remove obstacles, then restore the original setup gradually to distinguish distance, view angle and occlusion.
 
-Operating notes
-------------------
-
-If no target body is found, copy its exact name from the tree. For long runs, switch to tail mode and disable unwanted recordings to limit memory use.
-
-
 .. seealso::
 
-   :doc:`/plugins/motion-log-plugin`, :doc:`/plugins/frechet-distance-plugin`
+   :doc:`/plugins/motion-log-plugin`

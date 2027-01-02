@@ -48,15 +48,15 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#id2" id="id10">OpenALプラグインの概要</a></p></li>
 <li><p><a class="reference internal" href="#id3" id="id11">衝突音と距離の警告音を聞く</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id12">OpenALプラグインの設定</a></p></li>
-<li><p><a class="reference internal" href="#id5" id="id13">合図を鳴らす条件</a></p></li>
-<li><p><a class="reference internal" href="#id6" id="id14">動作上の注意</a></p></li>
+<li><p><a class="reference internal" href="#al" id="id12">ALサウンドシミュレータアイテムの音源と音量</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id13">ALセンサ可聴化アイテムの警告音の設定</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id14">ALトーンアイテムの再生設定</a></p></li>
 </ul>
 </nav>
 <section id="id2">
 <h2><a class="toc-backref" href="#id10" role="doc-backlink">OpenALプラグインの概要</a><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>衝突やロータの音を再生します。障害物までの距離を音の間隔に変換したり、指定した時刻に合図を出すこともできます。</p>
-<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_PLUGIN=ON</span></code> を指定しておきます。本プラグインはBody、CFDプラグインに依存しています。</p>
+<p>本プラグインを利用するには、Choreonoidのビルド時に <code class="docutils literal notranslate"><span class="pre">BUILD_OPEN_AL_SAMPLE=ON</span></code> を指定しておきます。本プラグインはBody、CFDプラグインに依存しています。</p>
 </section>
 <section id="id3">
 <h2><a class="toc-backref" href="#id11" role="doc-backlink">衝突音と距離の警告音を聞く</a><a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
@@ -68,16 +68,17 @@
 <li><p>距離を音にするにはTankの下にALセンサ可聴化アイテムを追加し、対象センサに距離カメラのKinectを指定します。距離画像を得るためにAISTSimulatorの下にGLビジョンシミュレータアイテムを追加します。</p></li>
 <li><p>センサが動作する状態で物体との距離を変え、音の間隔を確認します。</p></li>
 </ol>
-<figure class="align-center" id="id7">
+<figure class="align-center" id="id6">
 <img alt="衝突音と距離の警告音を聞く際の手順" src="../_images/OpenAL-flow.svg" /><figcaption>
-<p><span class="caption-number">図 34 </span><span class="caption-text">衝突音と距離の警告音を聞く際の手順</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+<p><span class="caption-number">図 35 </span><span class="caption-text">衝突音と距離の警告音を聞く際の手順</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
-<section id="id4">
-<h2><a class="toc-backref" href="#id12" role="doc-backlink">OpenALプラグインの設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-number">表 40 </span><span class="caption-text">設定項目と使い方</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<section id="al">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">ALサウンドシミュレータアイテムの音源と音量</a><a class="headerlink" href="#al" title="Link to this heading">¶</a></h2>
+<p>アイテムツリーでALサウンドシミュレータアイテムを選択し、プロパティビューで設定します。</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">表 47 </span><span class="caption-text">ALサウンドシミュレータアイテムの音源と音量</span><a class="headerlink" href="#id7" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -103,28 +104,47 @@
 <tr class="row-even"><td><p>ロータ音量</p></td>
 <td><p>ロータ音の音量です。設定範囲は0～100、初期値は100です。</p></td>
 </tr>
-<tr class="row-odd"><td><p>対象センサ</p></td>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">ALセンサ可聴化アイテムの警告音の設定</a><a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>アイテムツリーでALセンサ可聴化アイテムを選択し、プロパティビューで設定します。</p>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-number">表 48 </span><span class="caption-text">ALセンサ可聴化アイテムの警告音の設定</span><a class="headerlink" href="#id8" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 31.0%" />
+<col style="width: 69.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>対象センサ</p></td>
 <td><p>機体上の距離センサまたは距離カメラ名です。</p></td>
 </tr>
-<tr class="row-even"><td><p>最小警告距離</p></td>
+<tr class="row-odd"><td><p>最小警告距離</p></td>
 <td><p>警告音を鳴らす範囲の下限です。初期値は0.1 mです。</p></td>
 </tr>
-<tr class="row-odd"><td><p>最大警告距離</p></td>
+<tr class="row-even"><td><p>最大警告距離</p></td>
 <td><p>警告音を鳴らす範囲の上限です。初期値は1.0 mです。最小警告距離より大きくします。</p></td>
 </tr>
-<tr class="row-even"><td><p>基準周波数</p></td>
+<tr class="row-odd"><td><p>基準周波数</p></td>
 <td><p>警告音の高さを決めます。初期値は440 Hzです。</p></td>
 </tr>
-<tr class="row-odd"><td><p>最大周期</p></td>
+<tr class="row-even"><td><p>最大周期</p></td>
 <td><p>警告音の間隔の上限です。初期値は0.5秒で、物体が近づくにつれて間隔が短くなります。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="id5">
-<h2><a class="toc-backref" href="#id13" role="doc-backlink">合図を鳴らす条件</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">ALトーンアイテムの再生設定</a><a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>アイテムツリーでALトーンアイテムを選択し、プロパティビューで設定します。</p>
 <table class="docutils align-default" id="id9">
-<caption><span class="caption-number">表 41 </span><span class="caption-text">ALトーンのプロパティ</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
+<caption><span class="caption-number">表 49 </span><span class="caption-text">ALトーンのプロパティ</span><a class="headerlink" href="#id9" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 31.0%" />
 <col style="width: 69.0%" />
@@ -159,7 +179,7 @@
 <tr class="row-odd"><td><p>繰り返し回数</p></td>
 <td><p>再生回数を1～999の範囲で指定します。</p></td>
 </tr>
-<tr class="row-even"><td><p>休止時間</p></td>
+<tr class="row-even"><td><p>繰り返しの休止時間</p></td>
 <td><p>次の再生までの待ち時間を0～3600秒の範囲で指定します。</p></td>
 </tr>
 </tbody>
@@ -168,10 +188,6 @@
 <p class="admonition-title">注釈</p>
 <p>トーンの周波数入力は 0.01～22049.99 Hz です。センサの最小警告距離は 0 以上で最大未満、最大周期は正の値です。連続音では使わない入力欄は表示されません。</p>
 </div>
-</section>
-<section id="id6">
-<h2><a class="toc-backref" href="#id14" role="doc-backlink">動作上の注意</a><a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>OpenAL の出力先と OS の音量を確認します。警告音だけが出ない場合はセンサ名、親ボディ、距離画像の更新を確認します。</p>
 <p>関連項目　<a class="reference internal" href="cfd-plugin.html"><span class="doc">CFDプラグイン</span></a></p>
 </section>
 </section>
@@ -198,7 +214,6 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#id10">カメラ・映像・音響用プラグイン</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#id11">画面の設定と動作状況の確認</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#id12">ファイルの管理</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index.html#id13">デバイスの設定</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../samples/index.html">サンプル</a></li>
